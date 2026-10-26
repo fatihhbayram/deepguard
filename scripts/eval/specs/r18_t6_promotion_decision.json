@@ -1,0 +1,439 @@
+{
+  "$schema": "r18-t6-promotion-decision-v1",
+  "authority": "r18_t6_implementation_plan.md (rev 2)",
+  "decision_timestamp": "2026-10-26T12:00:00Z",
+  "input_digest_kinds": {
+    "r18_t3_freeze": "manifest_sha256",
+    "r18_t5_candidate_registry": "seal.sha256",
+    "r18_t5_challenger_spec": "file_bytes",
+    "r18_t5_selection_policy": "seal.sha256",
+    "r18_t5_val_evaluation": "file_bytes"
+  },
+  "input_verifications": {
+    "r18_t3_freeze_sha256": "8197e0243f441865c00f28ef56132c47afb155079d3cf63b80424c85981f694b",
+    "r18_t5_candidate_registry_sha256": "e4bdc956f302174cb84a7a7a14d5ae4b3610a640babb560e55a60be9c204d472",
+    "r18_t5_challenger_spec_sha256": "6ce9d91c88e5f922c72065a0e51a518feb4d644a1a553e53304fcaabe1f13699",
+    "r18_t5_selection_policy_sha256": "1f6ea091cc29165d0f128e604d2294e64efae562bbc924441565b8fc77e86cc2",
+    "r18_t5_val_evaluation_sha256": "75c60b6621b22c58515d76448a9cbad3c2348698caf3985ed850c72d8502215d"
+  },
+  "locked_test_status": {
+    "cases_preserved": 91,
+    "clusters_preserved": 74,
+    "state": "SEALED_UNSCORED",
+    "wording": "LOCKED_TEST was never used post-freeze for detector scoring, calibration, challenger selection, or promotion evaluation."
+  },
+  "mechanical_winner": {
+    "candidate_id": "C2_B7_P90_RAW_TAU1",
+    "eligible": false,
+    "source": "r18_t5_challenger_spec.winner"
+  },
+  "phase": "R18",
+  "production_status": {
+    "active_ruleset_version": "r9-v5.0.0",
+    "production_anchors": {
+      "FACE_T_HIGH": 0.9867589175701141,
+      "LIP_T_HIGH": 0.22962537594139576,
+      "SVD_T_HIGH": 0.9550971388816833
+    },
+    "production_thresholds_modified": false
+  },
+  "promotion_decision": {
+    "action": "RETAIN_PRODUCTION_UNMODIFIED",
+    "ruleset_in_force": "r9-v5.0.0",
+    "verdict": "NO_PROMOTION"
+  },
+  "promotion_eligibility_gate": {
+    "criteria_definitions": {
+      "G1_safety_coverage_aware": "NOT_EVALUABLE (fails) when decided_real == 0; otherwise PASS iff observed_val_fp_count == 0 on decided REAL controls; coverage reported, no minimum coverage rule",
+      "G2_positive_detection": "end_to_end_ai_recall > 0.0 AND decided_ai_tpr > 0.0",
+      "G3_baseline_superiority": "candidate_end_to_end_ai_recall > production_baseline_reference_recall"
+    },
+    "criteria_evaluations": {
+      "G1_safety_coverage_aware": {
+        "detail": "0 observed FP on 28 decided REAL controls (exact 95% CI from T5: [0.0%, 12.3%]); real_coverage 28/31 (90.3%)",
+        "status": "PASS"
+      },
+      "G2_positive_detection": {
+        "detail": "0 TP / 29 total AI (end-to-end recall 0.0%, decided TPR 0.0% on 14 decided)",
+        "status": "FAIL"
+      },
+      "G3_baseline_superiority": {
+        "detail": "end-to-end recall 0.0% vs production baseline reference recall 0.0%",
+        "status": "FAIL"
+      }
+    },
+    "eligible_candidate_ids": [],
+    "eligible_candidates_count": 0,
+    "evaluated_challenger": "C2_B7_P90_RAW_TAU1",
+    "gate_name": "R18_VAL_PROMOTION_ELIGIBILITY_GATE",
+    "gate_reason": "NO_VIABLE_CHALLENGER_ADMITTED",
+    "gate_status": "FAILED",
+    "gate_traces": [
+      {
+        "G1_safety_coverage_aware": false,
+        "G1_status": "FAIL",
+        "G2_positive_detection": false,
+        "G3_baseline_superiority": false,
+        "candidate_id": "C1_B7_MEAN_RAW_TAU1",
+        "census": {
+          "ai_coverage": 0.4827586206896552,
+          "decided_ai": 14,
+          "decided_ai_tpr": 0.0,
+          "decided_real": 28,
+          "empirical_fpr_on_decided": 0.03571428571428571,
+          "end_to_end_ai_recall": 0.0,
+          "inconclusive_ai": 15,
+          "inconclusive_real": 3,
+          "observed_fp_count": 1,
+          "real_coverage": 0.9032258064516129,
+          "total_ai": 29,
+          "total_real": 31,
+          "tp": 0
+        },
+        "challenger_id": "C1",
+        "eligible": false
+      },
+      {
+        "G1_safety_coverage_aware": false,
+        "G1_status": "FAIL",
+        "G2_positive_detection": true,
+        "G3_baseline_superiority": true,
+        "candidate_id": "C1_B7_MEAN_PLATT_05",
+        "census": {
+          "ai_coverage": 0.4827586206896552,
+          "decided_ai": 14,
+          "decided_ai_tpr": 0.7857142857142857,
+          "decided_real": 28,
+          "empirical_fpr_on_decided": 0.25,
+          "end_to_end_ai_recall": 0.3793103448275862,
+          "inconclusive_ai": 15,
+          "inconclusive_real": 3,
+          "observed_fp_count": 7,
+          "real_coverage": 0.9032258064516129,
+          "total_ai": 29,
+          "total_real": 31,
+          "tp": 11
+        },
+        "challenger_id": "C1",
+        "eligible": false
+      },
+      {
+        "G1_safety_coverage_aware": false,
+        "G1_status": "FAIL",
+        "G2_positive_detection": true,
+        "G3_baseline_superiority": true,
+        "candidate_id": "C1_B7_MEAN_ISOTONIC_05",
+        "census": {
+          "ai_coverage": 0.4827586206896552,
+          "decided_ai": 14,
+          "decided_ai_tpr": 0.8571428571428571,
+          "decided_real": 28,
+          "empirical_fpr_on_decided": 0.42857142857142855,
+          "end_to_end_ai_recall": 0.41379310344827586,
+          "inconclusive_ai": 15,
+          "inconclusive_real": 3,
+          "observed_fp_count": 12,
+          "real_coverage": 0.9032258064516129,
+          "total_ai": 29,
+          "total_real": 31,
+          "tp": 12
+        },
+        "challenger_id": "C1",
+        "eligible": false
+      },
+      {
+        "G1_safety_coverage_aware": true,
+        "G1_status": "PASS",
+        "G2_positive_detection": false,
+        "G3_baseline_superiority": false,
+        "candidate_id": "C2_B7_TOP2_RAW_TAU1",
+        "census": {
+          "ai_coverage": 0.4827586206896552,
+          "decided_ai": 14,
+          "decided_ai_tpr": 0.0,
+          "decided_real": 28,
+          "empirical_fpr_on_decided": 0.0,
+          "end_to_end_ai_recall": 0.0,
+          "inconclusive_ai": 15,
+          "inconclusive_real": 3,
+          "observed_fp_count": 0,
+          "real_coverage": 0.9032258064516129,
+          "total_ai": 29,
+          "total_real": 31,
+          "tp": 0
+        },
+        "challenger_id": "C2",
+        "eligible": false
+      },
+      {
+        "G1_safety_coverage_aware": false,
+        "G1_status": "FAIL",
+        "G2_positive_detection": false,
+        "G3_baseline_superiority": false,
+        "candidate_id": "C2_B7_TOP3_RAW_TAU1",
+        "census": {
+          "ai_coverage": 0.4827586206896552,
+          "decided_ai": 14,
+          "decided_ai_tpr": 0.0,
+          "decided_real": 28,
+          "empirical_fpr_on_decided": 0.03571428571428571,
+          "end_to_end_ai_recall": 0.0,
+          "inconclusive_ai": 15,
+          "inconclusive_real": 3,
+          "observed_fp_count": 1,
+          "real_coverage": 0.9032258064516129,
+          "total_ai": 29,
+          "total_real": 31,
+          "tp": 0
+        },
+        "challenger_id": "C2",
+        "eligible": false
+      },
+      {
+        "G1_safety_coverage_aware": true,
+        "G1_status": "PASS",
+        "G2_positive_detection": false,
+        "G3_baseline_superiority": false,
+        "candidate_id": "C2_B7_TOP25PCT_RAW_TAU1",
+        "census": {
+          "ai_coverage": 0.4827586206896552,
+          "decided_ai": 14,
+          "decided_ai_tpr": 0.0,
+          "decided_real": 28,
+          "empirical_fpr_on_decided": 0.0,
+          "end_to_end_ai_recall": 0.0,
+          "inconclusive_ai": 15,
+          "inconclusive_real": 3,
+          "observed_fp_count": 0,
+          "real_coverage": 0.9032258064516129,
+          "total_ai": 29,
+          "total_real": 31,
+          "tp": 0
+        },
+        "challenger_id": "C2",
+        "eligible": false
+      },
+      {
+        "G1_safety_coverage_aware": false,
+        "G1_status": "FAIL",
+        "G2_positive_detection": false,
+        "G3_baseline_superiority": false,
+        "candidate_id": "C2_B7_MAX_RAW_TAU1",
+        "census": {
+          "ai_coverage": 0.4827586206896552,
+          "decided_ai": 14,
+          "decided_ai_tpr": 0.0,
+          "decided_real": 28,
+          "empirical_fpr_on_decided": 0.03571428571428571,
+          "end_to_end_ai_recall": 0.0,
+          "inconclusive_ai": 15,
+          "inconclusive_real": 3,
+          "observed_fp_count": 1,
+          "real_coverage": 0.9032258064516129,
+          "total_ai": 29,
+          "total_real": 31,
+          "tp": 0
+        },
+        "challenger_id": "C2",
+        "eligible": false
+      },
+      {
+        "G1_safety_coverage_aware": true,
+        "G1_status": "PASS",
+        "G2_positive_detection": false,
+        "G3_baseline_superiority": false,
+        "candidate_id": "C2_B7_P90_RAW_TAU1",
+        "census": {
+          "ai_coverage": 0.4827586206896552,
+          "decided_ai": 14,
+          "decided_ai_tpr": 0.0,
+          "decided_real": 28,
+          "empirical_fpr_on_decided": 0.0,
+          "end_to_end_ai_recall": 0.0,
+          "inconclusive_ai": 15,
+          "inconclusive_real": 3,
+          "observed_fp_count": 0,
+          "real_coverage": 0.9032258064516129,
+          "total_ai": 29,
+          "total_real": 31,
+          "tp": 0
+        },
+        "challenger_id": "C2",
+        "eligible": false
+      },
+      {
+        "G1_safety_coverage_aware": false,
+        "G1_status": "FAIL",
+        "G2_positive_detection": false,
+        "G3_baseline_superiority": false,
+        "candidate_id": "C2_B7_CONSEC2_RAW_TAU1",
+        "census": {
+          "ai_coverage": 0.4827586206896552,
+          "decided_ai": 14,
+          "decided_ai_tpr": 0.0,
+          "decided_real": 28,
+          "empirical_fpr_on_decided": 0.07142857142857142,
+          "end_to_end_ai_recall": 0.0,
+          "inconclusive_ai": 15,
+          "inconclusive_real": 3,
+          "observed_fp_count": 2,
+          "real_coverage": 0.9032258064516129,
+          "total_ai": 29,
+          "total_real": 31,
+          "tp": 0
+        },
+        "challenger_id": "C2",
+        "eligible": false
+      },
+      {
+        "G1_safety_coverage_aware": true,
+        "G1_status": "PASS",
+        "G2_positive_detection": false,
+        "G3_baseline_superiority": false,
+        "candidate_id": "C3_LIP_SIGMEAN_RAW_TAU1",
+        "census": {
+          "ai_coverage": 0.13793103448275862,
+          "decided_ai": 4,
+          "decided_ai_tpr": 0.0,
+          "decided_real": 21,
+          "empirical_fpr_on_decided": 0.0,
+          "end_to_end_ai_recall": 0.0,
+          "inconclusive_ai": 25,
+          "inconclusive_real": 10,
+          "observed_fp_count": 0,
+          "real_coverage": 0.6774193548387096,
+          "total_ai": 29,
+          "total_real": 31,
+          "tp": 0
+        },
+        "challenger_id": "C3",
+        "eligible": false
+      },
+      {
+        "G1_safety_coverage_aware": true,
+        "G1_status": "PASS",
+        "G2_positive_detection": false,
+        "G3_baseline_superiority": false,
+        "candidate_id": "C3_LIP_MEANSIG_RAW_TAU1",
+        "census": {
+          "ai_coverage": 0.13793103448275862,
+          "decided_ai": 4,
+          "decided_ai_tpr": 0.0,
+          "decided_real": 21,
+          "empirical_fpr_on_decided": 0.0,
+          "end_to_end_ai_recall": 0.0,
+          "inconclusive_ai": 25,
+          "inconclusive_real": 10,
+          "observed_fp_count": 0,
+          "real_coverage": 0.6774193548387096,
+          "total_ai": 29,
+          "total_real": 31,
+          "tp": 0
+        },
+        "challenger_id": "C3",
+        "eligible": false
+      },
+      {
+        "G1_safety_coverage_aware": false,
+        "G1_status": "FAIL",
+        "G2_positive_detection": false,
+        "G3_baseline_superiority": false,
+        "candidate_id": "C3_LIP_MAXSIG_RAW_TAU1",
+        "census": {
+          "ai_coverage": 0.13793103448275862,
+          "decided_ai": 4,
+          "decided_ai_tpr": 0.0,
+          "decided_real": 21,
+          "empirical_fpr_on_decided": 0.047619047619047616,
+          "end_to_end_ai_recall": 0.0,
+          "inconclusive_ai": 25,
+          "inconclusive_real": 10,
+          "observed_fp_count": 1,
+          "real_coverage": 0.6774193548387096,
+          "total_ai": 29,
+          "total_real": 31,
+          "tp": 0
+        },
+        "challenger_id": "C3",
+        "eligible": false
+      },
+      {
+        "G1_safety_coverage_aware": true,
+        "G1_status": "PASS",
+        "G2_positive_detection": false,
+        "G3_baseline_superiority": false,
+        "candidate_id": "C3_LIP_TOP2_RAW_TAU1",
+        "census": {
+          "ai_coverage": 0.13793103448275862,
+          "decided_ai": 4,
+          "decided_ai_tpr": 0.0,
+          "decided_real": 21,
+          "empirical_fpr_on_decided": 0.0,
+          "end_to_end_ai_recall": 0.0,
+          "inconclusive_ai": 25,
+          "inconclusive_real": 10,
+          "observed_fp_count": 0,
+          "real_coverage": 0.6774193548387096,
+          "total_ai": 29,
+          "total_real": 31,
+          "tp": 0
+        },
+        "challenger_id": "C3",
+        "eligible": false
+      },
+      {
+        "G1_safety_coverage_aware": false,
+        "G1_status": "FAIL",
+        "G2_positive_detection": false,
+        "G3_baseline_superiority": false,
+        "candidate_id": "C4_B7_MEAN_LIP_OR",
+        "census": {
+          "ai_coverage": 0.4827586206896552,
+          "decided_ai": 14,
+          "decided_ai_tpr": 0.0,
+          "decided_real": 28,
+          "empirical_fpr_on_decided": 0.03571428571428571,
+          "end_to_end_ai_recall": 0.0,
+          "inconclusive_ai": 15,
+          "inconclusive_real": 3,
+          "observed_fp_count": 1,
+          "real_coverage": 0.9032258064516129,
+          "total_ai": 29,
+          "total_real": 31,
+          "tp": 0
+        },
+        "challenger_id": "C4",
+        "eligible": false
+      },
+      {
+        "G1_safety_coverage_aware": false,
+        "G1_status": "FAIL",
+        "G2_positive_detection": false,
+        "G3_baseline_superiority": false,
+        "candidate_id": "C4_B7_TOP3_LIP_OR",
+        "census": {
+          "ai_coverage": 0.4827586206896552,
+          "decided_ai": 14,
+          "decided_ai_tpr": 0.0,
+          "decided_real": 28,
+          "empirical_fpr_on_decided": 0.03571428571428571,
+          "end_to_end_ai_recall": 0.0,
+          "inconclusive_ai": 15,
+          "inconclusive_real": 3,
+          "observed_fp_count": 1,
+          "real_coverage": 0.9032258064516129,
+          "total_ai": 29,
+          "total_real": 31,
+          "tp": 0
+        },
+        "challenger_id": "C4",
+        "eligible": false
+      }
+    ],
+    "production_baseline_reference_recall": 0.0,
+    "reason": "Mechanical winner C2_B7_P90_RAW_TAU1 achieved 0 TP / 29 total AI (end-to-end recall 0.0%) on VAL. Every candidate with non-zero recall produced observed false positives on decided REAL controls (C1_B7_MEAN_PLATT_05: 11 TP / 7 FP; C1_B7_MEAN_ISOTONIC_05: 12 TP / 12 FP).",
+    "total_candidates_evaluated": 15
+  },
+  "summary": "R18 characterised and calibrated the local detectors on an expanded 306-clip corpus. SVD was externally blocked by NVIDIA quota exhaustion and was not part of any challenger. No candidate achieved non-zero VAL AI recall without observed false positives on decided REAL controls. The Promotion Eligibility Gate failed, LOCKED_TEST stays SEALED_UNSCORED, and the verdict is NO PROMOTION. Production ruleset r9-v5.0.0 remains in force unchanged.",
+  "task": "R18-T6"
+}

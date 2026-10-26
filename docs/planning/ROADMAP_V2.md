@@ -1074,12 +1074,15 @@ Determine whether InspectRoot's current forensic detectors have sufficient discr
 - **R18-T3 — Dataset Freeze & Leakage-Safe Split** (CLOSED)
 - **R18-T4 — Detector Characterization** (CLOSED — FINAL PASS / PARTIAL COMPLETE / SVD EXTERNALLY BLOCKED)
 - **R18-T5 — Temporal Aggregation & Calibration Challengers** (CLOSED — FINAL PASS / NO VIABLE CHALLENGER)
-- **R18-T6 — Locked Evaluation & Promotion Decision**
+- **R18-T6 — Locked Evaluation & Promotion Decision** (CLOSED — run as Promotion-Eligibility Evaluation & Phase Closure / NO PROMOTION)
+
+**Phase status: R18 — COMPLETED / CLOSED. Outcome: NO PROMOTION. Production: `r9-v5.0.0` retained unchanged. LOCKED_TEST: `SEALED_UNSCORED`.**
 
 ### R18-T1 — Existing Corpus Inventory & Dataset Gap Analysis (CLOSED)
 - **Objective:** Determine exactly what usable video material already exists under `/home/adentechio/deepguard-corpus/` before anything new is sourced: a deterministic, read-only catalogue (ffprobe + SHA-256), ground-truth confidence from an explicit trust-anchor allowlist only, technical inspectability tracked separately, and quantified gaps against the R18 target.
 - **Closure Criteria:** Inventory and gap analysis written; no corpus file modified; no detector, model or production analysis run; folder names never used as GT evidence; truth conflicts quarantined as `AMBIGUOUS`; no dataset admission decided.
 - **Status:** CLOSED. Architect FINAL PASS on 2026-10-20 (after PASS WITH FIXES). 6,760 media paths → 3,789 unique digests (3,765 INSPECTABLE, 24 UNREADABLE audio-only). GT confidence: 30 VERIFIED_AI, 25 VERIFIED_REAL, 3,697 LABEL_PRESENT_BUT_GT_INSUFFICIENT, 17 UNLABELED, 20 AMBIGUOUS; 0 truth conflicts. VERIFIED comes only from git-tracked anchors: historical docs/ai-only provenance records were not treated as sufficient trust anchors. **Verified ∧ inspectable = 55** (30 AI from 4 source clusters: Sora/Veo/Runway; 25 REAL: 15 NASA spacecraft, official-source capture statement + 10 R16 owner camera originals, owner-attested with a tracked hash anchor in `scripts/eval/r16_t6_pilot_dataset.py` ROOTS) → shortfall **245–445** against 300–500. Missing generators: Kling, Hailuo/MiniMax, Luma, Pika; missing REAL domains: webcam, interview/talking-head, podcast, street/outdoor, nature, vehicle, product, general faceless; face/talking-head metadata documented for 0 items (no detector run). Real-TurnTurk carries no camera video (rendered → AMBIGUOUS). `r17_t3_work` was scanned only as a narrow exception to recover the tracked-anchored frozen R17 clips. VCD1 is not verified (T2 source/provenance review). Records: `scripts/eval/baselines/r18_t1_corpus_inventory.json`, `scripts/eval/baselines/r18_t1_gap_analysis.json`.
+
 
 ### R18-T2 — Automated Dataset Sourcing & Ground-Truth Validation (CLOSED)
 - **Objective:** Expand the verified, inspectable set toward ~350 cases across ≥ 60 independent source clusters from primary provenance only (seven-field external schema with independently established usage rights; VCD1 against its upstream), with derived face/talking-head annotations kept separate from ground truth.
@@ -1119,6 +1122,24 @@ Determine whether InspectRoot's current forensic detectors have sufficient discr
 - **Carry-forward to R18-T6 (Architect ruling):** run T6 in practice as a **Promotion Eligibility Gate / R18 Closure**. The pre-registered eligibility gate opens T6: R18-T5 produced no viable challenger; mechanical winner `C2_B7_P90_RAW_TAU1` (VAL: 0/28 FP, 0/14 decided-AI TP, 0/29 end-to-end recall) → **NOT ELIGIBLE FOR LOCKED_TEST PROMOTION EVALUATION**. LOCKED_TEST remains unopened (kept for a future detector or challenger). R18 promotion decision = **NO PROMOTION**.
 - **Verification:** 42 new tests; eval suite 578. DEV-phase outputs and the challenger spec are byte-identical on rerun. Corpus, `apps/*`, Compose and thresholds are unchanged.
 - **Records:** `scripts/eval/r18_t5_calibrate.py`, `scripts/eval/specs/r18_t5_{selection_policy,candidate_registry,challenger_spec}.json`, `scripts/eval/baselines/r18_t5_{aggregation_results,calibration_results,val_scores,val_evaluation}.json`, `docs/ai/r18_t5_calibration_report.md`.
+
+### R18-T6 — Promotion-Eligibility Evaluation & Phase Closure (CLOSED — NO PROMOTION)
+- **Objective:** Apply a coverage-aware Promotion Eligibility Gate to the frozen R18-T5 VAL evidence, record the R18 promotion decision, and close the phase. No detector, scoring, calibration, threshold or dataset work, and no LOCKED_TEST evaluation.
+- **Status:** CLOSED. Executed 2026-10-26 under the Architect PLAN PASS (rev 2) and the blocker ruling of the same day.
+  - **Inputs verified by full SHA-256:** freeze manifest `8197e024…`, registry seal `e4bdc956…`, policy seal `1f6ea091…`, VAL evaluation `75c60b66…`, challenger spec `6ce9d91c…`. The spec digest is the committed raw file's (81880af); it replaces the plan's `138bb67f…`, which had no provenance (Architect ruling).
+  - **Gate:** G1 safety: NOT_EVALUABLE (fail) when no REAL was decided, otherwise 0 observed FP on decided REAL. G2: end-to-end AI recall > 0 and decided-AI TPR > 0. G3: recall > production reference recall (0.0). Full REAL/AI coverage census per candidate. No significance test, coverage minimum or new threshold.
+  - **Result (derived from `r18_t5_val_evaluation.json`):** 15 evaluated, **0 eligible → `FAIL — NO_VIABLE_CHALLENGER_ADMITTED`**.
+    - 6 candidates pass G1 (C2 P90/TOP2/TOP25PCT, C3 SIGMEAN/MEANSIG/TOP2), all with 0 TP.
+    - Only Platt (11/29 TP, 7/28 FP) and isotonic (12/29 TP, 12/28 FP) have positive recall; both fail G1.
+    - Mean τ1%, Top-3, Max, Consec-2, Lip MaxSig and both C4s fail G1 and G2 together.
+  - **Decision:** `NO_PROMOTION`, `RETAIN_PRODUCTION_UNMODIFIED`; `r9-v5.0.0` and its thresholds unchanged.
+  - **LOCKED_TEST** (91 cases / 74 clusters) stays `SEALED_UNSCORED`. It was never used post-freeze for detector scoring, calibration, challenger selection, or promotion evaluation.
+- **Verification:** 40 new tests; eval suite 618. The decision record is byte-identical on rerun. The frozen T3/T5 artifacts, corpus, `apps/*`, Compose and thresholds are unchanged.
+- **Carry-forward:** a future promotion attempt needs a challenger that clears G1–G3 on VAL before LOCKED_TEST may be scored. Prerequisites:
+  - SVD characterisation once the NVIDIA quota allows;
+  - wider detector coverage (faceless media, talking-head AI);
+  - REAL controls that span the VAL domains where B7 false-alarms.
+- **Records:** `scripts/eval/r18_t6_promote.py`, `scripts/eval/specs/r18_t6_promotion_decision.json`, `docs/ai/r18_t6_locked_evaluation_report.md`.
 
 #### Phase Rules:
 1. **Production Isolation:** No change to `apps/*`, production DB/schema, `docker-compose.yml`, active ruleset, thresholds, or forensic semantics during T1–T5. `r9-v5.0.0` remains production unless R18-T6 explicitly approves a new immutable ruleset.
