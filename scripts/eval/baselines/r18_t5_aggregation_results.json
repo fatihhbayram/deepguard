@@ -1,0 +1,1327 @@
+{
+  "authority": "r18_t5_implementation_plan.md (rev 5)",
+  "detectors": {
+    "face_manipulation": {
+      "consecutive_high_m2": {
+        "definition": "max_t min(p_t, p_t+1) over frame order; min(p) when n < 2",
+        "discrimination": {
+          "auprc": 0.6984710718589616,
+          "auprc_prevalence_baseline": 0.3963963963963964,
+          "auroc": 0.8270013568521031,
+          "bootstrap": {
+            "ci_level": 0.95,
+            "ci_method": "percentile [2.5, 97.5] over valid replicates",
+            "intervals": {
+              "auprc": [
+                0.596567575705138,
+                0.8240623533026298
+              ],
+              "auroc": [
+                0.7347581162876009,
+                0.9034096479500892
+              ]
+            },
+            "invalid_replicate_count": 0,
+            "replicates": 1000,
+            "resampling": "class-stratified source-cluster (whole clusters, with replacement)",
+            "seed": 20261021,
+            "valid_replicate_count": 1000
+          },
+          "usable_ai": 44,
+          "usable_real": 67
+        },
+        "distribution": {
+          "ai": {
+            "count": 44,
+            "iqr": 0.3934136852622032,
+            "max": 0.8854144811630249,
+            "mean": 0.5287918567826803,
+            "median": 0.6278963387012482,
+            "min": 0.030192282050848007,
+            "p10": 0.11856387928128242,
+            "p90": 0.8024153053760529,
+            "q1": 0.31247714906930923,
+            "q3": 0.7058908343315125,
+            "std": 0.260221208433059
+          },
+          "cohens_d": 1.236869351183379,
+          "real": {
+            "count": 67,
+            "iqr": 0.36459208372980356,
+            "max": 0.8380002379417419,
+            "mean": 0.1936286797455109,
+            "median": 0.01940230280160904,
+            "min": 0.004740207456052303,
+            "p10": 0.008416960760951043,
+            "p90": 0.7073442101478576,
+            "q1": 0.010045460425317287,
+            "q3": 0.37463754415512085,
+            "std": 0.277760617802175
+          },
+          "wasserstein_distance": 0.3351631770371693
+        },
+        "fixed_fpr_operating_points": [
+          {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.09090909090909091,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.0,
+            "threshold": 0.838000237941742,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.09090909090909091,
+            "true_positives": 4,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.09090909090909091,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.01,
+            "threshold": 0.838000237941742,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.09090909090909091,
+            "true_positives": 4,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          {
+            "achievable_empirical_fpr": 0.04477611940298507,
+            "allowed_false_positives": 3,
+            "false_positives": 3,
+            "interpolated_roc_tpr": 0.20454545454545456,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.05,
+            "threshold": 0.7671587467193605,
+            "threshold_rule": "nextafter(sorted_desc(REAL)[3], inf)",
+            "tpr_at_achievable_fpr": 0.20454545454545456,
+            "true_positives": 9,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          }
+        ],
+        "production_aggregation": false,
+        "usable_ai": 44,
+        "usable_real": 67
+      },
+      "max": {
+        "definition": "max(p)",
+        "discrimination": {
+          "auprc": 0.6622400474826046,
+          "auprc_prevalence_baseline": 0.3963963963963964,
+          "auroc": 0.8073270013568521,
+          "bootstrap": {
+            "ci_level": 0.95,
+            "ci_method": "percentile [2.5, 97.5] over valid replicates",
+            "intervals": {
+              "auprc": [
+                0.5625628838043958,
+                0.799379465650006
+              ],
+              "auroc": [
+                0.7145570507429213,
+                0.885527461377324
+              ]
+            },
+            "invalid_replicate_count": 0,
+            "replicates": 1000,
+            "resampling": "class-stratified source-cluster (whole clusters, with replacement)",
+            "seed": 20261021,
+            "valid_replicate_count": 1000
+          },
+          "usable_ai": 44,
+          "usable_real": 67
+        },
+        "distribution": {
+          "ai": {
+            "count": 44,
+            "iqr": 0.3016616255044937,
+            "max": 0.9855865240097046,
+            "mean": 0.6890436603095044,
+            "median": 0.7294919490814209,
+            "min": 0.04046296700835228,
+            "p10": 0.30043356120586395,
+            "p90": 0.9094943583011628,
+            "q1": 0.5726049989461899,
+            "q3": 0.8742666244506836,
+            "std": 0.23329429824375378
+          },
+          "cohens_d": 1.2815971604161909,
+          "real": {
+            "count": 67,
+            "iqr": 0.5970666706562042,
+            "max": 0.960033118724823,
+            "mean": 0.2986883122140347,
+            "median": 0.07973037660121918,
+            "min": 0.006356109865009785,
+            "p10": 0.010614264197647572,
+            "p90": 0.8646855592727661,
+            "q1": 0.017738908529281616,
+            "q3": 0.6148055791854858,
+            "std": 0.3431544077507922
+          },
+          "wasserstein_distance": 0.3903553480954697
+        },
+        "fixed_fpr_operating_points": [
+          {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.022727272727272728,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.0,
+            "threshold": 0.9600331187248231,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.022727272727272728,
+            "true_positives": 1,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.06840909090909092,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.01,
+            "threshold": 0.9600331187248231,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.022727272727272728,
+            "true_positives": 1,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          {
+            "achievable_empirical_fpr": 0.04477611940298507,
+            "allowed_false_positives": 3,
+            "false_positives": 3,
+            "interpolated_roc_tpr": 0.21363636363636368,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.05,
+            "threshold": 0.8804146051406861,
+            "threshold_rule": "nextafter(sorted_desc(REAL)[3], inf)",
+            "tpr_at_achievable_fpr": 0.18181818181818182,
+            "true_positives": 8,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          }
+        ],
+        "production_aggregation": false,
+        "usable_ai": 44,
+        "usable_real": 67
+      },
+      "mean": {
+        "definition": "mean(p) over B7 frame probabilities (production clip score)",
+        "discrimination": {
+          "auprc": 0.7050690426976721,
+          "auprc_prevalence_baseline": 0.3963963963963964,
+          "auroc": 0.8405698778833107,
+          "bootstrap": {
+            "ci_level": 0.95,
+            "ci_method": "percentile [2.5, 97.5] over valid replicates",
+            "intervals": {
+              "auprc": [
+                0.5981741113177154,
+                0.8398060283738095
+              ],
+              "auroc": [
+                0.749249067164179,
+                0.917009747911162
+              ]
+            },
+            "invalid_replicate_count": 0,
+            "replicates": 1000,
+            "resampling": "class-stratified source-cluster (whole clusters, with replacement)",
+            "seed": 20261021,
+            "valid_replicate_count": 1000
+          },
+          "usable_ai": 44,
+          "usable_real": 67
+        },
+        "distribution": {
+          "ai": {
+            "count": 44,
+            "iqr": 0.36754760006442666,
+            "max": 0.8810431361198425,
+            "mean": 0.5188864477264777,
+            "median": 0.6260666747887929,
+            "min": 0.03436068817973137,
+            "p10": 0.1945939998064811,
+            "p90": 0.7981318295001983,
+            "q1": 0.30893500288948417,
+            "q3": 0.6764826029539108,
+            "std": 0.2334896798330702
+          },
+          "cohens_d": 1.330527107280728,
+          "real": {
+            "count": 67,
+            "iqr": 0.2322935216652695,
+            "max": 0.8487463196118673,
+            "mean": 0.18451452150765235,
+            "median": 0.0300878137932159,
+            "min": 0.005033294146414846,
+            "p10": 0.008044033194892108,
+            "p90": 0.6358179220131465,
+            "q1": 0.009875302523141727,
+            "q3": 0.24216882418841124,
+            "std": 0.2622662178277374
+          },
+          "wasserstein_distance": 0.3343719262188254
+        },
+        "fixed_fpr_operating_points": [
+          {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.06818181818181818,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.0,
+            "threshold": 0.8487463196118674,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.06818181818181818,
+            "true_positives": 3,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.06818181818181818,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.01,
+            "threshold": 0.8487463196118674,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.06818181818181818,
+            "true_positives": 3,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          {
+            "achievable_empirical_fpr": 0.04477611940298507,
+            "allowed_false_positives": 3,
+            "false_positives": 3,
+            "interpolated_roc_tpr": 0.14431818181818182,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.05,
+            "threshold": 0.7536134521166484,
+            "threshold_rule": "nextafter(sorted_desc(REAL)[3], inf)",
+            "tpr_at_achievable_fpr": 0.13636363636363635,
+            "true_positives": 6,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          }
+        ],
+        "max_abs_diff_vs_reported_score": 0.0,
+        "production_aggregation": true,
+        "usable_ai": 44,
+        "usable_real": 67
+      },
+      "median": {
+        "definition": "median(p)",
+        "discrimination": {
+          "auprc": 0.6916863374691877,
+          "auprc_prevalence_baseline": 0.3963963963963964,
+          "auroc": 0.835820895522388,
+          "bootstrap": {
+            "ci_level": 0.95,
+            "ci_method": "percentile [2.5, 97.5] over valid replicates",
+            "intervals": {
+              "auprc": [
+                0.5847275131119837,
+                0.8235019839849322
+              ],
+              "auroc": [
+                0.7417492225243023,
+                0.915009965699453
+              ]
+            },
+            "invalid_replicate_count": 0,
+            "replicates": 1000,
+            "resampling": "class-stratified source-cluster (whole clusters, with replacement)",
+            "seed": 20261021,
+            "valid_replicate_count": 1000
+          },
+          "usable_ai": 44,
+          "usable_real": 67
+        },
+        "distribution": {
+          "ai": {
+            "count": 44,
+            "iqr": 0.4003073573112488,
+            "max": 0.8810431361198425,
+            "mean": 0.5023159678094089,
+            "median": 0.5904775857925415,
+            "min": 0.027741966769099236,
+            "p10": 0.12031158357858658,
+            "p90": 0.7990220159292222,
+            "q1": 0.2978309243917465,
+            "q3": 0.6981382817029953,
+            "std": 0.26218256944555224
+          },
+          "cohens_d": 1.2295993712063826,
+          "real": {
+            "count": 67,
+            "iqr": 0.13175038527697325,
+            "max": 0.8443388938903809,
+            "mean": 0.17022548992631595,
+            "median": 0.015837564133107662,
+            "min": 0.004577858140692115,
+            "p10": 0.0071966624818742275,
+            "p90": 0.6853967249393463,
+            "q1": 0.008812111802399158,
+            "q3": 0.1405624970793724,
+            "std": 0.2751037215681702
+          },
+          "wasserstein_distance": 0.332090477883093
+        },
+        "fixed_fpr_operating_points": [
+          {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.06818181818181818,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.0,
+            "threshold": 0.844338893890381,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.06818181818181818,
+            "true_positives": 3,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.06818181818181818,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.01,
+            "threshold": 0.844338893890381,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.06818181818181818,
+            "true_positives": 3,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          {
+            "achievable_empirical_fpr": 0.04477611940298507,
+            "allowed_false_positives": 3,
+            "false_positives": 3,
+            "interpolated_roc_tpr": 0.20454545454545456,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.05,
+            "threshold": 0.7376554906368257,
+            "threshold_rule": "nextafter(sorted_desc(REAL)[3], inf)",
+            "tpr_at_achievable_fpr": 0.20454545454545456,
+            "true_positives": 9,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          }
+        ],
+        "production_aggregation": false,
+        "usable_ai": 44,
+        "usable_real": 67
+      },
+      "p90": {
+        "definition": "numpy percentile(p, 90), linear interpolation",
+        "discrimination": {
+          "auprc": 0.6905266756517255,
+          "auprc_prevalence_baseline": 0.3963963963963964,
+          "auroc": 0.830393487109905,
+          "bootstrap": {
+            "ci_level": 0.95,
+            "ci_method": "percentile [2.5, 97.5] over valid replicates",
+            "intervals": {
+              "auprc": [
+                0.5878592782047641,
+                0.8319266004810313
+              ],
+              "auroc": [
+                0.7445011890255687,
+                0.905026365817468
+              ]
+            },
+            "invalid_replicate_count": 0,
+            "replicates": 1000,
+            "resampling": "class-stratified source-cluster (whole clusters, with replacement)",
+            "seed": 20261021,
+            "valid_replicate_count": 1000
+          },
+          "usable_ai": 44,
+          "usable_real": 67
+        },
+        "distribution": {
+          "ai": {
+            "count": 44,
+            "iqr": 0.3129875428974629,
+            "max": 0.9592357456684113,
+            "mean": 0.6437705757773736,
+            "median": 0.6893087327480316,
+            "min": 0.03885573670268059,
+            "p10": 0.28038845419883723,
+            "p90": 0.8755982828140259,
+            "q1": 0.5296886749565601,
+            "q3": 0.842676217854023,
+            "std": 0.22771621961864244
+          },
+          "cohens_d": 1.3727629457582882,
+          "real": {
+            "count": 67,
+            "iqr": 0.5248045447282493,
+            "max": 0.9487379252910614,
+            "mean": 0.2547344846011543,
+            "median": 0.04378880206495524,
+            "min": 0.006030446197837591,
+            "p10": 0.009501656517386436,
+            "p90": 0.8054165029525757,
+            "q1": 0.013823765236884354,
+            "q3": 0.5386283099651337,
+            "std": 0.31441198545132165
+          },
+          "wasserstein_distance": 0.3890360911762193
+        },
+        "fixed_fpr_operating_points": [
+          {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.022727272727272728,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.0,
+            "threshold": 0.9487379252910615,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.022727272727272728,
+            "true_positives": 1,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.06840909090909092,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.01,
+            "threshold": 0.9487379252910615,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.022727272727272728,
+            "true_positives": 1,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          {
+            "achievable_empirical_fpr": 0.04477611940298507,
+            "allowed_false_positives": 3,
+            "false_positives": 3,
+            "interpolated_roc_tpr": 0.19886363636363638,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.05,
+            "threshold": 0.858128046989441,
+            "threshold_rule": "nextafter(sorted_desc(REAL)[3], inf)",
+            "tpr_at_achievable_fpr": 0.1590909090909091,
+            "true_positives": 7,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          }
+        ],
+        "production_aggregation": false,
+        "usable_ai": 44,
+        "usable_real": 67
+      },
+      "top_k_mean_k2": {
+        "definition": "mean of the 2 highest p (all when fewer)",
+        "discrimination": {
+          "auprc": 0.6695235430220254,
+          "auprc_prevalence_baseline": 0.3963963963963964,
+          "auroc": 0.8219131614654003,
+          "bootstrap": {
+            "ci_level": 0.95,
+            "ci_method": "percentile [2.5, 97.5] over valid replicates",
+            "intervals": {
+              "auprc": [
+                0.5642098988654727,
+                0.8181483934600847
+              ],
+              "auroc": [
+                0.7344520924703327,
+                0.8966332205029012
+              ]
+            },
+            "invalid_replicate_count": 0,
+            "replicates": 1000,
+            "resampling": "class-stratified source-cluster (whole clusters, with replacement)",
+            "seed": 20261021,
+            "valid_replicate_count": 1000
+          },
+          "usable_ai": 44,
+          "usable_real": 67
+        },
+        "distribution": {
+          "ai": {
+            "count": 44,
+            "iqr": 0.2904793620109558,
+            "max": 0.9667645394802094,
+            "mean": 0.6343447305262089,
+            "median": 0.6763082444667816,
+            "min": 0.03644489124417305,
+            "p10": 0.2962776839733124,
+            "p90": 0.8743470191955567,
+            "q1": 0.5141837373375893,
+            "q3": 0.8046630993485451,
+            "std": 0.22493161599245914
+          },
+          "cohens_d": 1.3325623918255174,
+          "real": {
+            "count": 67,
+            "iqr": 0.5534581071697176,
+            "max": 0.9519651234149933,
+            "mean": 0.25922056456416176,
+            "median": 0.06112306006252766,
+            "min": 0.006123492959886789,
+            "p10": 0.009919875115156174,
+            "p90": 0.7728615522384643,
+            "q1": 0.015067222062498331,
+            "q3": 0.5685253292322159,
+            "std": 0.31290948718218936
+          },
+          "wasserstein_distance": 0.37512416596204706
+        },
+        "fixed_fpr_operating_points": [
+          {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.022727272727272728,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.0,
+            "threshold": 0.9519651234149934,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.022727272727272728,
+            "true_positives": 1,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.037954545454545456,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.01,
+            "threshold": 0.9519651234149934,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.022727272727272728,
+            "true_positives": 1,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          {
+            "achievable_empirical_fpr": 0.04477611940298507,
+            "allowed_false_positives": 3,
+            "false_positives": 3,
+            "interpolated_roc_tpr": 0.14431818181818182,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.05,
+            "threshold": 0.8508121967315675,
+            "threshold_rule": "nextafter(sorted_desc(REAL)[3], inf)",
+            "tpr_at_achievable_fpr": 0.13636363636363635,
+            "true_positives": 6,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          }
+        ],
+        "production_aggregation": false,
+        "usable_ai": 44,
+        "usable_real": 67
+      },
+      "top_k_mean_k3": {
+        "definition": "mean of the 3 highest p (all when fewer)",
+        "discrimination": {
+          "auprc": 0.6749437228021147,
+          "auprc_prevalence_baseline": 0.3963963963963964,
+          "auroc": 0.8314111261872456,
+          "bootstrap": {
+            "ci_level": 0.95,
+            "ci_method": "percentile [2.5, 97.5] over valid replicates",
+            "intervals": {
+              "auprc": [
+                0.5677384061889218,
+                0.8260034341329157
+              ],
+              "auroc": [
+                0.7431023969722456,
+                0.9082777219670877
+              ]
+            },
+            "invalid_replicate_count": 0,
+            "replicates": 1000,
+            "resampling": "class-stratified source-cluster (whole clusters, with replacement)",
+            "seed": 20261021,
+            "valid_replicate_count": 1000
+          },
+          "usable_ai": 44,
+          "usable_real": 67
+        },
+        "distribution": {
+          "ai": {
+            "count": 44,
+            "iqr": 0.2985001852114995,
+            "max": 0.956782062848409,
+            "mean": 0.5995538217495336,
+            "median": 0.6543028056621552,
+            "min": 0.03436068817973137,
+            "p10": 0.2551254284878572,
+            "p90": 0.8589309453964235,
+            "q1": 0.4887890766064326,
+            "q3": 0.7872892618179321,
+            "std": 0.2238322626653535
+          },
+          "cohens_d": 1.3803977720054854,
+          "real": {
+            "count": 67,
+            "iqr": 0.41858388095473253,
+            "max": 0.8882883985837301,
+            "mean": 0.2310849224027265,
+            "median": 0.046015397335092224,
+            "min": 0.0058448912265400095,
+            "p10": 0.009425855800509452,
+            "p90": 0.7589590748151143,
+            "q1": 0.013438944549610216,
+            "q3": 0.43202282550434273,
+            "std": 0.29160113422930256
+          },
+          "wasserstein_distance": 0.3684688993468072
+        },
+        "fixed_fpr_operating_points": [
+          {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.022727272727272728,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.0,
+            "threshold": 0.8882883985837302,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.022727272727272728,
+            "true_positives": 1,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.037954545454545456,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.01,
+            "threshold": 0.8882883985837302,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.022727272727272728,
+            "true_positives": 1,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          {
+            "achievable_empirical_fpr": 0.04477611940298507,
+            "allowed_false_positives": 3,
+            "false_positives": 3,
+            "interpolated_roc_tpr": 0.12954545454545455,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.05,
+            "threshold": 0.8276997208595277,
+            "threshold_rule": "nextafter(sorted_desc(REAL)[3], inf)",
+            "tpr_at_achievable_fpr": 0.11363636363636363,
+            "true_positives": 5,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          }
+        ],
+        "production_aggregation": false,
+        "usable_ai": 44,
+        "usable_real": 67
+      },
+      "top_k_mean_top25pct": {
+        "definition": "mean of the ceil(0.25 n) highest p, at least 1",
+        "discrimination": {
+          "auprc": 0.686022497054868,
+          "auprc_prevalence_baseline": 0.3963963963963964,
+          "auroc": 0.8263229308005428,
+          "bootstrap": {
+            "ci_level": 0.95,
+            "ci_method": "percentile [2.5, 97.5] over valid replicates",
+            "intervals": {
+              "auprc": [
+                0.5815009228709211,
+                0.8282299300990039
+              ],
+              "auroc": [
+                0.741911816310298,
+                0.9016216585188267
+              ]
+            },
+            "invalid_replicate_count": 0,
+            "replicates": 1000,
+            "resampling": "class-stratified source-cluster (whole clusters, with replacement)",
+            "seed": 20261021,
+            "valid_replicate_count": 1000
+          },
+          "usable_ai": 44,
+          "usable_real": 67
+        },
+        "distribution": {
+          "ai": {
+            "count": 44,
+            "iqr": 0.2636851444840431,
+            "max": 0.9667645394802094,
+            "mean": 0.6593672200529412,
+            "median": 0.6919097900390625,
+            "min": 0.04046296700835228,
+            "p10": 0.30043356120586395,
+            "p90": 0.8804930865764617,
+            "q1": 0.5726049989461899,
+            "q3": 0.836290143430233,
+            "std": 0.2274906105513674
+          },
+          "cohens_d": 1.354064357022114,
+          "real": {
+            "count": 67,
+            "iqr": 0.5840214095078409,
+            "max": 0.9519651234149933,
+            "mean": 0.26881456356356614,
+            "median": 0.06112306006252766,
+            "min": 0.006123492959886789,
+            "p10": 0.009919875115156174,
+            "p90": 0.8166174709796905,
+            "q1": 0.015067222062498331,
+            "q3": 0.5990886315703392,
+            "std": 0.3219865509518689
+          },
+          "wasserstein_distance": 0.3905526564893751
+        },
+        "fixed_fpr_operating_points": [
+          {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.022727272727272728,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.0,
+            "threshold": 0.9519651234149934,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.022727272727272728,
+            "true_positives": 1,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.06840909090909092,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.01,
+            "threshold": 0.9519651234149934,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.022727272727272728,
+            "true_positives": 1,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          {
+            "achievable_empirical_fpr": 0.04477611940298507,
+            "allowed_false_positives": 3,
+            "false_positives": 3,
+            "interpolated_roc_tpr": 0.18181818181818182,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.05,
+            "threshold": 0.8658641576766969,
+            "threshold_rule": "nextafter(sorted_desc(REAL)[3], inf)",
+            "tpr_at_achievable_fpr": 0.18181818181818182,
+            "true_positives": 8,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          }
+        ],
+        "production_aggregation": false,
+        "usable_ai": 44,
+        "usable_real": 67
+      }
+    },
+    "lip_forensics": {
+      "max_sigmoid": {
+        "definition": "max(sigmoid(z))",
+        "discrimination": {
+          "auprc": 0.5897546897546897,
+          "auprc_prevalence_baseline": 0.15,
+          "auroc": 0.9084967320261438,
+          "bootstrap": {
+            "ci_level": 0.95,
+            "ci_method": "percentile [2.5, 97.5] over valid replicates",
+            "intervals": {
+              "auprc": [
+                0.37651317332023854,
+                0.8729498106060606
+              ],
+              "auroc": [
+                0.8095238095238095,
+                0.9706092436974789
+              ]
+            },
+            "invalid_replicate_count": 0,
+            "replicates": 1000,
+            "resampling": "class-stratified source-cluster (whole clusters, with replacement)",
+            "seed": 20261021,
+            "valid_replicate_count": 1000
+          },
+          "usable_ai": 9,
+          "usable_real": 51
+        },
+        "distribution": {
+          "ai": {
+            "count": 9,
+            "iqr": 0.13865524311860938,
+            "max": 0.9482986761748533,
+            "mean": 0.4271655648047738,
+            "median": 0.420271657447052,
+            "min": 0.00867386992072707,
+            "p10": 0.14325491157672562,
+            "p90": 0.6617112046788662,
+            "q1": 0.3660193710547966,
+            "q3": 0.504674614173406,
+            "std": 0.26165025469590036
+          },
+          "cohens_d": 1.8706864242837464,
+          "real": {
+            "count": 51,
+            "iqr": 0.018986178393678305,
+            "max": 0.7524230468210134,
+            "mean": 0.07562582801927441,
+            "median": 4.7102847551030956e-05,
+            "min": 1.8736930437492284e-21,
+            "p10": 2.3304620113887683e-13,
+            "p90": 0.28187555288485283,
+            "q1": 2.8526366922822118e-08,
+            "q3": 0.018986206920045226,
+            "std": 0.17323538280242085
+          },
+          "wasserstein_distance": 0.3515397367854993
+        },
+        "fixed_fpr_operating_points": [
+          {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.1111111111111111,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.0,
+            "threshold": 0.7524230468210135,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.1111111111111111,
+            "true_positives": 1,
+            "usable_ai_denominator": 9,
+            "usable_real_denominator": 51
+          },
+          {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.1111111111111111,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.01,
+            "threshold": 0.7524230468210135,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.1111111111111111,
+            "true_positives": 1,
+            "usable_ai_denominator": 9,
+            "usable_real_denominator": 51
+          },
+          {
+            "achievable_empirical_fpr": 0.0392156862745098,
+            "allowed_false_positives": 2,
+            "false_positives": 2,
+            "interpolated_roc_tpr": 0.40555555555555567,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.05,
+            "threshold": 0.5692567852508891,
+            "threshold_rule": "nextafter(sorted_desc(REAL)[2], inf)",
+            "tpr_at_achievable_fpr": 0.2222222222222222,
+            "true_positives": 2,
+            "usable_ai_denominator": 9,
+            "usable_real_denominator": 51
+          }
+        ],
+        "production_aggregation": false,
+        "usable_ai": 9,
+        "usable_real": 51
+      },
+      "mean_sigmoid": {
+        "definition": "mean(sigmoid(z))",
+        "discrimination": {
+          "auprc": 0.6750841750841752,
+          "auprc_prevalence_baseline": 0.15,
+          "auroc": 0.9411764705882353,
+          "bootstrap": {
+            "ci_level": 0.95,
+            "ci_method": "percentile [2.5, 97.5] over valid replicates",
+            "intervals": {
+              "auprc": [
+                0.44848824786324787,
+                0.9659280303030303
+              ],
+              "auroc": [
+                0.8482142857142857,
+                0.99375
+              ]
+            },
+            "invalid_replicate_count": 0,
+            "replicates": 1000,
+            "resampling": "class-stratified source-cluster (whole clusters, with replacement)",
+            "seed": 20261021,
+            "valid_replicate_count": 1000
+          },
+          "usable_ai": 9,
+          "usable_real": 51
+        },
+        "distribution": {
+          "ai": {
+            "count": 9,
+            "iqr": 0.3085168593297827,
+            "max": 0.5954341779643104,
+            "mean": 0.34767245691618914,
+            "median": 0.37906455943711004,
+            "min": 0.00867386992072707,
+            "p10": 0.14325491157672562,
+            "p90": 0.5911383050367576,
+            "q1": 0.1961577548436233,
+            "q3": 0.504674614173406,
+            "std": 0.1991325326668111
+          },
+          "cohens_d": 2.3971526165082726,
+          "real": {
+            "count": 51,
+            "iqr": 0.008768779731480431,
+            "max": 0.6355742783843521,
+            "mean": 0.04205927638932336,
+            "median": 1.5030948623695806e-05,
+            "min": 4.697870616559431e-22,
+            "p10": 7.642496655734678e-14,
+            "p90": 0.14363856906107889,
+            "q1": 7.808512061932874e-09,
+            "q3": 0.008768787539992494,
+            "std": 0.11184683050646539
+          },
+          "wasserstein_distance": 0.3071873021119655
+        },
+        "fixed_fpr_operating_points": [
+          {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.0,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.0,
+            "threshold": 0.6355742783843522,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.0,
+            "true_positives": 0,
+            "usable_ai_denominator": 9,
+            "usable_real_denominator": 51
+          },
+          {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.2833333333333334,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.01,
+            "threshold": 0.6355742783843522,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.0,
+            "true_positives": 0,
+            "usable_ai_denominator": 9,
+            "usable_real_denominator": 51
+          },
+          {
+            "achievable_empirical_fpr": 0.0392156862745098,
+            "allowed_false_positives": 2,
+            "false_positives": 2,
+            "interpolated_roc_tpr": 0.7277777777777777,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.05,
+            "threshold": 0.26207532546556883,
+            "threshold_rule": "nextafter(sorted_desc(REAL)[2], inf)",
+            "tpr_at_achievable_fpr": 0.6666666666666666,
+            "true_positives": 6,
+            "usable_ai_denominator": 9,
+            "usable_real_denominator": 51
+          }
+        ],
+        "production_aggregation": false,
+        "usable_ai": 9,
+        "usable_real": 51
+      },
+      "sigmoid_mean_logit": {
+        "definition": "sigmoid(mean(z)) over Lip window logits (production clip score)",
+        "discrimination": {
+          "auprc": 0.7544191919191919,
+          "auprc_prevalence_baseline": 0.15,
+          "auroc": 0.9586056644880174,
+          "bootstrap": {
+            "ci_level": 0.95,
+            "ci_method": "percentile [2.5, 97.5] over valid replicates",
+            "intervals": {
+              "auprc": [
+                0.5405521754480089,
+                0.9861111111111112
+              ],
+              "auroc": [
+                0.889876575630252,
+                0.9975582107843137
+              ]
+            },
+            "invalid_replicate_count": 0,
+            "replicates": 1000,
+            "resampling": "class-stratified source-cluster (whole clusters, with replacement)",
+            "seed": 20261021,
+            "valid_replicate_count": 1000
+          },
+          "usable_ai": 9,
+          "usable_real": 51
+        },
+        "distribution": {
+          "ai": {
+            "count": 9,
+            "iqr": 0.3277744421826807,
+            "max": 0.678428418746545,
+            "mean": 0.34879960201945914,
+            "median": 0.3785139733457828,
+            "min": 0.00867386992072707,
+            "p10": 0.12380319775631309,
+            "p90": 0.6077371531932045,
+            "q1": 0.17690017199072525,
+            "q3": 0.504674614173406,
+            "std": 0.21916745852882363
+          },
+          "cohens_d": 2.5161469283725455,
+          "real": {
+            "count": 51,
+            "iqr": 0.0002483878441547919,
+            "max": 0.639510894939475,
+            "mean": 0.030299214720975593,
+            "median": 8.655945115322745e-07,
+            "min": 2.617622024920861e-25,
+            "p10": 1.2644973878075497e-14,
+            "p90": 0.05958147043443692,
+            "q1": 3.491045600507239e-11,
+            "q3": 0.00024838787906524787,
+            "std": 0.1044095567690039
+          },
+          "wasserstein_distance": 0.3185003872984835
+        },
+        "fixed_fpr_operating_points": [
+          {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.1111111111111111,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.0,
+            "threshold": 0.6395108949394751,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.1111111111111111,
+            "true_positives": 1,
+            "usable_ai_denominator": 9,
+            "usable_real_denominator": 51
+          },
+          {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.3377777777777778,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.01,
+            "threshold": 0.6395108949394751,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.1111111111111111,
+            "true_positives": 1,
+            "usable_ai_denominator": 9,
+            "usable_real_denominator": 51
+          },
+          {
+            "achievable_empirical_fpr": 0.0392156862745098,
+            "allowed_false_positives": 2,
+            "false_positives": 2,
+            "interpolated_roc_tpr": 0.7888888888888889,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.05,
+            "threshold": 0.2602662060787936,
+            "threshold_rule": "nextafter(sorted_desc(REAL)[2], inf)",
+            "tpr_at_achievable_fpr": 0.6666666666666666,
+            "true_positives": 6,
+            "usable_ai_denominator": 9,
+            "usable_real_denominator": 51
+          }
+        ],
+        "max_abs_diff_vs_reported_score": 4.961920041512968e-08,
+        "production_aggregation": true,
+        "usable_ai": 9,
+        "usable_real": 51
+      },
+      "top_k_mean_sigmoid_k2": {
+        "definition": "mean of the 2 highest sigmoid(z) (all when fewer)",
+        "discrimination": {
+          "auprc": 0.7229154903067947,
+          "auprc_prevalence_baseline": 0.15,
+          "auroc": 0.9368191721132898,
+          "bootstrap": {
+            "ci_level": 0.95,
+            "ci_method": "percentile [2.5, 97.5] over valid replicates",
+            "intervals": {
+              "auprc": [
+                0.48567999110563764,
+                0.9575874125874126
+              ],
+              "auroc": [
+                0.8412620603797074,
+                0.9903393255295428
+              ]
+            },
+            "invalid_replicate_count": 0,
+            "replicates": 1000,
+            "resampling": "class-stratified source-cluster (whole clusters, with replacement)",
+            "seed": 20261021,
+            "valid_replicate_count": 1000
+          },
+          "usable_ai": 9,
+          "usable_real": 51
+        },
+        "distribution": {
+          "ai": {
+            "count": 9,
+            "iqr": 0.23277682443304826,
+            "max": 0.7211568966439448,
+            "mean": 0.38438712199748737,
+            "median": 0.3985853070849261,
+            "min": 0.00867386992072707,
+            "p10": 0.14325491157672562,
+            "p90": 0.6162828487726845,
+            "q1": 0.2718977897403577,
+            "q3": 0.504674614173406,
+            "std": 0.2143520751802345
+          },
+          "cohens_d": 2.3365328481311365,
+          "real": {
+            "count": 51,
+            "iqr": 0.012095545355416308,
+            "max": 0.6919808535560019,
+            "mean": 0.052384542135640234,
+            "median": 2.9904516778288575e-05,
+            "min": 9.394747708662881e-22,
+            "p10": 1.1723958256688153e-13,
+            "p90": 0.20883502878336113,
+            "q1": 1.561700556473237e-08,
+            "q3": 0.012095560972421874,
+            "std": 0.12676380368217827
+          },
+          "wasserstein_distance": 0.3320025798618471
+        },
+        "fixed_fpr_operating_points": [
+          {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.1111111111111111,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.0,
+            "threshold": 0.691980853556002,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.1111111111111111,
+            "true_positives": 1,
+            "usable_ai_denominator": 9,
+            "usable_real_denominator": 51
+          },
+          {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.3944444444444445,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.01,
+            "threshold": 0.691980853556002,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.1111111111111111,
+            "true_positives": 1,
+            "usable_ai_denominator": 9,
+            "usable_real_denominator": 51
+          },
+          {
+            "achievable_empirical_fpr": 0.0392156862745098,
+            "allowed_false_positives": 2,
+            "false_positives": 2,
+            "interpolated_roc_tpr": 0.6666666666666666,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.05,
+            "threshold": 0.28694914819456113,
+            "threshold_rule": "nextafter(sorted_desc(REAL)[2], inf)",
+            "tpr_at_achievable_fpr": 0.6666666666666666,
+            "true_positives": 6,
+            "usable_ai_denominator": 9,
+            "usable_real_denominator": 51
+          }
+        ],
+        "production_aggregation": false,
+        "usable_ai": 9,
+        "usable_real": 51
+      }
+    }
+  },
+  "freeze": {
+    "dataset_name": "r18_eval_v1",
+    "freeze_path": "scripts/eval/specs/r18_t3_freeze.json",
+    "manifest_sha256": "8197e0243f441865c00f28ef56132c47afb155079d3cf63b80424c85981f694b"
+  },
+  "inputs": {
+    "dev_scores_path": "scripts/eval/baselines/r18_t4_detector_scores.json",
+    "dev_scores_sha256": "fa762dc3378cc9a3a3513a962bbb6b8f795edca4e84892fd6a12f37b93b675c1"
+  },
+  "method": {
+    "bootstrap": "R18-T4 class-stratified source-cluster bootstrap (1000 replicates, seed 20261021)",
+    "comparator": "score >= threshold",
+    "population": "status == SUCCESS only, re-aggregated from persisted frame probabilities / window logits",
+    "target_fprs": [
+      0.0,
+      0.01,
+      0.05
+    ]
+  },
+  "partition": "DEV",
+  "partition_metadata": {
+    "DEV": {
+      "ai_cases": 72,
+      "face_present_count": 72,
+      "real_cases": 83,
+      "total_cases": 155,
+      "total_clusters": 114
+    },
+    "LOCKED_TEST": {
+      "ai_cases": 44,
+      "face_present_count": 42,
+      "real_cases": 47,
+      "total_cases": 91,
+      "total_clusters": 74
+    },
+    "VAL": {
+      "ai_cases": 29,
+      "face_present_count": 28,
+      "real_cases": 31,
+      "total_cases": 60,
+      "total_clusters": 54
+    }
+  },
+  "schema": "r18-t5-aggregation-results-1"
+}

@@ -1,0 +1,180 @@
+{
+  "authority": "r18_t5_implementation_plan.md (rev 5)",
+  "dev_in_sample_metrics": {
+    "ai_coverage": 0.6111111111111112,
+    "brier": 0.16833653200586463,
+    "decided_ai": 44,
+    "decided_ai_tpr": 0.022727272727272728,
+    "decided_ai_tpr_exact_binomial_95_ci": [
+      0.0005752392133630835,
+      0.12024158220634734
+    ],
+    "decided_real": 67,
+    "ece": 0.13859132836732244,
+    "empirical_fpr_on_decided": 0.0,
+    "end_to_end_ai_recall": 0.013888888888888888,
+    "end_to_end_ai_recall_exact_binomial_95_ci": [
+      0.0003515744052335979,
+      0.07497131085391912
+    ],
+    "fpr_exact_binomial_95_ci": [
+      0.0,
+      0.053569654127096765
+    ],
+    "inconclusive_ai": 28,
+    "inconclusive_real": 16,
+    "observed_fp_count": 0,
+    "probability_population": 111,
+    "real_coverage": 0.8072289156626506,
+    "total_ai": 72,
+    "total_real": 83,
+    "tp": 1
+  },
+  "fpr_statement": "0 observed FP on 28 decided VAL REAL controls (exact 95% CI: [0.0%, 12.3%])",
+  "full_ranking": [
+    "C2_B7_P90_RAW_TAU1",
+    "C2_B7_TOP25PCT_RAW_TAU1",
+    "C2_B7_TOP2_RAW_TAU1",
+    "C3_LIP_MEANSIG_RAW_TAU1",
+    "C3_LIP_SIGMEAN_RAW_TAU1",
+    "C3_LIP_TOP2_RAW_TAU1",
+    "C1_B7_MEAN_RAW_TAU1",
+    "C2_B7_TOP3_RAW_TAU1",
+    "C2_B7_MAX_RAW_TAU1",
+    "C4_B7_MEAN_LIP_OR",
+    "C4_B7_TOP3_LIP_OR",
+    "C3_LIP_MAXSIG_RAW_TAU1",
+    "C2_B7_CONSEC2_RAW_TAU1",
+    "C1_B7_MEAN_PLATT_05",
+    "C1_B7_MEAN_ISOTONIC_05"
+  ],
+  "inputs": {
+    "candidate_registry_sha256": "e4bdc956f302174cb84a7a7a14d5ae4b3610a640babb560e55a60be9c204d472",
+    "selection_policy_sha256": "1f6ea091cc29165d0f128e604d2294e64efae562bbc924441565b8fc77e86cc2",
+    "val_evaluation_sha256": "75c60b6621b22c58515d76448a9cbad3c2348698caf3985ed850c72d8502215d",
+    "val_scores_sha256": "a04f78d33c75b4b00f044986bd382f6796d06630312437d95948de1fdb1b2c7c"
+  },
+  "intended_use": "Primary challenger for the R18-T6 locked evaluation. Not a production ruleset: r9-v5.0.0 and every production threshold stay unchanged.",
+  "schema": "r18-t5-challenger-spec-1",
+  "selection_trace": [
+    {
+      "criterion": "observed_val_fp_count",
+      "eliminated": [
+        "C1_B7_MEAN_RAW_TAU1",
+        "C1_B7_MEAN_PLATT_05",
+        "C1_B7_MEAN_ISOTONIC_05",
+        "C2_B7_TOP3_RAW_TAU1",
+        "C2_B7_MAX_RAW_TAU1",
+        "C2_B7_CONSEC2_RAW_TAU1",
+        "C3_LIP_MAXSIG_RAW_TAU1",
+        "C4_B7_MEAN_LIP_OR",
+        "C4_B7_TOP3_LIP_OR"
+      ],
+      "entering": 15,
+      "kept": [
+        "C2_B7_TOP2_RAW_TAU1",
+        "C2_B7_TOP25PCT_RAW_TAU1",
+        "C2_B7_P90_RAW_TAU1",
+        "C3_LIP_SIGMEAN_RAW_TAU1",
+        "C3_LIP_MEANSIG_RAW_TAU1",
+        "C3_LIP_TOP2_RAW_TAU1"
+      ],
+      "step": 1
+    },
+    {
+      "criterion": "inconclusive_real",
+      "eliminated": [
+        "C3_LIP_SIGMEAN_RAW_TAU1",
+        "C3_LIP_MEANSIG_RAW_TAU1",
+        "C3_LIP_TOP2_RAW_TAU1"
+      ],
+      "entering": 6,
+      "kept": [
+        "C2_B7_TOP2_RAW_TAU1",
+        "C2_B7_TOP25PCT_RAW_TAU1",
+        "C2_B7_P90_RAW_TAU1"
+      ],
+      "step": 2
+    },
+    {
+      "criterion": "end_to_end_ai_recall",
+      "eliminated": [],
+      "entering": 3,
+      "kept": [
+        "C2_B7_TOP2_RAW_TAU1",
+        "C2_B7_TOP25PCT_RAW_TAU1",
+        "C2_B7_P90_RAW_TAU1"
+      ],
+      "step": 3
+    },
+    {
+      "criterion": "decided_ai_tpr",
+      "eliminated": [],
+      "entering": 3,
+      "kept": [
+        "C2_B7_TOP2_RAW_TAU1",
+        "C2_B7_TOP25PCT_RAW_TAU1",
+        "C2_B7_P90_RAW_TAU1"
+      ],
+      "step": 4
+    },
+    {
+      "criterion": "val_brier_score",
+      "eliminated": [
+        "C2_B7_TOP2_RAW_TAU1",
+        "C2_B7_TOP25PCT_RAW_TAU1"
+      ],
+      "entering": 3,
+      "kept": [
+        "C2_B7_P90_RAW_TAU1"
+      ],
+      "step": 5
+    }
+  ],
+  "val_metrics": {
+    "ai_coverage": 0.4827586206896552,
+    "brier": 0.21153282242067104,
+    "decided_ai": 14,
+    "decided_ai_tpr": 0.0,
+    "decided_ai_tpr_exact_binomial_95_ci": [
+      0.0,
+      0.23163576165011648
+    ],
+    "decided_real": 28,
+    "ece": 0.18320196382590523,
+    "empirical_fpr_on_decided": 0.0,
+    "end_to_end_ai_recall": 0.0,
+    "end_to_end_ai_recall_exact_binomial_95_ci": [
+      0.0,
+      0.11944486906950269
+    ],
+    "fpr_exact_binomial_95_ci": [
+      0.0,
+      0.12343611850026381
+    ],
+    "inconclusive_ai": 15,
+    "inconclusive_real": 3,
+    "observed_fp_count": 0,
+    "probability_population": 42,
+    "real_coverage": 0.9032258064516129,
+    "total_ai": 29,
+    "total_real": 31,
+    "tp": 0
+  },
+  "winner": {
+    "calibration_method": "IDENTITY",
+    "calibration_parameters": {},
+    "candidate_id": "C2_B7_P90_RAW_TAU1",
+    "challenger_id": "C2",
+    "component_candidate_ids": [],
+    "detectors": [
+      "face_manipulation"
+    ],
+    "exact_aggregation": "p90",
+    "exact_threshold": 0.9487379252910615,
+    "runtime_abstention_logic": "status-only: a component counts only when its detector returned SUCCESS; when no component did, the outcome is INCONCLUSIVE / NO_APPLICABLE_LOCAL_SIGNAL. Abstention is never a negative clearance.",
+    "score_comparator": "score >= threshold",
+    "threshold_derivation": "DEV tau_1%: nextafter(max(REAL), inf) over 67 usable DEV REAL (allowed FP 0)"
+  },
+  "winner_components": []
+}

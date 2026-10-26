@@ -1,0 +1,3565 @@
+{
+  "anchors": {
+    "commit_sha": "eb55fcb70e74b00a2dc337cc709195e5df640b34",
+    "face_provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+    "face_t_high": 0.9867589175701141,
+    "lip_provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+    "lip_t_high": 0.22962537594139576,
+    "risk_engine_head_sha256": "ec37f87859066b899ea030c01b115b5bfbd8040c71f327910f458298a4b59f48",
+    "risk_engine_worktree_matches_head": true,
+    "ruleset_version": "r9-v5.0.0",
+    "source": "git show HEAD:apps/api/app/risk_engine.py (ast literal parse, not imported)",
+    "svd_provider_version": "847b6e53-0133-452d-ab85-d7acf3ace723",
+    "svd_t_high": 0.9550971388816833
+  },
+  "authority": "r18_t5_implementation_plan.md (rev 5)",
+  "cases": [
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_29267c4ef60a_069887f283ad.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.333333,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 31.997,
+          "evidence": {
+            "frame_probabilities": [
+              0.6687420606613159,
+              0.6187514066696167,
+              0.492887020111084
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 3
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:28:32Z",
+          "score": 0.5934601624806722,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.333333,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 2393.11,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_29267c4ef60a_069887f283ad.mp4'",
+          "recorded_at": "2026-10-24T14:07:53Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": "Runway",
+      "generator_model": "Runway ML Alpha",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "069887f283adb493e7bed0aa82822144dda8c367898beba4b639d8781a5bbc20",
+      "source_cluster_id": "rapidata_prompt_29267c4ef60a",
+      "source_collection_id": "Rapidata/text-2-video-human-preferences-moonvalley-marey",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_ced64e33f3cf_071600ce53ad.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.041667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 2.657,
+          "error_class": "FaceDetectorNoFaceFound",
+          "error_detail": "no face was found in any of 8 decoded frame(s) of 8 sampled from '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_ced64e33f3cf_071600ce53ad.mp4'",
+          "recorded_at": "2026-10-24T13:28:35Z",
+          "score": null,
+          "status": "ABSTAINED"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.041667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 29.489,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_ced64e33f3cf_071600ce53ad.mp4'",
+          "recorded_at": "2026-10-24T13:28:30Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": "Pika",
+      "generator_model": "Pika 2.2",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "071600ce53ad62375d0c4b5edbe8d174fc1f0e4963f0fd60c33c9d1902ec3fe7",
+      "source_cluster_id": "rapidata_prompt_ced64e33f3cf",
+      "source_collection_id": "Rapidata/text-2-video-human-preferences-moonvalley-marey",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_e008f115afea_0bc1fbcc7c61.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.041667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 2.641,
+          "error_class": "FaceDetectorNoFaceFound",
+          "error_detail": "no face was found in any of 8 decoded frame(s) of 8 sampled from '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_e008f115afea_0bc1fbcc7c61.mp4'",
+          "recorded_at": "2026-10-24T13:28:37Z",
+          "score": null,
+          "status": "ABSTAINED"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.041667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 31.042,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_e008f115afea_0bc1fbcc7c61.mp4'",
+          "recorded_at": "2026-10-24T14:08:24Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": "Pika",
+      "generator_model": "Pika 2.2",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "0bc1fbcc7c612f01cd435b36f3597724e16a187b0df51eda991a07c3e5c2c505",
+      "source_cluster_id": "rapidata_prompt_e008f115afea",
+      "source_collection_id": "Rapidata/text-2-video-human-preferences-moonvalley-marey",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_ced64e33f3cf_0eb0698e9c3b.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.041667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 8.265,
+          "error_class": "FaceDetectorNoFaceFound",
+          "error_detail": "no face was found in any of 8 decoded frame(s) of 8 sampled from '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_ced64e33f3cf_0eb0698e9c3b.mp4'",
+          "recorded_at": "2026-10-24T13:28:46Z",
+          "score": null,
+          "status": "ABSTAINED"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.041667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 140.718,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_ced64e33f3cf_0eb0698e9c3b.mp4'",
+          "recorded_at": "2026-10-24T13:30:50Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": "Kling",
+      "generator_model": "Kling v2.1 Master (Kuaishou)",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "0eb0698e9c3b1c717b40939df684cc26e64e31902cb689033c4293e329cb253c",
+      "source_cluster_id": "rapidata_prompt_ced64e33f3cf",
+      "source_collection_id": "Rapidata/text-2-video-human-preferences-moonvalley-marey",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/google_youtube-ugc/ytugc_creator_78c52cfe3de4_12b2570c50cd.mp4",
+      "capture_domain": "ugc_sports_outdoor",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 20.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 35.267,
+          "evidence": {
+            "frame_probabilities": [
+              0.41073375940322876
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 1
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:29:21Z",
+          "score": 0.41073375940322876,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 20.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 27.71,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/google_youtube-ugc/ytugc_creator_78c52cfe3de4_12b2570c50cd.mp4'",
+          "recorded_at": "2026-10-24T14:08:52Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "12b2570c50cd0b121a3b15ba973e5bf6a67b217b090d905dae534d967988ff3f",
+      "source_cluster_id": "ytugc_creator_78c52cfe3de4",
+      "source_collection_id": "google/youtube-ugc",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "external-genuine-vcd1/clips/th-m/8541cf63cfb950925749e57ff2e8490d_1080x1920_30.mp4",
+      "capture_domain": "smartphone_handheld_talking_head_scenario",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 36.814,
+          "evidence": {
+            "frame_probabilities": [
+              0.031615424901247025,
+              0.008686495013535023,
+              0.011813393794000149,
+              0.011566536501049995,
+              0.026481524109840393,
+              0.0104887206107378,
+              0.04687052220106125,
+              0.00918623898178339
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 8
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:29:58Z",
+          "score": 0.019588607014156878,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 2700.412,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              -18.99612045288086,
+              -23.95102310180664,
+              -14.023514747619629,
+              -15.660079002380371
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 4
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T14:15:51Z",
+          "score": 1.3008221166899148e-08,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "16f59c5ef2180cd9cd5df3599f362d0246c2c1a0b88411a035465be4377d46bc",
+      "source_cluster_id": "vcd1_subject_8541cf63cfb950925749e57ff2e8490d",
+      "source_collection_id": "microsoft/VCD",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_463c90fccbed_177202ba6a4b.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 8.0,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 35.556,
+          "evidence": {
+            "frame_probabilities": [
+              0.08618547767400742,
+              0.023798733949661255,
+              0.03091909922659397,
+              0.011350631713867188,
+              0.009015919640660286,
+              0.009732983075082302,
+              0.014950281009078026,
+              0.03012487106025219
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 8
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:30:33Z",
+          "score": 0.02700974966865033,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 8.0,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 2240.753,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              0.42993682622909546,
+              -1.4597455263137817
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 2
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T14:46:13Z",
+          "score": 0.3740445077419281,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": "Veo",
+      "generator_model": "Veo 3 (Google)",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "177202ba6a4b48c8f2454dd925453f54165ce719d941cdd4aeb39d5175d23ed7",
+      "source_cluster_id": "rapidata_prompt_463c90fccbed",
+      "source_collection_id": "Rapidata/text-2-video-human-preferences-moonvalley-marey",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_8cab5810fd0e_17b9d1940a3e.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.166667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 2.016,
+          "error_class": "FaceDetectorNoFaceFound",
+          "error_detail": "no face was found in any of 8 decoded frame(s) of 8 sampled from '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_8cab5810fd0e_17b9d1940a3e.mp4'",
+          "recorded_at": "2026-10-24T13:30:35Z",
+          "score": null,
+          "status": "ABSTAINED"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.166667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 12.917,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_8cab5810fd0e_17b9d1940a3e.mp4'",
+          "recorded_at": "2026-10-24T14:16:04Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": "Luma",
+      "generator_model": "Luma Ray 2",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "17b9d1940a3e83d41e4611deea1dc365c7a015a067e565d27561dc275ecf23cf",
+      "source_cluster_id": "rapidata_prompt_8cab5810fd0e",
+      "source_collection_id": "Rapidata/text-2-video-human-preferences-moonvalley-marey",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_a6a1a3119257_20b6c603806e.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.333333,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 24.189,
+          "evidence": {
+            "frame_probabilities": [
+              0.6663750410079956
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 1
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:30:59Z",
+          "score": 0.6663750410079956,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.333333,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 20.131,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_a6a1a3119257_20b6c603806e.mp4'",
+          "recorded_at": "2026-10-24T14:46:33Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": "Runway",
+      "generator_model": "Runway ML Alpha",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "20b6c603806ee6bf1b6f92efb52f438292c718d60d3d75a0aee6b66eb5410506",
+      "source_cluster_id": "rapidata_prompt_a6a1a3119257",
+      "source_collection_id": "Rapidata/text-2-video-human-preferences-moonvalley-marey",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_610aed3bd898_221b958bc8c3.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.166667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 2.643,
+          "error_class": "FaceDetectorNoFaceFound",
+          "error_detail": "no face was found in any of 8 decoded frame(s) of 8 sampled from '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_610aed3bd898_221b958bc8c3.mp4'",
+          "recorded_at": "2026-10-24T13:31:02Z",
+          "score": null,
+          "status": "ABSTAINED"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.166667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 12.527,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_610aed3bd898_221b958bc8c3.mp4'",
+          "recorded_at": "2026-10-24T14:16:16Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": "Luma",
+      "generator_model": "Luma Ray 2",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "221b958bc8c313ad5408f319864df2c45224c9a4231c6ae575ce173b8eb678f6",
+      "source_cluster_id": "rapidata_prompt_610aed3bd898",
+      "source_collection_id": "Rapidata/text-2-video-human-preferences-moonvalley-marey",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "external-genuine-vcd1/clips/th-m/70a45f44a21a1d3a18d046e41acb497d_1080x1920_30.mp4",
+      "capture_domain": "smartphone_handheld_talking_head_scenario",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 31.795,
+          "evidence": {
+            "frame_probabilities": [
+              0.017627742141485214,
+              0.007970183156430721,
+              0.00946169812232256,
+              0.012769637629389763,
+              0.014283900149166584,
+              0.017583908513188362,
+              0.011261171661317348,
+              0.007269605062901974
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 8
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:31:34Z",
+          "score": 0.012278480804525316,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 1609.63,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              -39.95708465576172,
+              -30.903854370117188,
+              -39.38751220703125
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 3
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T15:13:22Z",
+          "score": 1.0962293124175765e-16,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "259c88089b5d4cd3da8f23afaae5d11fc1948b2409bec581a1435d1f3fa5f535",
+      "source_cluster_id": "vcd1_subject_70a45f44a21a1d3a18d046e41acb497d",
+      "source_collection_id": "microsoft/VCD",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "external-genuine-vcd1/clips/th/92d3da54d22e81729747f7eb610af4f2_1920x1080_30.mp4",
+      "capture_domain": "webcam_talking_head_scenario",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 31.528,
+          "evidence": {
+            "frame_probabilities": [
+              0.008625601418316364,
+              0.007010716013610363,
+              0.0045353202149271965,
+              0.0034927455708384514,
+              0.004771378356963396,
+              0.005221232771873474,
+              0.007129886653274298,
+              0.0053018368780612946
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 8
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:32:05Z",
+          "score": 0.005761089734733105,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 1576.753,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              -4.918513298034668,
+              0.5781075954437256,
+              -11.527926445007324
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 3
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T14:42:33Z",
+          "score": 0.005019244737923145,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "26179e5b5c01d491895db6ba3dda903cfde25cdcd2441d3198d2d6f22ed1a2dc",
+      "source_cluster_id": "vcd1_subject_92d3da54d22e81729747f7eb610af4f2",
+      "source_collection_id": "microsoft/VCD",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "r18_t2_intake/google_youtube-ugc/ytugc_creator_d6765e80563a_2733466efa3c.mp4",
+      "capture_domain": "ugc_howto",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 20.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 7.163,
+          "error_class": "FaceDetectorNoFaceFound",
+          "error_detail": "no face was found in any of 8 decoded frame(s) of 8 sampled from '/r18t4_corpus/r18_t2_intake/google_youtube-ugc/ytugc_creator_d6765e80563a_2733466efa3c.mp4'",
+          "recorded_at": "2026-10-24T13:32:13Z",
+          "score": null,
+          "status": "ABSTAINED"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 20.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 20.491,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/google_youtube-ugc/ytugc_creator_d6765e80563a_2733466efa3c.mp4'",
+          "recorded_at": "2026-10-24T15:13:43Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "2733466efa3c6ece6d427aa2b4bc3c98b5a25b5699b3954c744a307f0c0abfaa",
+      "source_cluster_id": "ytugc_creator_d6765e80563a",
+      "source_collection_id": "google/youtube-ugc",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_c045f5f14af7_2c5d693df212.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.041667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 29.568,
+          "evidence": {
+            "frame_probabilities": [
+              0.10759659111499786,
+              0.044556859880685806,
+              0.030715279281139374,
+              0.062274202704429626,
+              0.17727160453796387,
+              0.06594092398881912,
+              0.11102312803268433,
+              0.12364787608385086
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 8
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:32:42Z",
+          "score": 0.09037830820307136,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.041667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 1251.146,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              -0.2588447630405426,
+              0.5853644609451294,
+              -3.493734121322632,
+              -4.128299236297607
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 4
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T15:03:24Z",
+          "score": 0.13896915316581726,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": "Pika",
+      "generator_model": "Pika 2.0",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "2c5d693df212419b8a3dc5defdbb6cba688ec3cd6278d2641775748b6782c94d",
+      "source_cluster_id": "rapidata_prompt_c045f5f14af7",
+      "source_collection_id": "Rapidata/text-2-video-human-preferences-moonvalley-marey",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_c045f5f14af7_2e5a6e84bab1.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 8.0,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 30.426,
+          "evidence": {
+            "frame_probabilities": [
+              0.7303686738014221,
+              0.7428063154220581,
+              0.7488453984260559,
+              0.7589353919029236,
+              0.8248550295829773,
+              0.8202944993972778,
+              0.6504648327827454,
+              0.5811970829963684
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 8
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:33:13Z",
+          "score": 0.7322209030389786,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 8.0,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 947.468,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              -10.363844871520996,
+              -10.219965934753418,
+              -8.772665023803711,
+              -3.4389801025390625
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 4
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T15:29:30Z",
+          "score": 0.0002748901897575706,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": "Veo",
+      "generator_model": "Veo 3 (Google)",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "2e5a6e84bab182cd866b2921200813a842c88a66c4aedc3b746518866dde2af7",
+      "source_cluster_id": "rapidata_prompt_c045f5f14af7",
+      "source_collection_id": "Rapidata/text-2-video-human-preferences-moonvalley-marey",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_e008f115afea_300756224d6f.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.333333,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 2.742,
+          "error_class": "FaceDetectorNoFaceFound",
+          "error_detail": "no face was found in any of 8 decoded frame(s) of 8 sampled from '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_e008f115afea_300756224d6f.mp4'",
+          "recorded_at": "2026-10-24T13:33:15Z",
+          "score": null,
+          "status": "ABSTAINED"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.333333,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 19.497,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_e008f115afea_300756224d6f.mp4'",
+          "recorded_at": "2026-10-24T15:03:43Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": "Runway",
+      "generator_model": "Runway ML Alpha",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "300756224d6fae2320c251de553fab1ef82da1678fc221de029f43f1c6960a2d",
+      "source_cluster_id": "rapidata_prompt_e008f115afea",
+      "source_collection_id": "Rapidata/text-2-video-human-preferences-moonvalley-marey",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_23319916e25e_310c71708207.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.041667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 34.947,
+          "evidence": {
+            "frame_probabilities": [
+              0.37909960746765137,
+              0.3537551164627075,
+              0.3834482431411743,
+              0.25144121050834656,
+              0.5630558133125305,
+              0.5622811317443848,
+              0.5459538102149963,
+              0.632106363773346
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 8
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:33:50Z",
+          "score": 0.45889266207814217,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.041667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 1543.882,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              -0.39153772592544556,
+              -0.5484054088592529,
+              -0.27037227153778076,
+              -0.40871965885162354
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 4
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T15:55:14Z",
+          "score": 0.4001695215702057,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": "Kling",
+      "generator_model": "Kling v2.1 Master (Kuaishou)",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "310c71708207f866ccea8ff6cb738deba087fa5570a54fd31a21e938fc2409dc",
+      "source_cluster_id": "rapidata_prompt_23319916e25e",
+      "source_collection_id": "Rapidata/text-2-video-human-preferences-moonvalley-marey",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "external-genuine-vcd1/clips/th-m/021e305217c4bb582fa3ff9ea7112d89_1080x1920_30.mp4",
+      "capture_domain": "smartphone_handheld_talking_head_scenario",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 31.316,
+          "evidence": {
+            "frame_probabilities": [
+              0.17813228070735931,
+              0.05291016027331352,
+              0.5534059405326843,
+              0.0574168935418129,
+              0.25665897130966187,
+              0.1805325150489807,
+              0.20263119041919708
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 7
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:34:22Z",
+          "score": 0.21166970740471566,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 1383.963,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              -46.63029479980469,
+              -40.94828414916992
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 2
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T15:26:47Z",
+          "score": 9.606216474640235e-20,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "435ad13527d506bc725deb2749b8395dcd87ba4d881bc8a0064617e82fe73c81",
+      "source_cluster_id": "vcd1_subject_021e305217c4bb582fa3ff9ea7112d89",
+      "source_collection_id": "microsoft/VCD",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "external-genuine-vcd1/clips/th/9c02f633262ef15f81eab1f2fa06faa5_1920x1080_30.mp4",
+      "capture_domain": "webcam_talking_head_scenario",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 31.957,
+          "evidence": {
+            "frame_probabilities": [
+              0.4084067642688751,
+              0.7719012498855591,
+              0.011546306312084198,
+              0.08761634677648544,
+              0.10290709882974625,
+              0.03793429210782051,
+              0.02455069124698639,
+              0.45791295170783997
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 8
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:34:54Z",
+          "score": 0.23784696264192462,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 1521.753,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              -11.21018123626709,
+              -8.733426094055176,
+              -9.999667167663574,
+              -9.309972763061523
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 4
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T16:20:36Z",
+          "score": 5.471529220812954e-05,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "452c6d965af718d46bd935ece23495c20c09c2b67df0c03fb20a84014b1c49f3",
+      "source_cluster_id": "vcd1_subject_9c02f633262ef15f81eab1f2fa06faa5",
+      "source_collection_id": "microsoft/VCD",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "r18_t2_intake/google_youtube-ugc/ytugc_creator_b0bb21350e9c_48aafbaa2fed.mp4",
+      "capture_domain": "ugc_vertical_smartphone",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 20.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 3.825,
+          "error_class": "FaceDetectorNoFaceFound",
+          "error_detail": "no face was found in any of 8 decoded frame(s) of 8 sampled from '/r18t4_corpus/r18_t2_intake/google_youtube-ugc/ytugc_creator_b0bb21350e9c_48aafbaa2fed.mp4'",
+          "recorded_at": "2026-10-24T13:34:57Z",
+          "score": null,
+          "status": "ABSTAINED"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 20.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 24.446,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/google_youtube-ugc/ytugc_creator_b0bb21350e9c_48aafbaa2fed.mp4'",
+          "recorded_at": "2026-10-24T15:27:12Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "48aafbaa2fed2075f27b37df7c6c685d46606c4dcf7b20cf9680ed1e3d3ea767",
+      "source_cluster_id": "ytugc_creator_b0bb21350e9c",
+      "source_collection_id": "google/youtube-ugc",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "external-genuine-vcd1/clips/th-m/0296bcc0fdd2a47380e798289dcc099f_1080x1920_30.mp4",
+      "capture_domain": "smartphone_handheld_talking_head_scenario",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 28.541,
+          "evidence": {
+            "frame_probabilities": [
+              0.050554074347019196,
+              0.007433929480612278,
+              0.008165638893842697,
+              0.007343625649809837,
+              0.00858499389141798,
+              0.011341367848217487
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 6
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:35:26Z",
+          "score": 0.01557060501848658,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 1806.334,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              -9.073160171508789,
+              -24.01996421813965,
+              -11.203207969665527,
+              -20.638874053955078
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 4
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T16:50:42Z",
+          "score": 8.907360182774937e-08,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "4bdabe2b962df97b2d318aacd298d1fb4708b5886d1d398a365ad7c66e5eb661",
+      "source_cluster_id": "vcd1_subject_0296bcc0fdd2a47380e798289dcc099f",
+      "source_collection_id": "microsoft/VCD",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "r18_t2_intake/google_youtube-ugc/ytugc_creator_f340f169dc8d_4d62b7107c4b.mp4",
+      "capture_domain": "ugc_vlog",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 20.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 40.179,
+          "evidence": {
+            "frame_probabilities": [
+              0.553290069103241
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 1
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:36:06Z",
+          "score": 0.553290069103241,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 20.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 42.722,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/google_youtube-ugc/ytugc_creator_f340f169dc8d_4d62b7107c4b.mp4'",
+          "recorded_at": "2026-10-24T15:27:55Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "4d62b7107c4b68a6b5b179dd7f3aa4045c6b53a1627b9ef807f09195dcb7ff64",
+      "source_cluster_id": "ytugc_creator_f340f169dc8d",
+      "source_collection_id": "google/youtube-ugc",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_29267c4ef60a_536efdd9184d.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.166667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 29.199,
+          "evidence": {
+            "frame_probabilities": [
+              0.6975324749946594,
+              0.7543348670005798,
+              0.627497136592865,
+              0.7231230139732361,
+              0.7895738482475281,
+              0.8009993433952332
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 6
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:36:35Z",
+          "score": 0.7321767807006836,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.166667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 2650.497,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_29267c4ef60a_536efdd9184d.mp4'",
+          "recorded_at": "2026-10-24T17:34:53Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": "Luma",
+      "generator_model": "Luma Ray 2",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "536efdd9184d8bfdbff8d2e2decf539ececdc4ac647da32cf8c2078ac4811d43",
+      "source_cluster_id": "rapidata_prompt_29267c4ef60a",
+      "source_collection_id": "Rapidata/text-2-video-human-preferences-moonvalley-marey",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_4be85761616b_55e1d59b606b.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 1.674,
+          "error_class": "FaceDetectorNoFaceFound",
+          "error_detail": "no face was found in any of 8 decoded frame(s) of 8 sampled from '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_4be85761616b_55e1d59b606b.mp4'",
+          "recorded_at": "2026-10-24T13:36:37Z",
+          "score": null,
+          "status": "ABSTAINED"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 141.09,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_4be85761616b_55e1d59b606b.mp4'",
+          "recorded_at": "2026-10-24T15:30:16Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": "Sora",
+      "generator_model": "Sora (OpenAI)",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "55e1d59b606ba06e6b07ee3a7deee563ec4d3490ccc7e631f7da492db1f3dd62",
+      "source_cluster_id": "rapidata_prompt_4be85761616b",
+      "source_collection_id": "Rapidata/text-2-video-human-preferences-moonvalley-marey",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_4cc1fc411547_5d9f776335f3.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.333333,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 2.577,
+          "error_class": "FaceDetectorNoFaceFound",
+          "error_detail": "no face was found in any of 8 decoded frame(s) of 8 sampled from '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_4cc1fc411547_5d9f776335f3.mp4'",
+          "recorded_at": "2026-10-24T13:36:40Z",
+          "score": null,
+          "status": "ABSTAINED"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.333333,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 19.857,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_4cc1fc411547_5d9f776335f3.mp4'",
+          "recorded_at": "2026-10-24T17:35:13Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": "Runway",
+      "generator_model": "Runway ML Alpha",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "5d9f776335f31586d77836c9e21e9064358c5ea9c2b6fad24e48fd154fca8c63",
+      "source_cluster_id": "rapidata_prompt_4cc1fc411547",
+      "source_collection_id": "Rapidata/text-2-video-human-preferences-moonvalley-marey",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_20af40ce1f01_600796583a19.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 23.279,
+          "evidence": {
+            "frame_probabilities": [
+              0.6387304663658142,
+              0.5058506727218628,
+              0.6212497353553772
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 3
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:37:03Z",
+          "score": 0.5886102914810181,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 13.86,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_20af40ce1f01_600796583a19.mp4'",
+          "recorded_at": "2026-10-24T15:30:30Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": "Sora",
+      "generator_model": "Sora (OpenAI)",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "600796583a19a5e19d705308c09efd8fd0076fb41128b157b8b7c53f650facba",
+      "source_cluster_id": "rapidata_prompt_20af40ce1f01",
+      "source_collection_id": "Rapidata/text-2-video-human-preferences-moonvalley-marey",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_image-to-video-human-preference-seedance-1-pro/rapidata_i2v_prompt_49af166e2cc5_612fd075d65e.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.875,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 6.106,
+          "error_class": "FaceDetectorNoFaceFound",
+          "error_detail": "no face was found in any of 8 decoded frame(s) of 8 sampled from '/r18t4_corpus/r18_t2_intake/Rapidata_image-to-video-human-preference-seedance-1-pro/rapidata_i2v_prompt_49af166e2cc5_612fd075d65e.mp4'",
+          "recorded_at": "2026-10-24T13:37:09Z",
+          "score": null,
+          "status": "ABSTAINED"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.875,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 87.962,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_image-to-video-human-preference-seedance-1-pro/rapidata_i2v_prompt_49af166e2cc5_612fd075d65e.mp4'",
+          "recorded_at": "2026-10-24T17:36:41Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": "Hailuo/MiniMax",
+      "generator_model": "Hailuo 02 (MiniMax)",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "612fd075d65ee6c33871817cf15f9bf1bd0c7dc6c2e2b09518f0f2e908b099c0",
+      "source_cluster_id": "rapidata_i2v_prompt_49af166e2cc5",
+      "source_collection_id": "Rapidata/image-to-video-human-preference-seedance-1-pro",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_eda5ec5748fd_652d43f09d8b.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.041667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 6.054,
+          "error_class": "FaceDetectorNoFaceFound",
+          "error_detail": "no face was found in any of 8 decoded frame(s) of 8 sampled from '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_eda5ec5748fd_652d43f09d8b.mp4'",
+          "recorded_at": "2026-10-24T13:37:15Z",
+          "score": null,
+          "status": "ABSTAINED"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.041667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 38.083,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_eda5ec5748fd_652d43f09d8b.mp4'",
+          "recorded_at": "2026-10-24T15:31:08Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": "Kling",
+      "generator_model": "Kling v2.1 Master (Kuaishou)",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "652d43f09d8bf487804c1c1e5e7bc6dbde8e814005cedfc251f868a84ffae837",
+      "source_cluster_id": "rapidata_prompt_eda5ec5748fd",
+      "source_collection_id": "Rapidata/text-2-video-human-preferences-moonvalley-marey",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_7ea9ad769f17_6af32dd04ec5.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.166667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 24.574,
+          "evidence": {
+            "frame_probabilities": [
+              0.29671502113342285,
+              0.4993397295475006,
+              0.7429719567298889
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 3
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:37:40Z",
+          "score": 0.5130089024702708,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.166667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 303.683,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_7ea9ad769f17_6af32dd04ec5.mp4'",
+          "recorded_at": "2026-10-24T17:41:44Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": true,
+      "generator_family": "Luma",
+      "generator_model": "Luma Ray 2",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "6af32dd04ec5b7501226adaf51510dd20e4728a5655802cf418e4774fc0ed03d",
+      "source_cluster_id": "rapidata_prompt_7ea9ad769f17",
+      "source_collection_id": "Rapidata/text-2-video-human-preferences-moonvalley-marey",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_image-to-video-human-preference-seedance-1-pro/rapidata_i2v_prompt_52ad96b3b0f6_753d05bb3c0f.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.875,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 6.726,
+          "error_class": "FaceDetectorNoFaceFound",
+          "error_detail": "no face was found in any of 8 decoded frame(s) of 8 sampled from '/r18t4_corpus/r18_t2_intake/Rapidata_image-to-video-human-preference-seedance-1-pro/rapidata_i2v_prompt_52ad96b3b0f6_753d05bb3c0f.mp4'",
+          "recorded_at": "2026-10-24T13:37:46Z",
+          "score": null,
+          "status": "ABSTAINED"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.875,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 38.236,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_image-to-video-human-preference-seedance-1-pro/rapidata_i2v_prompt_52ad96b3b0f6_753d05bb3c0f.mp4'",
+          "recorded_at": "2026-10-24T15:31:46Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": "Hailuo/MiniMax",
+      "generator_model": "Hailuo 02 (MiniMax)",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "753d05bb3c0fb7668d2cca05e877c482175a1df5e09dcceee340f5a0617cd163",
+      "source_cluster_id": "rapidata_i2v_prompt_52ad96b3b0f6",
+      "source_collection_id": "Rapidata/image-to-video-human-preference-seedance-1-pro",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "external-genuine-vcd1/clips/th-m/d13212149d238cd9aaf4f1146498970f_1080x1920_30.mp4",
+      "capture_domain": "smartphone_handheld_talking_head_scenario",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 30.871,
+          "evidence": {
+            "frame_probabilities": [
+              0.020501965656876564,
+              0.021292829886078835,
+              0.15209054946899414,
+              0.008707666769623756,
+              0.005672405939549208,
+              0.007488012779504061,
+              0.007556968834251165,
+              0.013518362306058407
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 8
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:38:17Z",
+          "score": 0.029603595205117017,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 1549.688,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              -17.016250610351562,
+              -0.38322222232818604,
+              1.0925408601760864,
+              -13.260323524475098
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 4
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T18:07:34Z",
+          "score": 0.0006158972973935306,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "7cd56c7c7771e21d91bed89a4aeb458467c261b9a45c34f90a16d5663de1ced5",
+      "source_cluster_id": "vcd1_subject_d13212149d238cd9aaf4f1146498970f",
+      "source_collection_id": "microsoft/VCD",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "external-genuine-vcd1/clips/th-m/fd2ce9e521c70928dc0200c24781e4a7_1080x1920_30.mp4",
+      "capture_domain": "smartphone_handheld_talking_head_scenario",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 31.366,
+          "evidence": {
+            "frame_probabilities": [
+              0.9356854557991028,
+              0.9387419819831848,
+              0.9291459918022156,
+              0.8338235020637512,
+              0.8852910399436951,
+              0.8574571013450623,
+              0.9390386939048767,
+              0.9081641435623169
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 8
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:38:49Z",
+          "score": 0.9034184888005257,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 2445.296,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              -25.641277313232422,
+              -18.605554580688477,
+              -26.987926483154297,
+              -23.173404693603516
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 4
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T16:12:31Z",
+          "score": 5.620365284286777e-11,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "80c550b3a2972e5be029f3f7585f03472abe141bfec1ff0b01ed1292a074ae49",
+      "source_cluster_id": "vcd1_subject_fd2ce9e521c70928dc0200c24781e4a7",
+      "source_collection_id": "microsoft/VCD",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "r18_t2_intake/google_youtube-ugc/ytugc_creator_14d88c2b54ed_8453869607c3.mp4",
+      "capture_domain": "ugc_lecture",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 18.7,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 35.763,
+          "evidence": {
+            "frame_probabilities": [
+              0.5516990423202515,
+              0.49732962250709534,
+              0.5249176025390625,
+              0.5672315955162048,
+              0.5833262205123901,
+              0.970427930355072,
+              0.6033244729042053,
+              0.7096688747406006
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 8
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:39:24Z",
+          "score": 0.6259906701743603,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 18.7,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 1004.653,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              -0.9120973348617554,
+              -0.5695981979370117,
+              -0.41258102655410767
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 3
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T18:24:19Z",
+          "score": 0.3471873700618744,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "8453869607c3bc981403d1a73c3afbc0a32d71ffdc29e49385b7700a1f4f2cdb",
+      "source_cluster_id": "ytugc_creator_14d88c2b54ed",
+      "source_collection_id": "google/youtube-ugc",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_image-to-video-human-preference-seedance-1-pro/rapidata_i2v_prompt_bd6286e2ea2d_84cc20fd1997.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.875,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 5.041,
+          "error_class": "FaceDetectorNoFaceFound",
+          "error_detail": "no face was found in any of 8 decoded frame(s) of 8 sampled from '/r18t4_corpus/r18_t2_intake/Rapidata_image-to-video-human-preference-seedance-1-pro/rapidata_i2v_prompt_bd6286e2ea2d_84cc20fd1997.mp4'",
+          "recorded_at": "2026-10-24T13:39:29Z",
+          "score": null,
+          "status": "ABSTAINED"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.875,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 52.71,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_image-to-video-human-preference-seedance-1-pro/rapidata_i2v_prompt_bd6286e2ea2d_84cc20fd1997.mp4'",
+          "recorded_at": "2026-10-24T16:13:24Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": "Hailuo/MiniMax",
+      "generator_model": "Hailuo 02 (MiniMax)",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "84cc20fd1997b034db9d1118decb42b6e9ac44895f33e3057dede67fc1c4425b",
+      "source_cluster_id": "rapidata_i2v_prompt_bd6286e2ea2d",
+      "source_collection_id": "Rapidata/image-to-video-human-preference-seedance-1-pro",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_14c669d251e7_9d4defb84927.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.041667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 25.078,
+          "evidence": {
+            "frame_probabilities": [
+              0.8077893257141113
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 1
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:39:54Z",
+          "score": 0.8077893257141113,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.041667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 180.776,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_14c669d251e7_9d4defb84927.mp4'",
+          "recorded_at": "2026-10-24T18:27:19Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": "Kling",
+      "generator_model": "Kling v2.1 Master (Kuaishou)",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "9d4defb849273d74860c9036b66b7d2ffb3a0217b2cab4341ae1e310da4f73da",
+      "source_cluster_id": "rapidata_prompt_14c669d251e7",
+      "source_collection_id": "Rapidata/text-2-video-human-preferences-moonvalley-marey",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "external-genuine-vcd1/clips/th-m/fd3202c6d0436d7ed3b479bc00b045db_1080x1920_30.mp4",
+      "capture_domain": "smartphone_handheld_talking_head_scenario",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 31.16,
+          "evidence": {
+            "frame_probabilities": [
+              0.012799209915101528,
+              0.7686117887496948,
+              0.5750449299812317,
+              0.0150738675147295,
+              0.020554592832922935,
+              0.019541002810001373,
+              0.0071830106899142265,
+              0.0025643431581556797
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 8
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:40:26Z",
+          "score": 0.17767159320646897,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 2086.012,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              -14.791357040405273,
+              -2.6174044609069824,
+              -20.957090377807617,
+              -11.199450492858887
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 4
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T16:48:10Z",
+          "score": 4.154451744398102e-06,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "a69e7119678e3d0b4eb71e2f91f010cb8d2913e4f4d8d4cb15e646cb0bea8eac",
+      "source_cluster_id": "vcd1_subject_fd3202c6d0436d7ed3b479bc00b045db",
+      "source_collection_id": "microsoft/VCD",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "external-genuine-vcd1/clips/th/c52d750d3ffb17573cc3a380f53d4e80_1920x1080_30.mp4",
+      "capture_domain": "webcam_talking_head_scenario",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 30.876,
+          "evidence": {
+            "frame_probabilities": [
+              0.006603936664760113,
+              0.006760010961443186,
+              0.005041755270212889,
+              0.005780027247965336,
+              0.006086535751819611,
+              0.005183141678571701,
+              0.005197584163397551,
+              0.006223456934094429
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 8
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:40:56Z",
+          "score": 0.005859556084033102,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 2313.09,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              -15.01390552520752,
+              -17.604045867919922,
+              -16.353168487548828
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 3
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T19:05:53Z",
+          "score": 8.141504537206856e-08,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "a914aea93739f9d1e8b5edba8875c09de133cf113d275694b1e746faff08cdd8",
+      "source_cluster_id": "vcd1_subject_c52d750d3ffb17573cc3a380f53d4e80",
+      "source_collection_id": "microsoft/VCD",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "external-genuine-vcd1/clips/th/54e9f7b6a15b07e90b4836eb6ffb58ae_1920x1080_30.mp4",
+      "capture_domain": "webcam_talking_head_scenario",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 30.165,
+          "evidence": {
+            "frame_probabilities": [
+              0.012132902629673481,
+              0.6101512908935547,
+              0.017284076660871506,
+              0.004008969757705927,
+              0.005199653562158346,
+              0.00563428970053792,
+              0.004480306059122086
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 7
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:41:27Z",
+          "score": 0.09412735560908914,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 1516.653,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              -13.744017601013184,
+              -1.0458574295043945,
+              -8.876055717468262,
+              -9.972315788269043
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 4
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T17:13:27Z",
+          "score": 0.00022267777239903808,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "aed22f9b8df1ebc108c74148213f82caf999d03bbb2777ace1a0b401a14a54d7",
+      "source_cluster_id": "vcd1_subject_54e9f7b6a15b07e90b4836eb6ffb58ae",
+      "source_collection_id": "microsoft/VCD",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "r18_t2_intake/google_youtube-ugc/ytugc_creator_0e5b0866672a_aef58f069054.mp4",
+      "capture_domain": "ugc_vlog",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 20.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 32.878,
+          "evidence": {
+            "frame_probabilities": [
+              0.25233444571495056
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 1
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:41:59Z",
+          "score": 0.25233444571495056,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 20.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 38.103,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/google_youtube-ugc/ytugc_creator_0e5b0866672a_aef58f069054.mp4'",
+          "recorded_at": "2026-10-24T19:06:31Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "aef58f0690549dc75bc92bf8743b7c21c0d24d4533fa5c3d6900fda10631c374",
+      "source_cluster_id": "ytugc_creator_0e5b0866672a",
+      "source_collection_id": "google/youtube-ugc",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_6a53b48984d0_af6583d3b015.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.0,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 3.198,
+          "error_class": "FaceDetectorNoFaceFound",
+          "error_detail": "no face was found in any of 8 decoded frame(s) of 8 sampled from '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_6a53b48984d0_af6583d3b015.mp4'",
+          "recorded_at": "2026-10-24T13:42:03Z",
+          "score": null,
+          "status": "ABSTAINED"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.0,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 40.504,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_6a53b48984d0_af6583d3b015.mp4'",
+          "recorded_at": "2026-10-24T17:14:07Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": "Veo",
+      "generator_model": "Veo 2 (Google)",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "af6583d3b015adcd6cdecbe6c5263ad383aa3d5828de8973ce036129ac24c678",
+      "source_cluster_id": "rapidata_prompt_6a53b48984d0",
+      "source_collection_id": "Rapidata/text-2-video-human-preferences-moonvalley-marey",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_361201315a86_b107af7322c3.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.166667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 26.538,
+          "evidence": {
+            "frame_probabilities": [
+              0.5896377563476562,
+              0.8768599629402161,
+              0.7747057676315308
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 3
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:42:29Z",
+          "score": 0.7470678289731344,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.166667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 51.644,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_361201315a86_b107af7322c3.mp4'",
+          "recorded_at": "2026-10-24T19:07:22Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": "Luma",
+      "generator_model": "Luma Ray 2",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "b107af7322c3f04376748b9faebc13640b19360d67c544b4f54bef20c5670ab9",
+      "source_cluster_id": "rapidata_prompt_361201315a86",
+      "source_collection_id": "Rapidata/text-2-video-human-preferences-moonvalley-marey",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/google_youtube-ugc/ytugc_creator_827fde87074f_b61184e789c4.mp4",
+      "capture_domain": "ugc_lecture",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 20.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 22.023,
+          "evidence": {
+            "frame_probabilities": [
+              0.5968979597091675
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 1
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:42:51Z",
+          "score": 0.5968979597091675,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 20.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 18.942,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/google_youtube-ugc/ytugc_creator_827fde87074f_b61184e789c4.mp4'",
+          "recorded_at": "2026-10-24T17:14:26Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "b61184e789c45c4fc0718b48423f2741b734504ca17fa57f24777e2c0f61a3ea",
+      "source_cluster_id": "ytugc_creator_827fde87074f",
+      "source_collection_id": "google/youtube-ugc",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_1a2d515429f5_b69652b688fe.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.041667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 6.155,
+          "error_class": "FaceDetectorNoFaceFound",
+          "error_detail": "no face was found in any of 8 decoded frame(s) of 8 sampled from '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_1a2d515429f5_b69652b688fe.mp4'",
+          "recorded_at": "2026-10-24T13:42:57Z",
+          "score": null,
+          "status": "ABSTAINED"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.041667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 35.677,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_1a2d515429f5_b69652b688fe.mp4'",
+          "recorded_at": "2026-10-24T19:07:58Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": "Kling",
+      "generator_model": "Kling v2.1 Master (Kuaishou)",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "b69652b688fef7e810aee08026d4cb150d14d169dc098154895ddce191e5ec16",
+      "source_cluster_id": "rapidata_prompt_1a2d515429f5",
+      "source_collection_id": "Rapidata/text-2-video-human-preferences-moonvalley-marey",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/google_youtube-ugc/ytugc_creator_6c71f54877e4_b724e149cc5d.mp4",
+      "capture_domain": "ugc_sports_outdoor",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 20.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 46.755,
+          "evidence": {
+            "frame_probabilities": [
+              0.8231749534606934
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 1
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:43:44Z",
+          "score": 0.8231749534606934,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 20.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 44.177,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/google_youtube-ugc/ytugc_creator_6c71f54877e4_b724e149cc5d.mp4'",
+          "recorded_at": "2026-10-24T17:15:10Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "b724e149cc5d97c0ed1a1751f8b1ebe3e1ddf22f3c8acd7cf8747a06b957660e",
+      "source_cluster_id": "ytugc_creator_6c71f54877e4",
+      "source_collection_id": "google/youtube-ugc",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "external-genuine-vcd1/clips/th/70e80388aae75b945e5000eb7ade4a6a_1920x1080_30.mp4",
+      "capture_domain": "webcam_talking_head_scenario",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 31.34,
+          "evidence": {
+            "frame_probabilities": [
+              0.01284863706678152,
+              0.010284014977514744,
+              0.03878383710980415,
+              0.014663813635706902,
+              0.009841015562415123,
+              0.011700472794473171,
+              0.00999475084245205,
+              0.01579185202717781
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 8
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:44:15Z",
+          "score": 0.015488549252040684,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 1531.235,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              -2.2023940086364746,
+              -1.4753533601760864,
+              -1.8408952951431274,
+              -1.4045406579971313
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 4
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T19:33:29Z",
+          "score": 0.1504858285188675,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "b7aa33939ea5520c14cc20ca95b0c0ebcc2750013ae4b12cfcd104ba30453e50",
+      "source_cluster_id": "vcd1_subject_70e80388aae75b945e5000eb7ade4a6a",
+      "source_collection_id": "microsoft/VCD",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "external-genuine-vcd1/clips/th/0380a333cb0fef69001fb4260e2a705f_1920x1080_30.mp4",
+      "capture_domain": "webcam_talking_head_scenario",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 30.366,
+          "evidence": {
+            "frame_probabilities": [
+              0.006025646347552538,
+              0.004399281460791826,
+              0.0047926465049386024,
+              0.00527383666485548,
+              0.004280028864741325,
+              0.0038549553137272596,
+              0.0032859223429113626,
+              0.0035603854339569807
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 8
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:44:46Z",
+          "score": 0.004434087866684422,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 1515.769,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              -10.414077758789062,
+              -11.749627113342285,
+              -15.728535652160645,
+              -0.7321724891662598
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 4
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T17:40:26Z",
+          "score": 6.402946746675298e-05,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "bcfd2cde17821ad6786133cd4a77eacb13ff73e928bf71931335a4d17ac6fe38",
+      "source_cluster_id": "vcd1_subject_0380a333cb0fef69001fb4260e2a705f",
+      "source_collection_id": "microsoft/VCD",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "r18_t2_intake/google_youtube-ugc/ytugc_creator_8f1219d89da8_bf11b8249cb0.mp4",
+      "capture_domain": "ugc_sports_outdoor",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 20.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 41.922,
+          "evidence": {
+            "frame_probabilities": [
+              0.7015042304992676,
+              0.765579342842102,
+              0.6140152812004089,
+              0.8754329681396484,
+              0.900043785572052,
+              0.7826806306838989,
+              0.8864577412605286,
+              0.772025465965271
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 8
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:45:28Z",
+          "score": 0.7872174307703972,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 20.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 4461.287,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/google_youtube-ugc/ytugc_creator_8f1219d89da8_bf11b8249cb0.mp4'",
+          "recorded_at": "2026-10-24T20:47:50Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "bf11b8249cb0a83c3b1c737c4df79e65213663bd173cac0aec8911208f49664e",
+      "source_cluster_id": "ytugc_creator_8f1219d89da8",
+      "source_collection_id": "google/youtube-ugc",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_image-to-video-human-preference-seedance-1-pro/rapidata_i2v_prompt_48810cb3ed01_c2003ff57bd5.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.875,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 4.873,
+          "error_class": "FaceDetectorNoFaceFound",
+          "error_detail": "no face was found in any of 8 decoded frame(s) of 8 sampled from '/r18t4_corpus/r18_t2_intake/Rapidata_image-to-video-human-preference-seedance-1-pro/rapidata_i2v_prompt_48810cb3ed01_c2003ff57bd5.mp4'",
+          "recorded_at": "2026-10-24T13:45:33Z",
+          "score": null,
+          "status": "ABSTAINED"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.875,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 35.915,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_image-to-video-human-preference-seedance-1-pro/rapidata_i2v_prompt_48810cb3ed01_c2003ff57bd5.mp4'",
+          "recorded_at": "2026-10-24T17:41:02Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": "Hailuo/MiniMax",
+      "generator_model": "Hailuo 02 (MiniMax)",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "c2003ff57bd547d545105d4cd91354a670d66d4277daebae71dd248ff4f8454b",
+      "source_cluster_id": "rapidata_i2v_prompt_48810cb3ed01",
+      "source_collection_id": "Rapidata/image-to-video-human-preference-seedance-1-pro",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_7ea9ad769f17_c66c5ded4672.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.041667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 20.806,
+          "evidence": {
+            "frame_probabilities": [
+              0.45528969168663025
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 1
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:45:53Z",
+          "score": 0.45528969168663025,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.041667,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 42.769,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_7ea9ad769f17_c66c5ded4672.mp4'",
+          "recorded_at": "2026-10-24T20:48:33Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": "Pika",
+      "generator_model": "Pika 2.2",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "c66c5ded46725d8e075bfbd3045a27d7b5a8412c2abd7093da979221a65f41cf",
+      "source_cluster_id": "rapidata_prompt_7ea9ad769f17",
+      "source_collection_id": "Rapidata/text-2-video-human-preferences-moonvalley-marey",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/google_youtube-ugc/ytugc_creator_f521e999def6_ce1ea5c8d129.mp4",
+      "capture_domain": "ugc_sports_outdoor",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 20.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 36.391,
+          "evidence": {
+            "frame_probabilities": [
+              0.20840877294540405,
+              0.6011004447937012,
+              0.6271357536315918,
+              0.09679023921489716,
+              0.498147577047348,
+              0.11019513010978699,
+              0.04970794916152954,
+              0.31495171785354614
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 8
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:46:30Z",
+          "score": 0.3133046980947256,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 20.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 6735.387,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              -1.5753921270370483,
+              0.15718278288841248,
+              -3.3683228492736816
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 3
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T19:33:17Z",
+          "score": 0.16860997676849365,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "ce1ea5c8d1294335dd53ee4464dec10edb58291f376950164d1bf5d896b88ca8",
+      "source_cluster_id": "ytugc_creator_f521e999def6",
+      "source_collection_id": "google/youtube-ugc",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_image-to-video-human-preference-seedance-1-pro/rapidata_i2v_prompt_b42af116c0bf_ceb16bb5db6e.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.875,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 32.585,
+          "evidence": {
+            "frame_probabilities": [
+              0.6907307505607605,
+              0.6203324198722839,
+              0.3496965169906616,
+              0.7401160597801208,
+              0.6847283840179443,
+              0.8668681979179382,
+              0.7345578670501709,
+              0.5151126384735107
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 8
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:47:02Z",
+          "score": 0.6502678543329239,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.875,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 332.778,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_image-to-video-human-preference-seedance-1-pro/rapidata_i2v_prompt_b42af116c0bf_ceb16bb5db6e.mp4'",
+          "recorded_at": "2026-10-24T20:54:06Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": true,
+      "generator_family": "Hailuo/MiniMax",
+      "generator_model": "Hailuo 02 (MiniMax)",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "ceb16bb5db6e4202556eeaaa10ea72609c33200aacda5f1bb7613352cc127060",
+      "source_cluster_id": "rapidata_i2v_prompt_b42af116c0bf",
+      "source_collection_id": "Rapidata/image-to-video-human-preference-seedance-1-pro",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "external-genuine-vcd1/clips/th/b91038928c3d8a33b44a562c37f27e58_1920x1080_30.mp4",
+      "capture_domain": "webcam_talking_head_scenario",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 30.589,
+          "evidence": {
+            "frame_probabilities": [
+              0.007218243554234505,
+              0.00861169584095478,
+              0.007251929026097059,
+              0.01156859751790762,
+              0.009195514023303986,
+              0.009538955986499786,
+              0.009687553159892559,
+              0.009698180481791496
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 8
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:47:33Z",
+          "score": 0.009096333698835224,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 1494.436,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              -6.425905227661133,
+              -12.717330932617188,
+              -9.904080390930176,
+              -4.106235504150391
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 4
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T19:58:12Z",
+          "score": 0.00025135616306215525,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "d0c22054a8d20080b2eebbc64d4bb81d25f25e058d7634edd8faba5b3e9d2c5d",
+      "source_cluster_id": "vcd1_subject_b91038928c3d8a33b44a562c37f27e58",
+      "source_collection_id": "microsoft/VCD",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "external-genuine-vcd1/clips/th-m/633188f7e2aee4ac1f4ec0fa25b3ecdd_1080x1920_30.mp4",
+      "capture_domain": "smartphone_handheld_talking_head_scenario",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 30.643,
+          "evidence": {
+            "frame_probabilities": [
+              0.006933852564543486,
+              0.00683963717892766,
+              0.006535350810736418,
+              0.007654895074665546,
+              0.006763222627341747,
+              0.006977381184697151,
+              0.007214014884084463,
+              0.007616032846271992
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 8
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:48:04Z",
+          "score": 0.007066798396408558,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 1196.323,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              -30.087360382080078,
+              -6.343772888183594,
+              -23.242752075195312,
+              -19.05218505859375
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 4
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T21:28:30Z",
+          "score": 2.834164902765224e-09,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "d9a85ed9f8ba80e446a066e3b4a07fbaf07363cb962ae65a0d95c571e5cb2a00",
+      "source_cluster_id": "vcd1_subject_633188f7e2aee4ac1f4ec0fa25b3ecdd",
+      "source_collection_id": "microsoft/VCD",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "r18_t2_intake/google_youtube-ugc/ytugc_creator_3faa62057929_e0482601cb0b.mp4",
+      "capture_domain": "ugc_sports_outdoor",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 20.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 39.652,
+          "evidence": {
+            "frame_probabilities": [
+              0.7392565608024597,
+              0.41757163405418396,
+              0.611800491809845,
+              0.7744580507278442,
+              0.8153496384620667,
+              0.6311483383178711,
+              0.6980304718017578,
+              0.5518102049827576
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 8
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:48:43Z",
+          "score": 0.6549281738698483,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 20.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 920.333,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/google_youtube-ugc/ytugc_creator_3faa62057929_e0482601cb0b.mp4'",
+          "recorded_at": "2026-10-24T20:13:32Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": true,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "e0482601cb0b67c33e35f965caf47aec27bc0e165a28ac683e4ba9584fbd8f0f",
+      "source_cluster_id": "ytugc_creator_3faa62057929",
+      "source_collection_id": "google/youtube-ugc",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "external-genuine-vcd1/clips/th/78236e192c1171c149c14253a66ea628_1920x1080_30.mp4",
+      "capture_domain": "webcam_talking_head_scenario",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 31.557,
+          "evidence": {
+            "frame_probabilities": [
+              0.011121571995317936,
+              0.010419094935059547,
+              0.035649098455905914,
+              0.015176507644355297,
+              0.0282206479460001,
+              0.015657635405659676,
+              0.014065888710319996,
+              0.01298563927412033
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 8
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:49:15Z",
+          "score": 0.01791201054584235,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 1113.651,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              -45.566043853759766,
+              -36.99317932128906,
+              -35.24103546142578,
+              -36.29930877685547
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 4
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T21:47:03Z",
+          "score": 1.8571735035948694e-17,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "eb586ff90aff0d8efa31f7826c4b9a4938eb5753b79c9008de224c851b3432d1",
+      "source_cluster_id": "vcd1_subject_78236e192c1171c149c14253a66ea628",
+      "source_collection_id": "microsoft/VCD",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "external-genuine-vcd1/clips/th-m/f7fe11d9c406c810f79b21e8c793bb99_1080x1920_30.mp4",
+      "capture_domain": "smartphone_handheld_talking_head_scenario",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 32.209,
+          "evidence": {
+            "frame_probabilities": [
+              0.012495012022554874,
+              0.004459780640900135,
+              0.008158228360116482,
+              0.11996886879205704,
+              0.06657517701387405,
+              0.04037505388259888,
+              0.00814084056764841,
+              0.007440279703587294
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 8
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:49:47Z",
+          "score": 0.033451655122917145,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 1644.997,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              -79.53872680664062,
+              -27.094287872314453,
+              -39.668609619140625
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 3
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T20:40:57Z",
+          "score": 6.617144502191513e-22,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "eccdaf203e109f5a21369133e579ce0d85b23c445e838ea1d4fe5f2ae1c65884",
+      "source_cluster_id": "vcd1_subject_f7fe11d9c406c810f79b21e8c793bb99",
+      "source_collection_id": "microsoft/VCD",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "external-genuine-vcd1/clips/th/682502c09dd305b812e43baf6e7fabdf_1920x1080_30.mp4",
+      "capture_domain": "webcam_talking_head_scenario",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 30.582,
+          "evidence": {
+            "frame_probabilities": [
+              0.012409980408847332,
+              0.02376425266265869,
+              0.02698168344795704,
+              0.014538544230163097,
+              0.010367603972554207,
+              0.010305683128535748,
+              0.012744450941681862,
+              0.013609020039439201
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 8
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:50:18Z",
+          "score": 0.015590152353979647,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 10.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 1114.185,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              2.073446035385132,
+              -3.948643684387207,
+              -3.4259183406829834,
+              -0.962397575378418
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 4
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T22:05:38Z",
+          "score": 0.17280475795269012,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "f68c05854a65ff59a3b345cea81479595116c7988a3a8db083a8844010de7ac1",
+      "source_cluster_id": "vcd1_subject_682502c09dd305b812e43baf6e7fabdf",
+      "source_collection_id": "microsoft/VCD",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "r18_t2_intake/google_youtube-ugc/ytugc_creator_d2e8e6c9a2a4_f703cf5a92e8.mp4",
+      "capture_domain": "ugc_vertical_smartphone",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 20.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 8.055,
+          "error_class": "FaceDetectorNoFaceFound",
+          "error_detail": "no face was found in any of 8 decoded frame(s) of 8 sampled from '/r18t4_corpus/r18_t2_intake/google_youtube-ugc/ytugc_creator_d2e8e6c9a2a4_f703cf5a92e8.mp4'",
+          "recorded_at": "2026-10-24T13:50:26Z",
+          "score": null,
+          "status": "ABSTAINED"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 20.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 267.372,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/google_youtube-ugc/ytugc_creator_d2e8e6c9a2a4_f703cf5a92e8.mp4'",
+          "recorded_at": "2026-10-24T20:45:24Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "f703cf5a92e8e465382406c7c9350adeaddffff3dfc3e1ba61a64c7f106d8ee3",
+      "source_cluster_id": "ytugc_creator_d2e8e6c9a2a4",
+      "source_collection_id": "google/youtube-ugc",
+      "speech_talking_head": "NOT_APPLICABLE"
+    },
+    {
+      "canonical_path": "r18_t2_intake/google_youtube-ugc/ytugc_creator_8bbabc124b60_fa1b3f67ea5c.mp4",
+      "capture_domain": "ugc_vlog",
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 20.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 28.795,
+          "evidence": {
+            "frame_probabilities": [
+              0.06211276352405548,
+              0.03694639354944229,
+              0.02192086912691593,
+              0.014538975432515144
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 4
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:50:55Z",
+          "score": 0.03387975040823221,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 20.0,
+            "source_frame_rate": 30.0
+          },
+          "elapsed_s": 564.223,
+          "evidence": {
+            "device": "cpu",
+            "window_logits": [
+              -10.4592924118042
+            ],
+            "windows_read": 4,
+            "windows_requested": 4,
+            "windows_scored": 1
+          },
+          "provider_version": "https://github.com/ahaliassos/LipForensics@d0bf5553bfb9676f1771d590472b26a3a76de894+4b7790bc8e02d0c25ecfa0d8d6a2907123c2206cc32e2bad6044e50f013c253d",
+          "recorded_at": "2026-10-24T22:15:02Z",
+          "score": 2.867969851649832e-05,
+          "status": "SUCCESS"
+        }
+      },
+      "face_present": true,
+      "generator_family": null,
+      "generator_model": null,
+      "ground_truth": "VERIFIED_REAL",
+      "sha256": "fa1b3f67ea5cc03f84ae3f295d4ce29dd765a6441e468b27a5ee1e7bf31ee55f",
+      "source_cluster_id": "ytugc_creator_8bbabc124b60",
+      "source_collection_id": "google/youtube-ugc",
+      "speech_talking_head": "UNKNOWN"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_8cab5810fd0e_ffc2e7be2661.mp4",
+      "capture_domain": null,
+      "detectors": {
+        "face_manipulation": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.333333,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 21.904,
+          "evidence": {
+            "frame_probabilities": [
+              0.41238901019096375
+            ],
+            "frames_decoded": 8,
+            "frames_requested": 8,
+            "frames_scored": 1
+          },
+          "provider_version": "tomas-gajarsky/facetorch-deepfake-efficientnet-b7@4acc494f37eb63d7457166eff2acb45c5b04b9a6",
+          "recorded_at": "2026-10-24T13:51:16Z",
+          "score": 0.41238901019096375,
+          "status": "SUCCESS"
+        },
+        "lip_forensics": {
+          "artifact": {
+            "normalized": false,
+            "source_codec": "h264",
+            "source_constant_frame_rate": true,
+            "source_duration": 5.333333,
+            "source_frame_rate": 24.0
+          },
+          "elapsed_s": 18.258,
+          "error_class": "LipForensicsNoTrackedFace",
+          "error_detail": "no run of 25 consecutive frames with a trackable face in any of 4 run(s) read from 4 sampled in '/r18t4_corpus/r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_8cab5810fd0e_ffc2e7be2661.mp4'",
+          "recorded_at": "2026-10-24T20:45:43Z",
+          "score": null,
+          "status": "ABSTAINED"
+        }
+      },
+      "face_present": false,
+      "generator_family": "Runway",
+      "generator_model": "Runway ML Alpha",
+      "ground_truth": "VERIFIED_AI",
+      "sha256": "ffc2e7be266182e5d4385d83174f014ca177a30ee1728ac0ef3782087881d916",
+      "source_cluster_id": "rapidata_prompt_8cab5810fd0e",
+      "source_collection_id": "Rapidata/text-2-video-human-preferences-moonvalley-marey",
+      "speech_talking_head": "NOT_APPLICABLE"
+    }
+  ],
+  "execution": {
+    "detectors": [
+      "face_manipulation",
+      "lip_forensics"
+    ],
+    "environment": "docker compose run --rm --no-deps api-worker (ephemeral, corpus mounted read-only at /r18t4_corpus); R18-T4 runner unchanged",
+    "preflight": {
+      "face_manipulation": {
+        "module_sha256": {
+          "config": "0134cb4c707eac19f2d4751b3755415eb8e0de6760659d4ecf44064d65abc614",
+          "effort": "1f49451b565d54ea9c960a742bf91921a82185f88adc5a27ee523058a6b009e4",
+          "face_detector": "1bd5a0abed960cb68dea3449c48926e0dd862521727e97785e2d54fe63f45695",
+          "limits": "f0f3053e897c0f9b3375596308206d69a970e2e126c8502ff1f5d84f54b256ed",
+          "lip_forensics": "190688d5ccbab3c009ee3d02b885ac8ecdf485b27e6ac2554fab66ab333cc429",
+          "media": "a5de5bfb655f8abd2f282b89835e24ac771d434fc006eb9412e3872393596ff6",
+          "normalization": "58b4782c89bf06ba2f8e3be41f2feddac0b4357b3aacdba81834e335e3df967c",
+          "nvidia_video": "132069fd355920ac39ff9c936277d16ca2f8c74b957acfff7d97154779d14ac1",
+          "risk_engine": "ec37f87859066b899ea030c01b115b5bfbd8040c71f327910f458298a4b59f48"
+        },
+        "torch_error": null,
+        "torch_threads": 8,
+        "torch_version": "2.13.0+cpu"
+      },
+      "lip_forensics": {
+        "module_sha256": {
+          "config": "0134cb4c707eac19f2d4751b3755415eb8e0de6760659d4ecf44064d65abc614",
+          "effort": "1f49451b565d54ea9c960a742bf91921a82185f88adc5a27ee523058a6b009e4",
+          "face_detector": "1bd5a0abed960cb68dea3449c48926e0dd862521727e97785e2d54fe63f45695",
+          "limits": "f0f3053e897c0f9b3375596308206d69a970e2e126c8502ff1f5d84f54b256ed",
+          "lip_forensics": "190688d5ccbab3c009ee3d02b885ac8ecdf485b27e6ac2554fab66ab333cc429",
+          "media": "a5de5bfb655f8abd2f282b89835e24ac771d434fc006eb9412e3872393596ff6",
+          "normalization": "58b4782c89bf06ba2f8e3be41f2feddac0b4357b3aacdba81834e335e3df967c",
+          "nvidia_video": "132069fd355920ac39ff9c936277d16ca2f8c74b957acfff7d97154779d14ac1",
+          "risk_engine": "ec37f87859066b899ea030c01b115b5bfbd8040c71f327910f458298a4b59f48"
+        },
+        "torch_error": null,
+        "torch_threads": 8,
+        "torch_version": "2.13.0+cpu"
+      },
+      "lip_forensics.shard0": {
+        "module_sha256": {
+          "config": "0134cb4c707eac19f2d4751b3755415eb8e0de6760659d4ecf44064d65abc614",
+          "effort": "1f49451b565d54ea9c960a742bf91921a82185f88adc5a27ee523058a6b009e4",
+          "face_detector": "1bd5a0abed960cb68dea3449c48926e0dd862521727e97785e2d54fe63f45695",
+          "limits": "f0f3053e897c0f9b3375596308206d69a970e2e126c8502ff1f5d84f54b256ed",
+          "lip_forensics": "190688d5ccbab3c009ee3d02b885ac8ecdf485b27e6ac2554fab66ab333cc429",
+          "media": "a5de5bfb655f8abd2f282b89835e24ac771d434fc006eb9412e3872393596ff6",
+          "normalization": "58b4782c89bf06ba2f8e3be41f2feddac0b4357b3aacdba81834e335e3df967c",
+          "nvidia_video": "132069fd355920ac39ff9c936277d16ca2f8c74b957acfff7d97154779d14ac1",
+          "risk_engine": "ec37f87859066b899ea030c01b115b5bfbd8040c71f327910f458298a4b59f48"
+        },
+        "torch_error": null,
+        "torch_threads": 8,
+        "torch_version": "2.13.0+cpu"
+      },
+      "lip_forensics.shard1": {
+        "module_sha256": {
+          "config": "0134cb4c707eac19f2d4751b3755415eb8e0de6760659d4ecf44064d65abc614",
+          "effort": "1f49451b565d54ea9c960a742bf91921a82185f88adc5a27ee523058a6b009e4",
+          "face_detector": "1bd5a0abed960cb68dea3449c48926e0dd862521727e97785e2d54fe63f45695",
+          "limits": "f0f3053e897c0f9b3375596308206d69a970e2e126c8502ff1f5d84f54b256ed",
+          "lip_forensics": "190688d5ccbab3c009ee3d02b885ac8ecdf485b27e6ac2554fab66ab333cc429",
+          "media": "a5de5bfb655f8abd2f282b89835e24ac771d434fc006eb9412e3872393596ff6",
+          "normalization": "58b4782c89bf06ba2f8e3be41f2feddac0b4357b3aacdba81834e335e3df967c",
+          "nvidia_video": "132069fd355920ac39ff9c936277d16ca2f8c74b957acfff7d97154779d14ac1",
+          "risk_engine": "ec37f87859066b899ea030c01b115b5bfbd8040c71f327910f458298a4b59f48"
+        },
+        "torch_error": null,
+        "torch_threads": 8,
+        "torch_version": "2.13.0+cpu"
+      }
+    },
+    "runs": [
+      {
+        "candidate_registry_sha256": "e4bdc956f302174cb84a7a7a14d5ae4b3610a640babb560e55a60be9c204d472",
+        "detector": null,
+        "jobs": 60,
+        "selection_policy_sha256": "1f6ea091cc29165d0f128e604d2294e64efae562bbc924441565b8fc77e86cc2",
+        "started_at": "2026-10-24T13:27:48Z",
+        "tag": "seal-check"
+      },
+      {
+        "detector": "face_manipulation",
+        "jobs": 60,
+        "started_at": "2026-10-24T13:27:56Z",
+        "svd_attempts": 3,
+        "svd_backoff_s": 10.0,
+        "svd_breaker": 0,
+        "svd_pace_s": 2.0,
+        "tag": "face_manipulation"
+      },
+      {
+        "detector": "lip_forensics",
+        "jobs": 30,
+        "started_at": "2026-10-24T13:27:56Z",
+        "svd_attempts": 3,
+        "svd_backoff_s": 10.0,
+        "svd_breaker": 0,
+        "svd_pace_s": 2.0,
+        "tag": "lip_forensics.shard0"
+      },
+      {
+        "detector": "lip_forensics",
+        "jobs": 30,
+        "started_at": "2026-10-24T13:27:56Z",
+        "svd_attempts": 3,
+        "svd_backoff_s": 10.0,
+        "svd_breaker": 0,
+        "svd_pace_s": 2.0,
+        "tag": "lip_forensics.shard1"
+      },
+      {
+        "candidate_registry_sha256": "e4bdc956f302174cb84a7a7a14d5ae4b3610a640babb560e55a60be9c204d472",
+        "detector": null,
+        "jobs": 60,
+        "selection_policy_sha256": "1f6ea091cc29165d0f128e604d2294e64efae562bbc924441565b8fc77e86cc2",
+        "started_at": "2026-10-24T21:08:22Z",
+        "tag": "seal-check"
+      },
+      {
+        "detector": "lip_forensics",
+        "jobs": 4,
+        "started_at": "2026-10-24T21:08:30Z",
+        "svd_attempts": 3,
+        "svd_backoff_s": 10.0,
+        "svd_breaker": 0,
+        "svd_pace_s": 2.0,
+        "tag": "lip_forensics"
+      }
+    ]
+  },
+  "freeze": {
+    "dataset_name": "r18_eval_v1",
+    "freeze_path": "scripts/eval/specs/r18_t3_freeze.json",
+    "manifest_sha256": "8197e0243f441865c00f28ef56132c47afb155079d3cf63b80424c85981f694b"
+  },
+  "partition": "VAL",
+  "schema": "r18-t5-val-scores-1",
+  "sealed_before_scoring": {
+    "candidate_registry_sha256": "e4bdc956f302174cb84a7a7a14d5ae4b3610a640babb560e55a60be9c204d472",
+    "selection_policy_sha256": "1f6ea091cc29165d0f128e604d2294e64efae562bbc924441565b8fc77e86cc2"
+  },
+  "status_vocabulary": [
+    "SUCCESS",
+    "ABSTAINED",
+    "FAILED",
+    "TIMEOUT",
+    "UNAVAILABLE",
+    "NOT_ATTEMPTED"
+  ]
+}

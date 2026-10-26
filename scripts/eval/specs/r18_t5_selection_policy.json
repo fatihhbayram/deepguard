@@ -1,0 +1,68 @@
+{
+  "authority": "r18_t5_implementation_plan.md (rev 5)",
+  "evaluation_rule": "Hierarchical: at each step keep only the candidates with the best value; the next step breaks the remaining tie.",
+  "fpr_wording_rule": "With N decided REAL controls, report observed FP, empirical FPR and the exact Clopper-Pearson 95% CI; never claim a validated <= 1% FPR.",
+  "frozen_before_eval": true,
+  "missing_value_rule": "A criterion that is undefined for a candidate (decided_ai_tpr with decided_ai = 0; Brier/ECE of a combiner that emits no probability) ranks after every defined value.",
+  "policy_name": "r18_t5_coverage_aware_selection_v1",
+  "ranking_hierarchy": [
+    {
+      "criterion": "observed_val_fp_count",
+      "description": "Minimize false alarms on decided REAL controls. 0 FP takes absolute precedence.",
+      "direction": "ascending",
+      "step": 1
+    },
+    {
+      "criterion": "inconclusive_real",
+      "description": "Minimize inconclusive REAL cases (maximize REAL decision coverage).",
+      "direction": "ascending",
+      "step": 2
+    },
+    {
+      "criterion": "end_to_end_ai_recall",
+      "description": "Maximize end-to-end detection recall over the entire VAL AI cohort (TP / total_ai).",
+      "direction": "descending",
+      "step": 3
+    },
+    {
+      "criterion": "decided_ai_tpr",
+      "description": "Maximize sensitivity on decided AI clips (TP / decided_ai).",
+      "direction": "descending",
+      "step": 4
+    },
+    {
+      "criterion": "val_brier_score",
+      "description": "Minimize out-of-sample Brier score (then lowest VAL ECE if tied).",
+      "direction": "ascending",
+      "step": 5,
+      "then": {
+        "criterion": "val_ece",
+        "direction": "ascending"
+      }
+    },
+    {
+      "calibration_order": [
+        "IDENTITY",
+        "PLATT",
+        "ISOTONIC"
+      ],
+      "criterion": "simplicity_tie_break",
+      "description": "Preregistered simplicity tie-break favoring single-detector and simpler models.",
+      "direction": "lexical_order",
+      "order": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "step": 6,
+      "then": "registry position (the plan's candidate numbering)"
+    }
+  ],
+  "schema": "r18-t5-selection-policy-1",
+  "seal": {
+    "algorithm": "sha256",
+    "canonicalization": "JSON of every top-level key except 'seal', sort_keys, separators (',', ':'), UTF-8",
+    "sha256": "1f6ea091cc29165d0f128e604d2294e64efae562bbc924441565b8fc77e86cc2"
+  }
+}

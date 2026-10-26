@@ -1073,7 +1073,7 @@ Determine whether InspectRoot's current forensic detectors have sufficient discr
 - **R18-T2 — Automated Dataset Sourcing & Ground-Truth Validation** (CLOSED)
 - **R18-T3 — Dataset Freeze & Leakage-Safe Split** (CLOSED)
 - **R18-T4 — Detector Characterization** (CLOSED — FINAL PASS / PARTIAL COMPLETE / SVD EXTERNALLY BLOCKED)
-- **R18-T5 — Temporal Aggregation & Calibration Challengers**
+- **R18-T5 — Temporal Aggregation & Calibration Challengers** (CLOSED — FINAL PASS / NO VIABLE CHALLENGER)
 - **R18-T6 — Locked Evaluation & Promotion Decision**
 
 ### R18-T1 — Existing Corpus Inventory & Dataset Gap Analysis (CLOSED)
@@ -1105,6 +1105,20 @@ Determine whether InspectRoot's current forensic detectors have sufficient discr
 - **Verification.** 48 new tests; eval suite 536. Metrics are byte-deterministic. Corpus, `apps/*`, Compose and thresholds are unchanged.
 - **Carry-forward to R18-T5:** T5 may proceed with B7, LipForensics and other locally supported evidence. **SVD calibration and SVD threshold challengers are out of scope until adequate SVD characterization exists.** That requires a supplemental SVD run on the remaining ~150 DEV clips once quota allows.
 - **Records:** `scripts/eval/r18_t4_characterize.py`, `scripts/eval/baselines/r18_t4_{detector_scores,characterization_metrics,svd_cache}.json`, `docs/ai/r18_t4_detector_characterization_report.md`.
+
+### R18-T5 — Temporal Aggregation & Calibration Challengers (CLOSED — FINAL PASS / NO VIABLE CHALLENGER)
+- **Objective:** On DEV, pre-register and seal B7 and LipForensics aggregation and calibration challengers (C1–C4, 15 candidates). Then validate them once on VAL and pick a winner mechanically with a pre-registered, coverage-aware policy. No SVD, and LOCKED_TEST untouched.
+- **Status:** CLOSED. Architect FINAL PASS on 2026-10-26: a mechanical winner exists, but no viable challenger. Executed 2026-10-24/26.
+  - **Seals:** both were written before VAL was opened — registry `e4bdc956…` (15 candidates), policy `1f6ea091…`.
+  - **VAL census:** B7 42/60 SUCCESS (14 AI / 28 REAL usable); Lip 25/60 SUCCESS (4 AI / 21 REAL usable); no failure or timeout.
+  - **Mechanical winner `C2_B7_P90_RAW_TAU1`:** 0 observed FP on 28 decided VAL REAL controls (exact 95% CI: [0.0%, 12.3%]), but **0/29 end-to-end AI recall**.
+  - **No candidate gives a usable operating point on VAL.** Every 0-FP candidate has 0 TP. Platt and isotonic detect 11–12 of 29 AI clips, but at 7–12 FP out of 28. The highest VAL B7 REAL score (0.903) exceeds the highest VAL AI score (0.808).
+  - **C3** stays exploratory / low-support. **C4** adds nothing at τ1%.
+  - **Conclusion:** B7 showed useful discrimination on DEV, particularly on face-present media, but the apparent calibration opportunity did not generalize to VAL. No evaluated B7 operating point or temporal aggregation achieved non-zero AI recall without introducing REAL false positives on VAL. This does not make B7 a bad detector, but for the current dataset and domain a B7-only challenger is not sufficient for promotion. LipForensics has strong nominal DEV discrimination, but coverage is very low (only 4 AI clips scorable on VAL), so there is no promotion evidence. C4 did not solve the problem by combining two weak, coverage-limited local signals.
+- **Disclosed:** the host scoring process was killed when the agent session ended. The run was resumed under re-verified seals; only the 4 pending Lip clips were scored. Architect: an accepted operational interruption, not scientific contamination. The added `r18_t5_val_evaluation.json` artifact is approved.
+- **Carry-forward to R18-T6 (Architect ruling):** run T6 in practice as a **Promotion Eligibility Gate / R18 Closure**. The pre-registered eligibility gate opens T6: R18-T5 produced no viable challenger; mechanical winner `C2_B7_P90_RAW_TAU1` (VAL: 0/28 FP, 0/14 decided-AI TP, 0/29 end-to-end recall) → **NOT ELIGIBLE FOR LOCKED_TEST PROMOTION EVALUATION**. LOCKED_TEST remains unopened (kept for a future detector or challenger). R18 promotion decision = **NO PROMOTION**.
+- **Verification:** 42 new tests; eval suite 578. DEV-phase outputs and the challenger spec are byte-identical on rerun. Corpus, `apps/*`, Compose and thresholds are unchanged.
+- **Records:** `scripts/eval/r18_t5_calibrate.py`, `scripts/eval/specs/r18_t5_{selection_policy,candidate_registry,challenger_spec}.json`, `scripts/eval/baselines/r18_t5_{aggregation_results,calibration_results,val_scores,val_evaluation}.json`, `docs/ai/r18_t5_calibration_report.md`.
 
 #### Phase Rules:
 1. **Production Isolation:** No change to `apps/*`, production DB/schema, `docker-compose.yml`, active ruleset, thresholds, or forensic semantics during T1–T5. `r9-v5.0.0` remains production unless R18-T6 explicitly approves a new immutable ruleset.

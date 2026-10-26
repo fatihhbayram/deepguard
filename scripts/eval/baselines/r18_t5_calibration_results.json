@@ -1,0 +1,4931 @@
+{
+  "authority": "r18_t5_implementation_plan.md (rev 5)",
+  "detectors": {
+    "face_manipulation": {
+      "consecutive_high_m2": {
+        "methods": {
+          "IDENTITY": {
+            "in_sample_brier": 0.1827505690131577,
+            "in_sample_ece": 0.12392743689905816,
+            "parameters": {},
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 49,
+                "fraction_ai": 0.061224489795918366,
+                "mean_predicted": 0.025000446922696973
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 7,
+                "fraction_ai": 0.8571428571428571,
+                "mean_predicted": 0.14311934262514114
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 3,
+                "fraction_ai": 0.6666666666666666,
+                "mean_predicted": 0.2702457259098689
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 5,
+                "fraction_ai": 0.4,
+                "mean_predicted": 0.3533180296421051
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 7,
+                "fraction_ai": 0.5714285714285714,
+                "mean_predicted": 0.4580415402139936
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 5,
+                "fraction_ai": 0.6,
+                "mean_predicted": 0.5552395343780517
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 16,
+                "fraction_ai": 0.75,
+                "mean_predicted": 0.6534584872424603
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 12,
+                "fraction_ai": 0.5833333333333334,
+                "mean_predicted": 0.753421405951182
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 7,
+                "fraction_ai": 0.7142857142857143,
+                "mean_predicted": 0.8509853567395892
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              }
+            ]
+          },
+          "ISOTONIC": {
+            "at_posterior_0_5": {
+              "equivalent_raw_threshold": 0.10595862567424774,
+              "in_sample_fp": 21,
+              "in_sample_tp": 41
+            },
+            "in_sample_brier": 0.13983833457517666,
+            "in_sample_ece": 3.40068313849147e-17,
+            "parameters": {
+              "blocks": [
+                {
+                  "count": 37,
+                  "lower": 0.004740207456052303,
+                  "upper": 0.023478902876377106,
+                  "value": 0.0
+                },
+                {
+                  "count": 12,
+                  "lower": 0.030192282050848007,
+                  "upper": 0.0970950797200203,
+                  "value": 0.25
+                },
+                {
+                  "count": 19,
+                  "lower": 0.10595862567424774,
+                  "upper": 0.4648454189300537,
+                  "value": 0.5789473684210527
+                },
+                {
+                  "count": 5,
+                  "lower": 0.478060781955719,
+                  "upper": 0.5389130115509033,
+                  "value": 0.6
+                },
+                {
+                  "count": 6,
+                  "lower": 0.5418494343757629,
+                  "upper": 0.623006284236908,
+                  "value": 0.6666666666666666
+                },
+                {
+                  "count": 28,
+                  "lower": 0.6275569796562195,
+                  "upper": 0.8380002379417419,
+                  "value": 0.6785714285714286
+                },
+                {
+                  "count": 4,
+                  "lower": 0.8496198058128357,
+                  "upper": 0.8854144811630249,
+                  "value": 1.0
+                }
+              ],
+              "fit_ai": 44,
+              "fit_real": 67,
+              "prediction_rule": "right-continuous step: value of the last block whose lower <= s; the first block's value below its lower bound"
+            },
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 37,
+                "fraction_ai": 0.0,
+                "mean_predicted": 0.0
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 12,
+                "fraction_ai": 0.25,
+                "mean_predicted": 0.25
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 24,
+                "fraction_ai": 0.5833333333333334,
+                "mean_predicted": 0.5833333333333334
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 34,
+                "fraction_ai": 0.6764705882352942,
+                "mean_predicted": 0.676470588235294
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 4,
+                "fraction_ai": 1.0,
+                "mean_predicted": 1.0
+              }
+            ]
+          },
+          "PLATT": {
+            "at_posterior_0_5": {
+              "equivalent_raw_threshold": 0.4701843786671712,
+              "in_sample_fp": 13,
+              "in_sample_tp": 30
+            },
+            "in_sample_brier": 0.17701671445932338,
+            "in_sample_ece": 0.16399864678245457,
+            "parameters": {
+              "A": -3.6393425655891734,
+              "B": 1.7111620229585343,
+              "converged": true,
+              "fit_ai": 44,
+              "fit_real": 67,
+              "form": "p = 1 / (1 + exp(A * s + B))",
+              "iterations": 6,
+              "negative_log_likelihood": 59.88663390339704,
+              "target_rule": "Platt (1999) smoothed targets (N+ + 1)/(N+ + 2), 1/(N- + 2)",
+              "targets": {
+                "negative": 0.014492753623188406,
+                "positive": 0.9782608695652174
+              }
+            },
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 47,
+                "fraction_ai": 0.06382978723404255,
+                "mean_predicted": 0.16400551390261311
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 10,
+                "fraction_ai": 0.6,
+                "mean_predicted": 0.23249775748952387
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 4,
+                "fraction_ai": 0.75,
+                "mean_predicted": 0.361004652720464
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 7,
+                "fraction_ai": 0.2857142857142857,
+                "mean_predicted": 0.44481498375999623
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 7,
+                "fraction_ai": 0.7142857142857143,
+                "mean_predicted": 0.5443277483081175
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 18,
+                "fraction_ai": 0.7777777777777778,
+                "mean_predicted": 0.6598471107793689
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 15,
+                "fraction_ai": 0.5333333333333333,
+                "mean_predicted": 0.7524804822330023
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 3,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.8162610208076037
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              }
+            ]
+          }
+        },
+        "thresholds": {
+          "tau_0pct": {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.09090909090909091,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.0,
+            "threshold": 0.838000237941742,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.09090909090909091,
+            "true_positives": 4,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          "tau_1pct": {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.09090909090909091,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.01,
+            "threshold": 0.838000237941742,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.09090909090909091,
+            "true_positives": 4,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          "tau_5pct": {
+            "achievable_empirical_fpr": 0.04477611940298507,
+            "allowed_false_positives": 3,
+            "false_positives": 3,
+            "interpolated_roc_tpr": 0.20454545454545456,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.05,
+            "threshold": 0.7671587467193605,
+            "threshold_rule": "nextafter(sorted_desc(REAL)[3], inf)",
+            "tpr_at_achievable_fpr": 0.20454545454545456,
+            "true_positives": 9,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          }
+        },
+        "usable_ai": 44,
+        "usable_real": 67
+      },
+      "max": {
+        "methods": {
+          "IDENTITY": {
+            "in_sample_brier": 0.18327990113580037,
+            "in_sample_ece": 0.1308562883956207,
+            "parameters": {},
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 36,
+                "fraction_ai": 0.027777777777777776,
+                "mean_predicted": 0.025940072981433734
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 3,
+                "fraction_ai": 0.0,
+                "mean_predicted": 0.13388765106598535
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 8,
+                "fraction_ai": 0.5,
+                "mean_predicted": 0.26002207212150097
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 5,
+                "fraction_ai": 0.4,
+                "mean_predicted": 0.34534640312194825
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 2,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.47858768701553345
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 7,
+                "fraction_ai": 0.42857142857142855,
+                "mean_predicted": 0.5457596267972674
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 11,
+                "fraction_ai": 0.7272727272727273,
+                "mean_predicted": 0.6549607623707164
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 8,
+                "fraction_ai": 0.5,
+                "mean_predicted": 0.7386070191860199
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 22,
+                "fraction_ai": 0.6363636363636364,
+                "mean_predicted": 0.8575465408238497
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 9,
+                "fraction_ai": 0.6666666666666666,
+                "mean_predicted": 0.9367425110605028
+              }
+            ]
+          },
+          "ISOTONIC": {
+            "at_posterior_0_5": {
+              "equivalent_raw_threshold": 0.5574062466621399,
+              "in_sample_fp": 18,
+              "in_sample_tp": 35
+            },
+            "in_sample_brier": 0.154017304017304,
+            "in_sample_ece": 2.1504319846343124e-17,
+            "parameters": {
+              "blocks": [
+                {
+                  "count": 29,
+                  "lower": 0.006356109865009785,
+                  "upper": 0.035057637840509415,
+                  "value": 0.0
+                },
+                {
+                  "count": 10,
+                  "lower": 0.04046296700835228,
+                  "upper": 0.15748818218708038,
+                  "value": 0.1
+                },
+                {
+                  "count": 6,
+                  "lower": 0.2024027556180954,
+                  "upper": 0.2932751178741455,
+                  "value": 0.3333333333333333
+                },
+                {
+                  "count": 13,
+                  "lower": 0.29524219036102295,
+                  "upper": 0.5389130115509033,
+                  "value": 0.46153846153846156
+                },
+                {
+                  "count": 5,
+                  "lower": 0.5574062466621399,
+                  "upper": 0.623006284236908,
+                  "value": 0.6
+                },
+                {
+                  "count": 32,
+                  "lower": 0.6246928572654724,
+                  "upper": 0.8733218908309937,
+                  "value": 0.625
+                },
+                {
+                  "count": 11,
+                  "lower": 0.8734281063079834,
+                  "upper": 0.9289640188217163,
+                  "value": 0.7272727272727273
+                },
+                {
+                  "count": 4,
+                  "lower": 0.935255765914917,
+                  "upper": 0.960033118724823,
+                  "value": 0.75
+                },
+                {
+                  "count": 1,
+                  "lower": 0.9855865240097046,
+                  "upper": 0.9855865240097046,
+                  "value": 1.0
+                }
+              ],
+              "fit_ai": 44,
+              "fit_real": 67,
+              "prediction_rule": "right-continuous step: value of the last block whose lower <= s; the first block's value below its lower bound"
+            },
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 29,
+                "fraction_ai": 0.0,
+                "mean_predicted": 0.0
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 10,
+                "fraction_ai": 0.1,
+                "mean_predicted": 0.1
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 6,
+                "fraction_ai": 0.3333333333333333,
+                "mean_predicted": 0.3333333333333333
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 13,
+                "fraction_ai": 0.46153846153846156,
+                "mean_predicted": 0.4615384615384616
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 5,
+                "fraction_ai": 0.6,
+                "mean_predicted": 0.6
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 32,
+                "fraction_ai": 0.625,
+                "mean_predicted": 0.625
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 15,
+                "fraction_ai": 0.7333333333333333,
+                "mean_predicted": 0.7333333333333332
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 1,
+                "fraction_ai": 1.0,
+                "mean_predicted": 1.0
+              }
+            ]
+          },
+          "PLATT": {
+            "at_posterior_0_5": {
+              "equivalent_raw_threshold": 0.6222072514136604,
+              "in_sample_fp": 17,
+              "in_sample_tp": 32
+            },
+            "in_sample_brier": 0.1747846924087311,
+            "in_sample_ece": 0.10551568691280415,
+            "parameters": {
+              "A": -3.5053871599857596,
+              "B": 2.1810773099554766,
+              "converged": true,
+              "fit_ai": 44,
+              "fit_real": 67,
+              "form": "p = 1 / (1 + exp(A * s + B))",
+              "iterations": 6,
+              "negative_log_likelihood": 58.55682107896124,
+              "target_rule": "Platt (1999) smoothed targets (N+ + 1)/(N+ + 2), 1/(N- + 2)",
+              "targets": {
+                "negative": 0.014492753623188406,
+                "positive": 0.9782608695652174
+              }
+            },
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 41,
+                "fraction_ai": 0.04878048780487805,
+                "mean_predicted": 0.11734444150007928
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 11,
+                "fraction_ai": 0.45454545454545453,
+                "mean_predicted": 0.2503232171477463
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 2,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.37674419894618144
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 8,
+                "fraction_ai": 0.375,
+                "mean_predicted": 0.4400935520832717
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 14,
+                "fraction_ai": 0.7142857142857143,
+                "mean_predicted": 0.5460058547595291
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 16,
+                "fraction_ai": 0.625,
+                "mean_predicted": 0.6679204391420274
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 19,
+                "fraction_ai": 0.631578947368421,
+                "mean_predicted": 0.7286720766331778
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              }
+            ]
+          }
+        },
+        "thresholds": {
+          "tau_0pct": {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.022727272727272728,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.0,
+            "threshold": 0.9600331187248231,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.022727272727272728,
+            "true_positives": 1,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          "tau_1pct": {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.06840909090909092,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.01,
+            "threshold": 0.9600331187248231,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.022727272727272728,
+            "true_positives": 1,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          "tau_5pct": {
+            "achievable_empirical_fpr": 0.04477611940298507,
+            "allowed_false_positives": 3,
+            "false_positives": 3,
+            "interpolated_roc_tpr": 0.21363636363636368,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.05,
+            "threshold": 0.8804146051406861,
+            "threshold_rule": "nextafter(sorted_desc(REAL)[3], inf)",
+            "tpr_at_achievable_fpr": 0.18181818181818182,
+            "true_positives": 8,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          }
+        },
+        "usable_ai": 44,
+        "usable_real": 67
+      },
+      "mean": {
+        "methods": {
+          "IDENTITY": {
+            "in_sample_brier": 0.17432172844636704,
+            "in_sample_ece": 0.1436853393970073,
+            "parameters": {},
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 44,
+                "fraction_ai": 0.022727272727272728,
+                "mean_predicted": 0.02313077104228395
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 9,
+                "fraction_ai": 0.4444444444444444,
+                "mean_predicted": 0.14788645309323403
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 9,
+                "fraction_ai": 0.6666666666666666,
+                "mean_predicted": 0.25684826799284016
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 5,
+                "fraction_ai": 0.8,
+                "mean_predicted": 0.33740941040062655
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 7,
+                "fraction_ai": 0.7142857142857143,
+                "mean_predicted": 0.4491090557194271
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 5,
+                "fraction_ai": 0.2,
+                "mean_predicted": 0.55159839183713
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 17,
+                "fraction_ai": 0.7647058823529411,
+                "mean_predicted": 0.6558105324788922
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 8,
+                "fraction_ai": 0.625,
+                "mean_predicted": 0.7386305645729104
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 7,
+                "fraction_ai": 0.7142857142857143,
+                "mean_predicted": 0.8409263221990494
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              }
+            ]
+          },
+          "ISOTONIC": {
+            "at_posterior_0_5": {
+              "equivalent_raw_threshold": 0.17980809758106867,
+              "in_sample_fp": 19,
+              "in_sample_tp": 41
+            },
+            "in_sample_brier": 0.13269496602829933,
+            "in_sample_ece": 2.9505927231028936e-17,
+            "parameters": {
+              "blocks": [
+                {
+                  "count": 35,
+                  "lower": 0.005033294146414846,
+                  "upper": 0.03105381177738309,
+                  "value": 0.0
+                },
+                {
+                  "count": 9,
+                  "lower": 0.03436068817973137,
+                  "upper": 0.09912087838165462,
+                  "value": 0.1111111111111111
+                },
+                {
+                  "count": 7,
+                  "lower": 0.10235313896555454,
+                  "upper": 0.16929210803937167,
+                  "value": 0.2857142857142857
+                },
+                {
+                  "count": 4,
+                  "lower": 0.17980809758106867,
+                  "upper": 0.22266228217631578,
+                  "value": 0.5
+                },
+                {
+                  "count": 27,
+                  "lower": 0.22662339615635574,
+                  "upper": 0.625393400589625,
+                  "value": 0.6296296296296297
+                },
+                {
+                  "count": 26,
+                  "lower": 0.6348266998926798,
+                  "upper": 0.8487463196118673,
+                  "value": 0.7307692307692307
+                },
+                {
+                  "count": 3,
+                  "lower": 0.8734281063079834,
+                  "upper": 0.8810431361198425,
+                  "value": 1.0
+                }
+              ],
+              "fit_ai": 44,
+              "fit_real": 67,
+              "prediction_rule": "right-continuous step: value of the last block whose lower <= s; the first block's value below its lower bound"
+            },
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 35,
+                "fraction_ai": 0.0,
+                "mean_predicted": 0.0
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 9,
+                "fraction_ai": 0.1111111111111111,
+                "mean_predicted": 0.1111111111111111
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 7,
+                "fraction_ai": 0.2857142857142857,
+                "mean_predicted": 0.28571428571428564
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 4,
+                "fraction_ai": 0.5,
+                "mean_predicted": 0.5
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 27,
+                "fraction_ai": 0.6296296296296297,
+                "mean_predicted": 0.6296296296296297
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 26,
+                "fraction_ai": 0.7307692307692307,
+                "mean_predicted": 0.7307692307692306
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 3,
+                "fraction_ai": 1.0,
+                "mean_predicted": 1.0
+              }
+            ]
+          },
+          "PLATT": {
+            "at_posterior_0_5": {
+              "equivalent_raw_threshold": 0.44423662441930806,
+              "in_sample_fp": 14,
+              "in_sample_tp": 27
+            },
+            "in_sample_brier": 0.17134298402697495,
+            "in_sample_ece": 0.13135195793709453,
+            "parameters": {
+              "A": -4.142442384688905,
+              "B": 1.8402246218256677,
+              "converged": true,
+              "fit_ai": 44,
+              "fit_real": 67,
+              "form": "p = 1 / (1 + exp(A * s + B))",
+              "iterations": 6,
+              "negative_log_likelihood": 58.127739654893944,
+              "target_rule": "Platt (1999) smoothed targets (N+ + 1)/(N+ + 2), 1/(N- + 2)",
+              "targets": {
+                "negative": 0.014492753623188406,
+                "positive": 0.9782608695652174
+              }
+            },
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 46,
+                "fraction_ai": 0.043478260869565216,
+                "mean_predicted": 0.15120187647262898
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 10,
+                "fraction_ai": 0.4,
+                "mean_predicted": 0.25022893560702714
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 9,
+                "fraction_ai": 0.7777777777777778,
+                "mean_predicted": 0.34774192547947747
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 5,
+                "fraction_ai": 0.8,
+                "mean_predicted": 0.4543507005073371
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 7,
+                "fraction_ai": 0.5714285714285714,
+                "mean_predicted": 0.5520277869147071
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 7,
+                "fraction_ai": 0.42857142857142855,
+                "mean_predicted": 0.6677418449646394
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 19,
+                "fraction_ai": 0.7368421052631579,
+                "mean_predicted": 0.7341735797356652
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 8,
+                "fraction_ai": 0.75,
+                "mean_predicted": 0.8334751012283661
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              }
+            ]
+          }
+        },
+        "thresholds": {
+          "tau_0pct": {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.06818181818181818,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.0,
+            "threshold": 0.8487463196118674,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.06818181818181818,
+            "true_positives": 3,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          "tau_1pct": {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.06818181818181818,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.01,
+            "threshold": 0.8487463196118674,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.06818181818181818,
+            "true_positives": 3,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          "tau_5pct": {
+            "achievable_empirical_fpr": 0.04477611940298507,
+            "allowed_false_positives": 3,
+            "false_positives": 3,
+            "interpolated_roc_tpr": 0.14431818181818182,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.05,
+            "threshold": 0.7536134521166484,
+            "threshold_rule": "nextafter(sorted_desc(REAL)[3], inf)",
+            "tpr_at_achievable_fpr": 0.13636363636363635,
+            "true_positives": 6,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          }
+        },
+        "usable_ai": 44,
+        "usable_real": 67
+      },
+      "median": {
+        "methods": {
+          "IDENTITY": {
+            "in_sample_brier": 0.18730267006885284,
+            "in_sample_ece": 0.12967676668520176,
+            "parameters": {},
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 53,
+                "fraction_ai": 0.05660377358490566,
+                "mean_predicted": 0.021015828633505217
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 7,
+                "fraction_ai": 0.8571428571428571,
+                "mean_predicted": 0.1416615697422198
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 4,
+                "fraction_ai": 0.75,
+                "mean_predicted": 0.29303058236837387
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 3,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.31838346521059674
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 6,
+                "fraction_ai": 0.6666666666666666,
+                "mean_predicted": 0.4517672657966614
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 5,
+                "fraction_ai": 0.6,
+                "mean_predicted": 0.5355877727270126
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 17,
+                "fraction_ai": 0.6470588235294118,
+                "mean_predicted": 0.6615470507565666
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 8,
+                "fraction_ai": 0.75,
+                "mean_predicted": 0.7418949455022812
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 8,
+                "fraction_ai": 0.625,
+                "mean_predicted": 0.8380332365632057
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              }
+            ]
+          },
+          "ISOTONIC": {
+            "at_posterior_0_5": {
+              "equivalent_raw_threshold": 0.10124570690095425,
+              "in_sample_fp": 17,
+              "in_sample_tp": 41
+            },
+            "in_sample_brier": 0.12547092547092548,
+            "in_sample_ece": 2.2554530815583134e-16,
+            "parameters": {
+              "blocks": [
+                {
+                  "count": 42,
+                  "lower": 0.004577858140692115,
+                  "upper": 0.023970154114067554,
+                  "value": 0.0
+                },
+                {
+                  "count": 11,
+                  "lower": 0.027741966769099236,
+                  "upper": 0.09962490200996399,
+                  "value": 0.2727272727272727
+                },
+                {
+                  "count": 55,
+                  "lower": 0.10124570690095425,
+                  "upper": 0.8443388938903809,
+                  "value": 0.6909090909090909
+                },
+                {
+                  "count": 3,
+                  "lower": 0.8734281063079834,
+                  "upper": 0.8810431361198425,
+                  "value": 1.0
+                }
+              ],
+              "fit_ai": 44,
+              "fit_real": 67,
+              "prediction_rule": "right-continuous step: value of the last block whose lower <= s; the first block's value below its lower bound"
+            },
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 42,
+                "fraction_ai": 0.0,
+                "mean_predicted": 0.0
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 11,
+                "fraction_ai": 0.2727272727272727,
+                "mean_predicted": 0.27272727272727265
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 55,
+                "fraction_ai": 0.6909090909090909,
+                "mean_predicted": 0.6909090909090905
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 3,
+                "fraction_ai": 1.0,
+                "mean_predicted": 1.0
+              }
+            ]
+          },
+          "PLATT": {
+            "at_posterior_0_5": {
+              "equivalent_raw_threshold": 0.44260334988792654,
+              "in_sample_fp": 15,
+              "in_sample_tp": 27
+            },
+            "in_sample_brier": 0.17811136224750668,
+            "in_sample_ece": 0.15843038400038462,
+            "parameters": {
+              "A": -3.600524969436755,
+              "B": 1.5936044128278322,
+              "converged": true,
+              "fit_ai": 44,
+              "fit_real": 67,
+              "form": "p = 1 / (1 + exp(A * s + B))",
+              "iterations": 11,
+              "negative_log_likelihood": 60.11825100735609,
+              "target_rule": "Platt (1999) smoothed targets (N+ + 1)/(N+ + 2), 1/(N- + 2)",
+              "targets": {
+                "negative": 0.014492753623188406,
+                "positive": 0.9782608695652174
+              }
+            },
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 48,
+                "fraction_ai": 0.0625,
+                "mean_predicted": 0.1764171193595907
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 12,
+                "fraction_ai": 0.5,
+                "mean_predicted": 0.2375014883542752
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 7,
+                "fraction_ai": 0.8571428571428571,
+                "mean_predicted": 0.37776273444342207
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 2,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.48735449400450714
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 8,
+                "fraction_ai": 0.5,
+                "mean_predicted": 0.5477108309695397
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 13,
+                "fraction_ai": 0.7692307692307693,
+                "mean_predicted": 0.6727149288789213
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 17,
+                "fraction_ai": 0.5882352941176471,
+                "mean_predicted": 0.7447021251124032
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 4,
+                "fraction_ai": 0.75,
+                "mean_predicted": 0.8226220462263535
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              }
+            ]
+          }
+        },
+        "thresholds": {
+          "tau_0pct": {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.06818181818181818,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.0,
+            "threshold": 0.844338893890381,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.06818181818181818,
+            "true_positives": 3,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          "tau_1pct": {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.06818181818181818,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.01,
+            "threshold": 0.844338893890381,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.06818181818181818,
+            "true_positives": 3,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          "tau_5pct": {
+            "achievable_empirical_fpr": 0.04477611940298507,
+            "allowed_false_positives": 3,
+            "false_positives": 3,
+            "interpolated_roc_tpr": 0.20454545454545456,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.05,
+            "threshold": 0.7376554906368257,
+            "threshold_rule": "nextafter(sorted_desc(REAL)[3], inf)",
+            "tpr_at_achievable_fpr": 0.20454545454545456,
+            "true_positives": 9,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          }
+        },
+        "usable_ai": 44,
+        "usable_real": 67
+      },
+      "p90": {
+        "methods": {
+          "IDENTITY": {
+            "in_sample_brier": 0.16833653200586463,
+            "in_sample_ece": 0.13859132836732244,
+            "parameters": {},
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 37,
+                "fraction_ai": 0.02702702702702703,
+                "mean_predicted": 0.021533538491742034
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 8,
+                "fraction_ai": 0.125,
+                "mean_predicted": 0.1460351021029055
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 7,
+                "fraction_ai": 0.7142857142857143,
+                "mean_predicted": 0.2578671933284828
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 2,
+                "fraction_ai": 0.5,
+                "mean_predicted": 0.33298521488904953
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 3,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.47768708566824597
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 9,
+                "fraction_ai": 0.2222222222222222,
+                "mean_predicted": 0.5475803800755076
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 15,
+                "fraction_ai": 0.6666666666666666,
+                "mean_predicted": 0.6508199779192606
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 10,
+                "fraction_ai": 0.9,
+                "mean_predicted": 0.7541596543788909
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 17,
+                "fraction_ai": 0.5882352941176471,
+                "mean_predicted": 0.8516749564339133
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 3,
+                "fraction_ai": 0.6666666666666666,
+                "mean_predicted": 0.9377993762493132
+              }
+            ]
+          },
+          "ISOTONIC": {
+            "at_posterior_0_5": {
+              "equivalent_raw_threshold": 0.2247927263379097,
+              "in_sample_fp": 23,
+              "in_sample_tp": 42
+            },
+            "in_sample_brier": 0.14158359267054918,
+            "in_sample_ece": 3.900783600034334e-17,
+            "parameters": {
+              "blocks": [
+                {
+                  "count": 30,
+                  "lower": 0.006030446197837591,
+                  "upper": 0.03422671332955361,
+                  "value": 0.0
+                },
+                {
+                  "count": 13,
+                  "lower": 0.03885573670268059,
+                  "upper": 0.16543840393424025,
+                  "value": 0.07692307692307693
+                },
+                {
+                  "count": 3,
+                  "lower": 0.18642558753490449,
+                  "upper": 0.21751687228679656,
+                  "value": 0.3333333333333333
+                },
+                {
+                  "count": 2,
+                  "lower": 0.2247927263379097,
+                  "upper": 0.22729317620396616,
+                  "value": 0.5
+                },
+                {
+                  "count": 23,
+                  "lower": 0.2675089851021767,
+                  "upper": 0.624070554971695,
+                  "value": 0.5217391304347826
+                },
+                {
+                  "count": 24,
+                  "lower": 0.629548528790474,
+                  "upper": 0.8347621560096741,
+                  "value": 0.7083333333333334
+                },
+                {
+                  "count": 7,
+                  "lower": 0.8421286046504974,
+                  "upper": 0.8599876403808594,
+                  "value": 0.7142857142857143
+                },
+                {
+                  "count": 8,
+                  "lower": 0.860934317111969,
+                  "upper": 0.9487379252910614,
+                  "value": 0.75
+                },
+                {
+                  "count": 1,
+                  "lower": 0.9592357456684113,
+                  "upper": 0.9592357456684113,
+                  "value": 1.0
+                }
+              ],
+              "fit_ai": 44,
+              "fit_real": 67,
+              "prediction_rule": "right-continuous step: value of the last block whose lower <= s; the first block's value below its lower bound"
+            },
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 43,
+                "fraction_ai": 0.023255813953488372,
+                "mean_predicted": 0.023255813953488372
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 3,
+                "fraction_ai": 0.3333333333333333,
+                "mean_predicted": 0.3333333333333333
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 25,
+                "fraction_ai": 0.52,
+                "mean_predicted": 0.52
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 39,
+                "fraction_ai": 0.717948717948718,
+                "mean_predicted": 0.7179487179487178
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 1,
+                "fraction_ai": 1.0,
+                "mean_predicted": 1.0
+              }
+            ]
+          },
+          "PLATT": {
+            "at_posterior_0_5": {
+              "equivalent_raw_threshold": 0.5625044526936506,
+              "in_sample_fp": 15,
+              "in_sample_tp": 32
+            },
+            "in_sample_brier": 0.16794240156797122,
+            "in_sample_ece": 0.10879882834967257,
+            "parameters": {
+              "A": -3.8845437750170073,
+              "B": 2.185073170130469,
+              "converged": true,
+              "fit_ai": 44,
+              "fit_real": 67,
+              "form": "p = 1 / (1 + exp(A * s + B))",
+              "iterations": 6,
+              "negative_log_likelihood": 56.95645704574902,
+              "target_rule": "Platt (1999) smoothed targets (N+ + 1)/(N+ + 2), 1/(N- + 2)",
+              "targets": {
+                "negative": 0.014492753623188406,
+                "positive": 0.9782608695652174
+              }
+            },
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 45,
+                "fraction_ai": 0.044444444444444446,
+                "mean_predicted": 0.11923857452995826
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 8,
+                "fraction_ai": 0.625,
+                "mean_predicted": 0.23936463879293704
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 1,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.3138836731816671
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 10,
+                "fraction_ai": 0.4,
+                "mean_predicted": 0.4590533821812827
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 12,
+                "fraction_ai": 0.5833333333333334,
+                "mean_predicted": 0.5606022287528497
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 11,
+                "fraction_ai": 0.8181818181818182,
+                "mean_predicted": 0.6375348977132211
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 22,
+                "fraction_ai": 0.6818181818181818,
+                "mean_predicted": 0.7476390399059089
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 2,
+                "fraction_ai": 0.5,
+                "mean_predicted": 0.8206263983137521
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              }
+            ]
+          }
+        },
+        "thresholds": {
+          "tau_0pct": {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.022727272727272728,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.0,
+            "threshold": 0.9487379252910615,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.022727272727272728,
+            "true_positives": 1,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          "tau_1pct": {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.06840909090909092,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.01,
+            "threshold": 0.9487379252910615,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.022727272727272728,
+            "true_positives": 1,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          "tau_5pct": {
+            "achievable_empirical_fpr": 0.04477611940298507,
+            "allowed_false_positives": 3,
+            "false_positives": 3,
+            "interpolated_roc_tpr": 0.19886363636363638,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.05,
+            "threshold": 0.858128046989441,
+            "threshold_rule": "nextafter(sorted_desc(REAL)[3], inf)",
+            "tpr_at_achievable_fpr": 0.1590909090909091,
+            "true_positives": 7,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          }
+        },
+        "usable_ai": 44,
+        "usable_real": 67
+      },
+      "top_k_mean_k2": {
+        "methods": {
+          "IDENTITY": {
+            "in_sample_brier": 0.1713767405858505,
+            "in_sample_ece": 0.09563344648644864,
+            "parameters": {},
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 37,
+                "fraction_ai": 0.02702702702702703,
+                "mean_predicted": 0.02307447069953825
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 7,
+                "fraction_ai": 0.14285714285714285,
+                "mean_predicted": 0.16834699681827
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 7,
+                "fraction_ai": 0.5714285714285714,
+                "mean_predicted": 0.2466300055384636
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 3,
+                "fraction_ai": 0.6666666666666666,
+                "mean_predicted": 0.33542511860529584
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 5,
+                "fraction_ai": 0.6,
+                "mean_predicted": 0.4560617133975029
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 6,
+                "fraction_ai": 0.5,
+                "mean_predicted": 0.5534298221270243
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 17,
+                "fraction_ai": 0.5882352941176471,
+                "mean_predicted": 0.6526000087752062
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 10,
+                "fraction_ai": 0.8,
+                "mean_predicted": 0.7465067327022552
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 16,
+                "fraction_ai": 0.625,
+                "mean_predicted": 0.8447766937315464
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 3,
+                "fraction_ai": 0.6666666666666666,
+                "mean_predicted": 0.9458313683668772
+              }
+            ]
+          },
+          "ISOTONIC": {
+            "at_posterior_0_5": {
+              "equivalent_raw_threshold": 0.2247927263379097,
+              "in_sample_fp": 23,
+              "in_sample_tp": 41
+            },
+            "in_sample_brier": 0.14425194425194426,
+            "in_sample_ece": 3.600723323108616e-17,
+            "parameters": {
+              "blocks": [
+                {
+                  "count": 29,
+                  "lower": 0.006123492959886789,
+                  "upper": 0.029811709187924862,
+                  "value": 0.0
+                },
+                {
+                  "count": 13,
+                  "lower": 0.03644489124417305,
+                  "upper": 0.18330521509051323,
+                  "value": 0.07692307692307693
+                },
+                {
+                  "count": 5,
+                  "lower": 0.19099049270153046,
+                  "upper": 0.21769580245018005,
+                  "value": 0.4
+                },
+                {
+                  "count": 24,
+                  "lower": 0.2247927263379097,
+                  "upper": 0.6353132724761963,
+                  "value": 0.5
+                },
+                {
+                  "count": 3,
+                  "lower": 0.6535400748252869,
+                  "upper": 0.6604703068733215,
+                  "value": 0.6666666666666666
+                },
+                {
+                  "count": 36,
+                  "lower": 0.6653881520032883,
+                  "upper": 0.9519651234149933,
+                  "value": 0.7222222222222222
+                },
+                {
+                  "count": 1,
+                  "lower": 0.9667645394802094,
+                  "upper": 0.9667645394802094,
+                  "value": 1.0
+                }
+              ],
+              "fit_ai": 44,
+              "fit_real": 67,
+              "prediction_rule": "right-continuous step: value of the last block whose lower <= s; the first block's value below its lower bound"
+            },
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 42,
+                "fraction_ai": 0.023809523809523808,
+                "mean_predicted": 0.023809523809523808
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 5,
+                "fraction_ai": 0.4,
+                "mean_predicted": 0.4
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 24,
+                "fraction_ai": 0.5,
+                "mean_predicted": 0.5
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 3,
+                "fraction_ai": 0.6666666666666666,
+                "mean_predicted": 0.6666666666666666
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 36,
+                "fraction_ai": 0.7222222222222222,
+                "mean_predicted": 0.7222222222222221
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 1,
+                "fraction_ai": 1.0,
+                "mean_predicted": 1.0
+              }
+            ]
+          },
+          "PLATT": {
+            "at_posterior_0_5": {
+              "equivalent_raw_threshold": 0.5607162445125382,
+              "in_sample_fp": 17,
+              "in_sample_tp": 31
+            },
+            "in_sample_brier": 0.17077024149218334,
+            "in_sample_ece": 0.1127927509828725,
+            "parameters": {
+              "A": -3.842030858777319,
+              "B": 2.1542891144349,
+              "converged": true,
+              "fit_ai": 44,
+              "fit_real": 67,
+              "form": "p = 1 / (1 + exp(A * s + B))",
+              "iterations": 6,
+              "negative_log_likelihood": 57.70741954513626,
+              "target_rule": "Platt (1999) smoothed targets (N+ + 1)/(N+ + 2), 1/(N- + 2)",
+              "targets": {
+                "negative": 0.014492753623188406,
+                "positive": 0.9782608695652174
+              }
+            },
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 44,
+                "fraction_ai": 0.045454545454545456,
+                "mean_predicted": 0.1236457001388919
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 9,
+                "fraction_ai": 0.5555555555555556,
+                "mean_predicted": 0.24337132930373656
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 3,
+                "fraction_ai": 0.6666666666666666,
+                "mean_predicted": 0.3460029129722935
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 7,
+                "fraction_ai": 0.5714285714285714,
+                "mean_predicted": 0.45392407864876516
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 14,
+                "fraction_ai": 0.5,
+                "mean_predicted": 0.5709185545509432
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 13,
+                "fraction_ai": 0.7692307692307693,
+                "mean_predicted": 0.6416484187746397
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 19,
+                "fraction_ai": 0.6842105263157895,
+                "mean_predicted": 0.7468191124479153
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 2,
+                "fraction_ai": 0.5,
+                "mean_predicted": 0.8222051750130953
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              }
+            ]
+          }
+        },
+        "thresholds": {
+          "tau_0pct": {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.022727272727272728,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.0,
+            "threshold": 0.9519651234149934,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.022727272727272728,
+            "true_positives": 1,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          "tau_1pct": {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.037954545454545456,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.01,
+            "threshold": 0.9519651234149934,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.022727272727272728,
+            "true_positives": 1,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          "tau_5pct": {
+            "achievable_empirical_fpr": 0.04477611940298507,
+            "allowed_false_positives": 3,
+            "false_positives": 3,
+            "interpolated_roc_tpr": 0.14431818181818182,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.05,
+            "threshold": 0.8508121967315675,
+            "threshold_rule": "nextafter(sorted_desc(REAL)[3], inf)",
+            "tpr_at_achievable_fpr": 0.13636363636363635,
+            "true_positives": 6,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          }
+        },
+        "usable_ai": 44,
+        "usable_real": 67
+      },
+      "top_k_mean_k3": {
+        "methods": {
+          "IDENTITY": {
+            "in_sample_brier": 0.1657651255920769,
+            "in_sample_ece": 0.1159519739169348,
+            "parameters": {},
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 37,
+                "fraction_ai": 0.02702702702702703,
+                "mean_predicted": 0.0198715700272907
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 10,
+                "fraction_ai": 0.2,
+                "mean_predicted": 0.1486826885181169
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 7,
+                "fraction_ai": 0.5714285714285714,
+                "mean_predicted": 0.2618289630682695
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 2,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.34894979248444236
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 7,
+                "fraction_ai": 0.42857142857142855,
+                "mean_predicted": 0.43936573075396673
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 10,
+                "fraction_ai": 0.4,
+                "mean_predicted": 0.5447407921155294
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 15,
+                "fraction_ai": 0.8666666666666667,
+                "mean_predicted": 0.6524423374070061
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 10,
+                "fraction_ai": 0.7,
+                "mean_predicted": 0.7666138847668965
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 12,
+                "fraction_ai": 0.5833333333333334,
+                "mean_predicted": 0.848146387272411
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 1,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.956782062848409
+              }
+            ]
+          },
+          "ISOTONIC": {
+            "at_posterior_0_5": {
+              "equivalent_raw_threshold": 0.18086711565653482,
+              "in_sample_fp": 24,
+              "in_sample_tp": 43
+            },
+            "in_sample_brier": 0.13550201785495905,
+            "in_sample_ece": 0.0,
+            "parameters": {
+              "blocks": [
+                {
+                  "count": 31,
+                  "lower": 0.0058448912265400095,
+                  "upper": 0.032467084005475044,
+                  "value": 0.0
+                },
+                {
+                  "count": 13,
+                  "lower": 0.03436068817973137,
+                  "upper": 0.17956219365199408,
+                  "value": 0.07692307692307693
+                },
+                {
+                  "count": 32,
+                  "lower": 0.18086711565653482,
+                  "upper": 0.625393400589625,
+                  "value": 0.5
+                },
+                {
+                  "count": 34,
+                  "lower": 0.6342013478279114,
+                  "upper": 0.8882883985837301,
+                  "value": 0.7647058823529411
+                },
+                {
+                  "count": 1,
+                  "lower": 0.956782062848409,
+                  "upper": 0.956782062848409,
+                  "value": 1.0
+                }
+              ],
+              "fit_ai": 44,
+              "fit_real": 67,
+              "prediction_rule": "right-continuous step: value of the last block whose lower <= s; the first block's value below its lower bound"
+            },
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 44,
+                "fraction_ai": 0.022727272727272728,
+                "mean_predicted": 0.022727272727272728
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 32,
+                "fraction_ai": 0.5,
+                "mean_predicted": 0.5
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 34,
+                "fraction_ai": 0.7647058823529411,
+                "mean_predicted": 0.7647058823529411
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 1,
+                "fraction_ai": 1.0,
+                "mean_predicted": 1.0
+              }
+            ]
+          },
+          "PLATT": {
+            "at_posterior_0_5": {
+              "equivalent_raw_threshold": 0.5177399955120112,
+              "in_sample_fp": 16,
+              "in_sample_tp": 30
+            },
+            "in_sample_brier": 0.1666160296672354,
+            "in_sample_ece": 0.1822081232657094,
+            "parameters": {
+              "A": -4.105060880633834,
+              "B": 2.125354201915894,
+              "converged": true,
+              "fit_ai": 44,
+              "fit_real": 67,
+              "form": "p = 1 / (1 + exp(A * s + B))",
+              "iterations": 6,
+              "negative_log_likelihood": 56.907829362419164,
+              "target_rule": "Platt (1999) smoothed targets (N+ + 1)/(N+ + 2), 1/(N- + 2)",
+              "targets": {
+                "negative": 0.014492753623188406,
+                "positive": 0.9782608695652174
+              }
+            },
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 44,
+                "fraction_ai": 0.022727272727272728,
+                "mean_predicted": 0.12384763377782661
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 10,
+                "fraction_ai": 0.6,
+                "mean_predicted": 0.24286586888228806
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 3,
+                "fraction_ai": 0.6666666666666666,
+                "mean_predicted": 0.351412399829915
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 8,
+                "fraction_ai": 0.625,
+                "mean_predicted": 0.4414885635778136
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 8,
+                "fraction_ai": 0.25,
+                "mean_predicted": 0.5374950311705824
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 17,
+                "fraction_ai": 0.8823529411764706,
+                "mean_predicted": 0.6399935963899761
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 14,
+                "fraction_ai": 0.5714285714285714,
+                "mean_predicted": 0.7587836814280863
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 7,
+                "fraction_ai": 0.7142857142857143,
+                "mean_predicted": 0.8210813632108904
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              }
+            ]
+          }
+        },
+        "thresholds": {
+          "tau_0pct": {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.022727272727272728,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.0,
+            "threshold": 0.8882883985837302,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.022727272727272728,
+            "true_positives": 1,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          "tau_1pct": {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.037954545454545456,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.01,
+            "threshold": 0.8882883985837302,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.022727272727272728,
+            "true_positives": 1,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          "tau_5pct": {
+            "achievable_empirical_fpr": 0.04477611940298507,
+            "allowed_false_positives": 3,
+            "false_positives": 3,
+            "interpolated_roc_tpr": 0.12954545454545455,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.05,
+            "threshold": 0.8276997208595277,
+            "threshold_rule": "nextafter(sorted_desc(REAL)[3], inf)",
+            "tpr_at_achievable_fpr": 0.11363636363636363,
+            "true_positives": 5,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          }
+        },
+        "usable_ai": 44,
+        "usable_real": 67
+      },
+      "top_k_mean_top25pct": {
+        "methods": {
+          "IDENTITY": {
+            "in_sample_brier": 0.171304170081263,
+            "in_sample_ece": 0.10032054816733477,
+            "parameters": {},
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 37,
+                "fraction_ai": 0.02702702702702703,
+                "mean_predicted": 0.02343856922124286
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 6,
+                "fraction_ai": 0.16666666666666666,
+                "mean_predicted": 0.1658539604395628
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 7,
+                "fraction_ai": 0.42857142857142855,
+                "mean_predicted": 0.2582360106919493
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 4,
+                "fraction_ai": 0.75,
+                "mean_predicted": 0.32769206911325455
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 2,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.48140256106853485
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 7,
+                "fraction_ai": 0.42857142857142855,
+                "mean_predicted": 0.5633866339921951
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 15,
+                "fraction_ai": 0.6,
+                "mean_predicted": 0.6502579559882482
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 9,
+                "fraction_ai": 0.6666666666666666,
+                "mean_predicted": 0.7329590817292532
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 19,
+                "fraction_ai": 0.631578947368421,
+                "mean_predicted": 0.8477786716661955
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 5,
+                "fraction_ai": 0.8,
+                "mean_predicted": 0.9354309737682343
+              }
+            ]
+          },
+          "ISOTONIC": {
+            "at_posterior_0_5": {
+              "equivalent_raw_threshold": 0.29524219036102295,
+              "in_sample_fp": 22,
+              "in_sample_tp": 41
+            },
+            "in_sample_brier": 0.14408082511530787,
+            "in_sample_ece": 0.0,
+            "parameters": {
+              "blocks": [
+                {
+                  "count": 30,
+                  "lower": 0.006123492959886789,
+                  "upper": 0.03669540397822857,
+                  "value": 0.0
+                },
+                {
+                  "count": 11,
+                  "lower": 0.04046296700835228,
+                  "upper": 0.17979878094047308,
+                  "value": 0.09090909090909091
+                },
+                {
+                  "count": 4,
+                  "lower": 0.19099049270153046,
+                  "upper": 0.21769580245018005,
+                  "value": 0.25
+                },
+                {
+                  "count": 3,
+                  "lower": 0.2247927263379097,
+                  "upper": 0.2932751178741455,
+                  "value": 0.3333333333333333
+                },
+                {
+                  "count": 21,
+                  "lower": 0.29524219036102295,
+                  "upper": 0.6353132724761963,
+                  "value": 0.5238095238095238
+                },
+                {
+                  "count": 3,
+                  "lower": 0.6535400748252869,
+                  "upper": 0.6604703068733215,
+                  "value": 0.6666666666666666
+                },
+                {
+                  "count": 29,
+                  "lower": 0.6653881520032883,
+                  "upper": 0.8691018223762512,
+                  "value": 0.6896551724137931
+                },
+                {
+                  "count": 9,
+                  "lower": 0.8734281063079834,
+                  "upper": 0.9519651234149933,
+                  "value": 0.7777777777777778
+                },
+                {
+                  "count": 1,
+                  "lower": 0.9667645394802094,
+                  "upper": 0.9667645394802094,
+                  "value": 1.0
+                }
+              ],
+              "fit_ai": 44,
+              "fit_real": 67,
+              "prediction_rule": "right-continuous step: value of the last block whose lower <= s; the first block's value below its lower bound"
+            },
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 41,
+                "fraction_ai": 0.024390243902439025,
+                "mean_predicted": 0.024390243902439025
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 4,
+                "fraction_ai": 0.25,
+                "mean_predicted": 0.25
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 3,
+                "fraction_ai": 0.3333333333333333,
+                "mean_predicted": 0.3333333333333333
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 21,
+                "fraction_ai": 0.5238095238095238,
+                "mean_predicted": 0.5238095238095238
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 32,
+                "fraction_ai": 0.6875,
+                "mean_predicted": 0.6875
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 9,
+                "fraction_ai": 0.7777777777777778,
+                "mean_predicted": 0.7777777777777778
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 1,
+                "fraction_ai": 1.0,
+                "mean_predicted": 1.0
+              }
+            ]
+          },
+          "PLATT": {
+            "at_posterior_0_5": {
+              "equivalent_raw_threshold": 0.5812026804180048,
+              "in_sample_fp": 18,
+              "in_sample_tp": 32
+            },
+            "in_sample_brier": 0.16932678161091338,
+            "in_sample_ece": 0.09147907457058602,
+            "parameters": {
+              "A": -3.8102808875769645,
+              "B": 2.214545465005226,
+              "converged": true,
+              "fit_ai": 44,
+              "fit_real": 67,
+              "form": "p = 1 / (1 + exp(A * s + B))",
+              "iterations": 6,
+              "negative_log_likelihood": 57.243834810951604,
+              "target_rule": "Platt (1999) smoothed targets (N+ + 1)/(N+ + 2), 1/(N- + 2)",
+              "targets": {
+                "negative": 0.014492753623188406,
+                "positive": 0.9782608695652174
+              }
+            },
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 44,
+                "fraction_ai": 0.045454545454545456,
+                "mean_predicted": 0.11764572603260696
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 9,
+                "fraction_ai": 0.5555555555555556,
+                "mean_predicted": 0.24365828104012635
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 2,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.3500134254144002
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 6,
+                "fraction_ai": 0.5,
+                "mean_predicted": 0.4614237891045701
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 17,
+                "fraction_ai": 0.5882352941176471,
+                "mean_predicted": 0.5591826313793236
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 9,
+                "fraction_ai": 0.6666666666666666,
+                "mean_predicted": 0.6402843210975836
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 22,
+                "fraction_ai": 0.6818181818181818,
+                "mean_predicted": 0.7404913542024247
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 2,
+                "fraction_ai": 0.5,
+                "mean_predicted": 0.8085566387955535
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              }
+            ]
+          }
+        },
+        "thresholds": {
+          "tau_0pct": {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.022727272727272728,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.0,
+            "threshold": 0.9519651234149934,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.022727272727272728,
+            "true_positives": 1,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          "tau_1pct": {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.06840909090909092,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.01,
+            "threshold": 0.9519651234149934,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.022727272727272728,
+            "true_positives": 1,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          },
+          "tau_5pct": {
+            "achievable_empirical_fpr": 0.04477611940298507,
+            "allowed_false_positives": 3,
+            "false_positives": 3,
+            "interpolated_roc_tpr": 0.18181818181818182,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.05,
+            "threshold": 0.8658641576766969,
+            "threshold_rule": "nextafter(sorted_desc(REAL)[3], inf)",
+            "tpr_at_achievable_fpr": 0.18181818181818182,
+            "true_positives": 8,
+            "usable_ai_denominator": 44,
+            "usable_real_denominator": 67
+          }
+        },
+        "usable_ai": 44,
+        "usable_real": 67
+      }
+    },
+    "lip_forensics": {
+      "max_sigmoid": {
+        "methods": {
+          "IDENTITY": {
+            "in_sample_brier": 0.08821913182245085,
+            "in_sample_ece": 0.08547572050385373,
+            "parameters": {},
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 42,
+                "fraction_ai": 0.023809523809523808,
+                "mean_predicted": 0.005367439046072609
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 4,
+                "fraction_ai": 0.25,
+                "mean_predicted": 0.15400616255486732
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 2,
+                "fraction_ai": 0.0,
+                "mean_predicted": 0.2528072720646475
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 3,
+                "fraction_ai": 0.6666666666666666,
+                "mean_predicted": 0.3506228346970868
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 3,
+                "fraction_ai": 0.6666666666666666,
+                "mean_predicted": 0.4269373447825233
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 3,
+                "fraction_ai": 0.6666666666666666,
+                "mean_predicted": 0.5546652454097214
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 1,
+                "fraction_ai": 0.0,
+                "mean_predicted": 0.6569376802782831
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 1,
+                "fraction_ai": 0.0,
+                "mean_predicted": 0.7524230468210134
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 1,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.9482986761748533
+              }
+            ]
+          },
+          "ISOTONIC": {
+            "at_posterior_0_5": {
+              "equivalent_raw_threshold": 0.3660193710547966,
+              "in_sample_fp": 4,
+              "in_sample_tp": 7
+            },
+            "in_sample_brier": 0.06791666666666668,
+            "in_sample_ece": 1.850371707708594e-17,
+            "parameters": {
+              "blocks": [
+                {
+                  "count": 36,
+                  "lower": 1.8736930437492284e-21,
+                  "upper": 0.007638594496672173,
+                  "value": 0.0
+                },
+                {
+                  "count": 8,
+                  "lower": 0.00867386992072707,
+                  "upper": 0.1404026051432019,
+                  "value": 0.125
+                },
+                {
+                  "count": 5,
+                  "lower": 0.17690017199072525,
+                  "upper": 0.30023496137348654,
+                  "value": 0.2
+                },
+                {
+                  "count": 10,
+                  "lower": 0.3660193710547966,
+                  "upper": 0.7524230468210134,
+                  "value": 0.6
+                },
+                {
+                  "count": 1,
+                  "lower": 0.9482986761748533,
+                  "upper": 0.9482986761748533,
+                  "value": 1.0
+                }
+              ],
+              "fit_ai": 9,
+              "fit_real": 51,
+              "prediction_rule": "right-continuous step: value of the last block whose lower <= s; the first block's value below its lower bound"
+            },
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 36,
+                "fraction_ai": 0.0,
+                "mean_predicted": 0.0
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 8,
+                "fraction_ai": 0.125,
+                "mean_predicted": 0.125
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 5,
+                "fraction_ai": 0.2,
+                "mean_predicted": 0.2
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 10,
+                "fraction_ai": 0.6,
+                "mean_predicted": 0.5999999999999999
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 1,
+                "fraction_ai": 1.0,
+                "mean_predicted": 1.0
+              }
+            ]
+          },
+          "PLATT": {
+            "at_posterior_0_5": {
+              "equivalent_raw_threshold": 0.5513366805828295,
+              "in_sample_fp": 3,
+              "in_sample_tp": 2
+            },
+            "in_sample_brier": 0.09360362125033286,
+            "in_sample_ece": 0.10045531128461778,
+            "parameters": {
+              "A": -4.940247342242387,
+              "B": 2.723739570930063,
+              "converged": true,
+              "fit_ai": 9,
+              "fit_real": 51,
+              "form": "p = 1 / (1 + exp(A * s + B))",
+              "iterations": 7,
+              "negative_log_likelihood": 19.731210594857554,
+              "target_rule": "Platt (1999) smoothed targets (N+ + 1)/(N+ + 2), 1/(N- + 2)",
+              "targets": {
+                "negative": 0.018867924528301886,
+                "positive": 0.9090909090909091
+              }
+            },
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 42,
+                "fraction_ai": 0.023809523809523808,
+                "mean_predicted": 0.06329977612668977
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 5,
+                "fraction_ai": 0.2,
+                "mean_predicted": 0.13209439654198957
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 3,
+                "fraction_ai": 0.3333333333333333,
+                "mean_predicted": 0.2397271013161187
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 4,
+                "fraction_ai": 0.75,
+                "mean_predicted": 0.3398635757657439
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 1,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.44262332311400987
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 2,
+                "fraction_ai": 0.5,
+                "mean_predicted": 0.5349018356330089
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 1,
+                "fraction_ai": 0.0,
+                "mean_predicted": 0.6275440420838784
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 1,
+                "fraction_ai": 0.0,
+                "mean_predicted": 0.7297621942484549
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 1,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.8766509150069652
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              }
+            ]
+          }
+        },
+        "thresholds": {
+          "tau_0pct": {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.1111111111111111,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.0,
+            "threshold": 0.7524230468210135,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.1111111111111111,
+            "true_positives": 1,
+            "usable_ai_denominator": 9,
+            "usable_real_denominator": 51
+          },
+          "tau_1pct": {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.1111111111111111,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.01,
+            "threshold": 0.7524230468210135,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.1111111111111111,
+            "true_positives": 1,
+            "usable_ai_denominator": 9,
+            "usable_real_denominator": 51
+          },
+          "tau_5pct": {
+            "achievable_empirical_fpr": 0.0392156862745098,
+            "allowed_false_positives": 2,
+            "false_positives": 2,
+            "interpolated_roc_tpr": 0.40555555555555567,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.05,
+            "threshold": 0.5692567852508891,
+            "threshold_rule": "nextafter(sorted_desc(REAL)[2], inf)",
+            "tpr_at_achievable_fpr": 0.2222222222222222,
+            "true_positives": 2,
+            "usable_ai_denominator": 9,
+            "usable_real_denominator": 51
+          }
+        },
+        "usable_ai": 9,
+        "usable_real": 51
+      },
+      "mean_sigmoid": {
+        "methods": {
+          "IDENTITY": {
+            "in_sample_brier": 0.0810452488281568,
+            "in_sample_ece": 0.08328455581112519,
+            "parameters": {},
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 44,
+                "fraction_ai": 0.022727272727272728,
+                "mean_predicted": 0.004126115679133471
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 7,
+                "fraction_ai": 0.2857142857142857,
+                "mean_predicted": 0.15505215625273858
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 2,
+                "fraction_ai": 0.5,
+                "mean_predicted": 0.2774650962230441
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 3,
+                "fraction_ai": 0.6666666666666666,
+                "mean_predicted": 0.3754944748923747
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 3,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.5633910429808618
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 1,
+                "fraction_ai": 0.0,
+                "mean_predicted": 0.6355742783843521
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              }
+            ]
+          },
+          "ISOTONIC": {
+            "at_posterior_0_5": {
+              "equivalent_raw_threshold": 0.17690017199072525,
+              "in_sample_fp": 4,
+              "in_sample_tp": 8
+            },
+            "in_sample_brier": 0.053888888888888896,
+            "in_sample_ece": 0.0,
+            "parameters": {
+              "blocks": [
+                {
+                  "count": 38,
+                  "lower": 4.697870616559431e-22,
+                  "upper": 0.007498247836744884,
+                  "value": 0.0
+                },
+                {
+                  "count": 10,
+                  "lower": 0.00867386992072707,
+                  "upper": 0.15375763963674355,
+                  "value": 0.1
+                },
+                {
+                  "count": 6,
+                  "lower": 0.17690017199072525,
+                  "upper": 0.362191105109603,
+                  "value": 0.5
+                },
+                {
+                  "count": 6,
+                  "lower": 0.37906455943711004,
+                  "upper": 0.6355742783843521,
+                  "value": 0.8333333333333334
+                }
+              ],
+              "fit_ai": 9,
+              "fit_real": 51,
+              "prediction_rule": "right-continuous step: value of the last block whose lower <= s; the first block's value below its lower bound"
+            },
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 38,
+                "fraction_ai": 0.0,
+                "mean_predicted": 0.0
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 10,
+                "fraction_ai": 0.1,
+                "mean_predicted": 0.1
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 6,
+                "fraction_ai": 0.5,
+                "mean_predicted": 0.5
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 6,
+                "fraction_ai": 0.8333333333333334,
+                "mean_predicted": 0.8333333333333334
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              }
+            ]
+          },
+          "PLATT": {
+            "at_posterior_0_5": {
+              "equivalent_raw_threshold": 0.37154023908693345,
+              "in_sample_fp": 1,
+              "in_sample_tp": 5
+            },
+            "in_sample_brier": 0.07561651612272248,
+            "in_sample_ece": 0.08323822499218915,
+            "parameters": {
+              "A": -7.637217091015563,
+              "B": 2.8375334639547365,
+              "converged": true,
+              "fit_ai": 9,
+              "fit_real": 51,
+              "form": "p = 1 / (1 + exp(A * s + B))",
+              "iterations": 7,
+              "negative_log_likelihood": 17.86760928837116,
+              "target_rule": "Platt (1999) smoothed targets (N+ + 1)/(N+ + 2), 1/(N- + 2)",
+              "targets": {
+                "negative": 0.018867924528301886,
+                "positive": 0.9090909090909091
+              }
+            },
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 44,
+                "fraction_ai": 0.022727272727272728,
+                "mean_predicted": 0.05718762689103072
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 6,
+                "fraction_ai": 0.16666666666666666,
+                "mean_predicted": 0.1559948911148025
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 1,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.20760313500326172
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 2,
+                "fraction_ai": 0.5,
+                "mean_predicted": 0.32825282367304365
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 1,
+                "fraction_ai": 0.0,
+                "mean_predicted": 0.48215723833694746
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 2,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.5202360677170936
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 1,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.7343441521427642
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 3,
+                "fraction_ai": 0.6666666666666666,
+                "mean_predicted": 0.8569250315347215
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              }
+            ]
+          }
+        },
+        "thresholds": {
+          "tau_0pct": {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.0,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.0,
+            "threshold": 0.6355742783843522,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.0,
+            "true_positives": 0,
+            "usable_ai_denominator": 9,
+            "usable_real_denominator": 51
+          },
+          "tau_1pct": {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.2833333333333334,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.01,
+            "threshold": 0.6355742783843522,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.0,
+            "true_positives": 0,
+            "usable_ai_denominator": 9,
+            "usable_real_denominator": 51
+          },
+          "tau_5pct": {
+            "achievable_empirical_fpr": 0.0392156862745098,
+            "allowed_false_positives": 2,
+            "false_positives": 2,
+            "interpolated_roc_tpr": 0.7277777777777777,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.05,
+            "threshold": 0.26207532546556883,
+            "threshold_rule": "nextafter(sorted_desc(REAL)[2], inf)",
+            "tpr_at_achievable_fpr": 0.6666666666666666,
+            "true_positives": 6,
+            "usable_ai_denominator": 9,
+            "usable_real_denominator": 51
+          }
+        },
+        "usable_ai": 9,
+        "usable_real": 51
+      },
+      "sigmoid_mean_logit": {
+        "methods": {
+          "IDENTITY": {
+            "in_sample_brier": 0.07987867607128485,
+            "in_sample_ece": 0.08252370430711921,
+            "parameters": {},
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 47,
+                "fraction_ai": 0.02127659574468085,
+                "mean_predicted": 0.0023569465040273597
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 4,
+                "fraction_ai": 0.5,
+                "mean_predicted": 0.1504130382184762
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 3,
+                "fraction_ai": 0.3333333333333333,
+                "mean_predicted": 0.2652026015341203
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 2,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.3818708305575202
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 2,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.5473694754891376
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 2,
+                "fraction_ai": 0.5,
+                "mean_predicted": 0.65896965684301
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              }
+            ]
+          },
+          "ISOTONIC": {
+            "at_posterior_0_5": {
+              "equivalent_raw_threshold": 0.15258552971520958,
+              "in_sample_fp": 3,
+              "in_sample_tp": 8
+            },
+            "in_sample_brier": 0.04666666666666667,
+            "in_sample_ece": 0.0,
+            "parameters": {
+              "blocks": [
+                {
+                  "count": 44,
+                  "lower": 2.617622024920861e-25,
+                  "upper": 0.0062434318818722365,
+                  "value": 0.0
+                },
+                {
+                  "count": 5,
+                  "lower": 0.00867386992072707,
+                  "upper": 0.15209362499780044,
+                  "value": 0.2
+                },
+                {
+                  "count": 5,
+                  "lower": 0.15258552971520958,
+                  "upper": 0.2712137828149577,
+                  "value": 0.6
+                },
+                {
+                  "count": 5,
+                  "lower": 0.3785139733457828,
+                  "upper": 0.639510894939475,
+                  "value": 0.8
+                },
+                {
+                  "count": 1,
+                  "lower": 0.678428418746545,
+                  "upper": 0.678428418746545,
+                  "value": 1.0
+                }
+              ],
+              "fit_ai": 9,
+              "fit_real": 51,
+              "prediction_rule": "right-continuous step: value of the last block whose lower <= s; the first block's value below its lower bound"
+            },
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 44,
+                "fraction_ai": 0.0,
+                "mean_predicted": 0.0
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 5,
+                "fraction_ai": 0.2,
+                "mean_predicted": 0.2
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 5,
+                "fraction_ai": 0.6,
+                "mean_predicted": 0.6
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 5,
+                "fraction_ai": 0.8,
+                "mean_predicted": 0.8
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 1,
+                "fraction_ai": 1.0,
+                "mean_predicted": 1.0
+              }
+            ]
+          },
+          "PLATT": {
+            "at_posterior_0_5": {
+              "equivalent_raw_threshold": 0.35666575237816883,
+              "in_sample_fp": 1,
+              "in_sample_tp": 5
+            },
+            "in_sample_brier": 0.07323516294358036,
+            "in_sample_ece": 0.08714059626188828,
+            "parameters": {
+              "A": -7.654694020934406,
+              "B": 2.7301672022012404,
+              "converged": true,
+              "fit_ai": 9,
+              "fit_real": 51,
+              "form": "p = 1 / (1 + exp(A * s + B))",
+              "iterations": 7,
+              "negative_log_likelihood": 17.652725216310756,
+              "target_rule": "Platt (1999) smoothed targets (N+ + 1)/(N+ + 2), 1/(N- + 2)",
+              "targets": {
+                "negative": 0.018867924528301886,
+                "positive": 0.9090909090909091
+              }
+            },
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 47,
+                "fraction_ai": 0.02127659574468085,
+                "mean_predicted": 0.06239742586128346
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 3,
+                "fraction_ai": 0.3333333333333333,
+                "mean_predicted": 0.16221443950646583
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 1,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.20164405369532656
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 3,
+                "fraction_ai": 0.3333333333333333,
+                "mean_predicted": 0.331829808976631
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 2,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.548077356380708
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 1,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.7563852126278399
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 2,
+                "fraction_ai": 0.5,
+                "mean_predicted": 0.8767900193785574
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 1,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.9215065539902673
+              }
+            ]
+          }
+        },
+        "thresholds": {
+          "tau_0pct": {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.1111111111111111,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.0,
+            "threshold": 0.6395108949394751,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.1111111111111111,
+            "true_positives": 1,
+            "usable_ai_denominator": 9,
+            "usable_real_denominator": 51
+          },
+          "tau_1pct": {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.3377777777777778,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.01,
+            "threshold": 0.6395108949394751,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.1111111111111111,
+            "true_positives": 1,
+            "usable_ai_denominator": 9,
+            "usable_real_denominator": 51
+          },
+          "tau_5pct": {
+            "achievable_empirical_fpr": 0.0392156862745098,
+            "allowed_false_positives": 2,
+            "false_positives": 2,
+            "interpolated_roc_tpr": 0.7888888888888889,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.05,
+            "threshold": 0.2602662060787936,
+            "threshold_rule": "nextafter(sorted_desc(REAL)[2], inf)",
+            "tpr_at_achievable_fpr": 0.6666666666666666,
+            "true_positives": 6,
+            "usable_ai_denominator": 9,
+            "usable_real_denominator": 51
+          }
+        },
+        "usable_ai": 9,
+        "usable_real": 51
+      },
+      "top_k_mean_sigmoid_k2": {
+        "methods": {
+          "IDENTITY": {
+            "in_sample_brier": 0.0786965281054483,
+            "in_sample_ece": 0.08131529999829007,
+            "parameters": {},
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 43,
+                "fraction_ai": 0.023255813953488372,
+                "mean_predicted": 0.00463453954860058
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 4,
+                "fraction_ai": 0.25,
+                "mean_predicted": 0.1406500753684531
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 5,
+                "fraction_ai": 0.2,
+                "mean_predicted": 0.262605203968044
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 3,
+                "fraction_ai": 0.6666666666666666,
+                "mean_predicted": 0.38200139077498
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 1,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.4023033514880192
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 2,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.5473694754891376
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 1,
+                "fraction_ai": 0.0,
+                "mean_predicted": 0.6919808535560019
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 1,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.7211568966439448
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              }
+            ]
+          },
+          "ISOTONIC": {
+            "at_posterior_0_5": {
+              "equivalent_raw_threshold": 0.38522776013041116,
+              "in_sample_fp": 1,
+              "in_sample_tp": 6
+            },
+            "in_sample_brier": 0.05251322751322751,
+            "in_sample_ece": 6.47630097698008e-18,
+            "parameters": {
+              "blocks": [
+                {
+                  "count": 37,
+                  "lower": 9.394747708662881e-22,
+                  "upper": 0.006586639402812122,
+                  "value": 0.0
+                },
+                {
+                  "count": 9,
+                  "lower": 0.00867386992072707,
+                  "upper": 0.15375763963674355,
+                  "value": 0.1111111111111111
+                },
+                {
+                  "count": 7,
+                  "lower": 0.17690017199072525,
+                  "upper": 0.362191105109603,
+                  "value": 0.2857142857142857
+                },
+                {
+                  "count": 6,
+                  "lower": 0.38522776013041116,
+                  "upper": 0.6919808535560019,
+                  "value": 0.8333333333333334
+                },
+                {
+                  "count": 1,
+                  "lower": 0.7211568966439448,
+                  "upper": 0.7211568966439448,
+                  "value": 1.0
+                }
+              ],
+              "fit_ai": 9,
+              "fit_real": 51,
+              "prediction_rule": "right-continuous step: value of the last block whose lower <= s; the first block's value below its lower bound"
+            },
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 37,
+                "fraction_ai": 0.0,
+                "mean_predicted": 0.0
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 9,
+                "fraction_ai": 0.1111111111111111,
+                "mean_predicted": 0.1111111111111111
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 7,
+                "fraction_ai": 0.2857142857142857,
+                "mean_predicted": 0.28571428571428564
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 6,
+                "fraction_ai": 0.8333333333333334,
+                "mean_predicted": 0.8333333333333334
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 1,
+                "fraction_ai": 1.0,
+                "mean_predicted": 1.0
+              }
+            ]
+          },
+          "PLATT": {
+            "at_posterior_0_5": {
+              "equivalent_raw_threshold": 0.41143713988325625,
+              "in_sample_fp": 1,
+              "in_sample_tp": 3
+            },
+            "in_sample_brier": 0.0753961779689832,
+            "in_sample_ece": 0.07318144646055538,
+            "parameters": {
+              "A": -7.095969692609133,
+              "B": 2.919545475025371,
+              "converged": true,
+              "fit_ai": 9,
+              "fit_real": 51,
+              "form": "p = 1 / (1 + exp(A * s + B))",
+              "iterations": 7,
+              "negative_log_likelihood": 17.893586212424783,
+              "target_rule": "Platt (1999) smoothed targets (N+ + 1)/(N+ + 2), 1/(N- + 2)",
+              "targets": {
+                "negative": 0.018867924528301886,
+                "positive": 0.9090909090909091
+              }
+            },
+            "reliability": [
+              {
+                "bin": [
+                  0.0,
+                  0.1
+                ],
+                "count": 43,
+                "fraction_ai": 0.023255813953488372,
+                "mean_predicted": 0.053020057485892426
+              },
+              {
+                "bin": [
+                  0.1,
+                  0.2
+                ],
+                "count": 5,
+                "fraction_ai": 0.2,
+                "mean_predicted": 0.14168671383379153
+              },
+              {
+                "bin": [
+                  0.2,
+                  0.3
+                ],
+                "count": 4,
+                "fraction_ai": 0.25,
+                "mean_predicted": 0.2769504436330616
+              },
+              {
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "count": 4,
+                "fraction_ai": 0.75,
+                "mean_predicted": 0.45704341098539025
+              },
+              {
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "count": 0,
+                "fraction_ai": null,
+                "mean_predicted": null
+              },
+              {
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "count": 1,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.6596220253405138
+              },
+              {
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "count": 1,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.7803201758243432
+              },
+              {
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "count": 1,
+                "fraction_ai": 0.0,
+                "mean_predicted": 0.8798203137718301
+              },
+              {
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "count": 1,
+                "fraction_ai": 1.0,
+                "mean_predicted": 0.900048358288752
+              }
+            ]
+          }
+        },
+        "thresholds": {
+          "tau_0pct": {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.1111111111111111,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.0,
+            "threshold": 0.691980853556002,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.1111111111111111,
+            "true_positives": 1,
+            "usable_ai_denominator": 9,
+            "usable_real_denominator": 51
+          },
+          "tau_1pct": {
+            "achievable_empirical_fpr": 0.0,
+            "allowed_false_positives": 0,
+            "false_positives": 0,
+            "interpolated_roc_tpr": 0.3944444444444445,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.01,
+            "threshold": 0.691980853556002,
+            "threshold_rule": "nextafter(max(REAL), inf)",
+            "tpr_at_achievable_fpr": 0.1111111111111111,
+            "true_positives": 1,
+            "usable_ai_denominator": 9,
+            "usable_real_denominator": 51
+          },
+          "tau_5pct": {
+            "achievable_empirical_fpr": 0.0392156862745098,
+            "allowed_false_positives": 2,
+            "false_positives": 2,
+            "interpolated_roc_tpr": 0.6666666666666666,
+            "interpolation": "linear between empirical ROC points (upper envelope per FPR)",
+            "target_fpr": 0.05,
+            "threshold": 0.28694914819456113,
+            "threshold_rule": "nextafter(sorted_desc(REAL)[2], inf)",
+            "tpr_at_achievable_fpr": 0.6666666666666666,
+            "true_positives": 6,
+            "usable_ai_denominator": 9,
+            "usable_real_denominator": 51
+          }
+        },
+        "usable_ai": 9,
+        "usable_real": 51
+      }
+    }
+  },
+  "inputs": {
+    "aggregation_results_sha256": "7cca770fbaff0d591ee952528376891e679646287fd937ebc29f3666a05394b9",
+    "dev_scores_sha256": "fa762dc3378cc9a3a3513a962bbb6b8f795edca4e84892fd6a12f37b93b675c1"
+  },
+  "method": {
+    "brier": "mean (p - y)^2; IDENTITY uses the aggregated score as p",
+    "ece": "10 equal-width bins on [0, 1], count-weighted |mean p - fraction AI|",
+    "fit_population": "DEV status == SUCCESS rows of each aggregation",
+    "isotonic": "PAVA on tie-pooled scores, step-function table",
+    "platt": "Platt (1999), Newton with backtracking, smoothed targets",
+    "thresholds": "R18-T4 fixed_fpr_point: k = floor(target * N_real) allowed FP, threshold nextafter(sorted_desc(REAL)[k], inf)"
+  },
+  "partition": "DEV",
+  "schema": "r18-t5-calibration-results-1"
+}
