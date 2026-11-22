@@ -1,0 +1,403 @@
+{
+  "admitted_candidate_ids": [
+    "CAND_D3_XCLIP16",
+    "CAND_CLIPDET_LATENT10K_PLUS",
+    "CAND_CORVI2023_RES50NODOWN"
+  ],
+  "authority": "r19_t2_implementation_plan.md (Rev 2, Architect Fixes 1-3) + r19_t1_candidate_shortlist.json t2_reproducibility_requirements (ruling R4)",
+  "cache_root": "~/deepguard-r19-cache (outside the git tree)",
+  "candidates": {
+    "CAND_CLIPDET_LATENT10K_PLUS": {
+      "aux_files": [],
+      "candidate_id": "CAND_CLIPDET_LATENT10K_PLUS",
+      "code": {
+        "cache_path": "repos/ClipBased-SyntheticImageDetection",
+        "commit": "c76ef7f5e158c5aba9e55b8b94ab0079720d281e",
+        "commit_verified": true,
+        "repo": "https://github.com/grip-unina/ClipBased-SyntheticImageDetection"
+      },
+      "detector_family": "VIT_DINO_REPRESENTATION",
+      "device": "cuda:0",
+      "error_code": null,
+      "error_detail": null,
+      "pin_status": "VERIFIED",
+      "upstream_files_sha256": {
+        "LICENSE.md": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+        "networks/__init__.py": "a53ce158309bc7105061c9c59213e7c41ce54c78a0467219b47af1d6582b781f",
+        "networks/openclipnet.py": "ed5e2219aedbd811e0cdb40fb298a02076f4c0e5017df2e92bcfea6113fe160a",
+        "networks/resnet_mod.py": "0ba1540d2053ed61f1b549a1f137aeec43de29cf741236c580352a93df616775",
+        "utils/processing.py": "e7633831d1a4df33b809aff703f5e9cff895b5a03011d71ed13cbcf5f0047b57",
+        "weights/clipdet_latent10k_plus/config.yaml": "dc40581d72109e7da159a492d77d4bdf2f1df382d9c98bd29a33be7295f40f28",
+        "weights/clipdet_latent10k_plus/weights.pth": "994a6cfb0f474a7516b22fb4dc4b9944bbae8be31f345607afc2e0f2e7a0170b"
+      },
+      "weights": [
+        {
+          "cache_path": "lfs/ClipBased-SyntheticImageDetection/c76ef7f5e158c5aba9e55b8b94ab0079720d281e/weights/clipdet_latent10k_plus/weights.pth",
+          "file": "weights/clipdet_latent10k_plus/weights.pth",
+          "kind": "lfs",
+          "repo": "https://github.com/grip-unina/ClipBased-SyntheticImageDetection",
+          "revision": "c76ef7f5e158c5aba9e55b8b94ab0079720d281e",
+          "sha256": "1c9c9f48a47d975bde67e9924983aa4e4ccda96a15e7e983b6305f0c56d9ee18",
+          "sha256_pinned_by_r19_t1": true,
+          "size_bytes": 5155,
+          "verified": true
+        },
+        {
+          "cache_path": "hf/laion--CLIP-ViT-L-14-CommonPool.XL-s13B-b90K/d979a50bf428edbb14b32c4dce7da2d49f7f46ed/open_clip_pytorch_model.bin",
+          "file": "open_clip_pytorch_model.bin",
+          "kind": "hf",
+          "repo": "laion/CLIP-ViT-L-14-CommonPool.XL-s13B-b90K",
+          "revision": "d979a50bf428edbb14b32c4dce7da2d49f7f46ed",
+          "sha256": "d7d0ab41ad7025f048eab0b27bc5b9a2f4fa32601be9835bde8ae5daec9ea0d6",
+          "sha256_pinned_by_r19_t1": true,
+          "size_bytes": 1710639109,
+          "verified": true
+        }
+      ]
+    },
+    "CAND_CORVI2023_RES50NODOWN": {
+      "aux_files": [],
+      "candidate_id": "CAND_CORVI2023_RES50NODOWN",
+      "code": {
+        "cache_path": "repos/ClipBased-SyntheticImageDetection",
+        "commit": "c76ef7f5e158c5aba9e55b8b94ab0079720d281e",
+        "commit_verified": true,
+        "repo": "https://github.com/grip-unina/ClipBased-SyntheticImageDetection"
+      },
+      "detector_family": "SPATIAL_FREQUENCY_DIFFUSION",
+      "device": "cpu",
+      "error_code": null,
+      "error_detail": null,
+      "pin_status": "VERIFIED",
+      "upstream_files_sha256": {
+        "LICENSE.md": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+        "networks/__init__.py": "a53ce158309bc7105061c9c59213e7c41ce54c78a0467219b47af1d6582b781f",
+        "networks/resnet_mod.py": "0ba1540d2053ed61f1b549a1f137aeec43de29cf741236c580352a93df616775",
+        "utils/processing.py": "e7633831d1a4df33b809aff703f5e9cff895b5a03011d71ed13cbcf5f0047b57",
+        "weights/Corvi2023/config.yaml": "f2d12f5dcacbfa000ac2698728801e8275dbaed538b6bd954f3280ed7b648e6c",
+        "weights/Corvi2023/weights.pth": "c0599321f0e58b2f6ffa6540adc5e9cd8e9cefa1b5ff47d7ebb56d8de03b4435"
+      },
+      "weights": [
+        {
+          "cache_path": "lfs/ClipBased-SyntheticImageDetection/c76ef7f5e158c5aba9e55b8b94ab0079720d281e/weights/Corvi2023/weights.pth",
+          "file": "weights/Corvi2023/weights.pth",
+          "kind": "lfs",
+          "repo": "https://github.com/grip-unina/ClipBased-SyntheticImageDetection",
+          "revision": "c76ef7f5e158c5aba9e55b8b94ab0079720d281e",
+          "sha256": "0168451e84a2a35d0b141ad4f2e361a74efdd06eb8d11434087f8a0bb6e3abad",
+          "sha256_pinned_by_r19_t1": true,
+          "size_bytes": 282549121,
+          "verified": true
+        }
+      ]
+    },
+    "CAND_D3_XCLIP16": {
+      "aux_files": [
+        {
+          "cache_path": "hf/microsoft--xclip-base-patch16/d6184e3fd8780d04c85d0f1eabe5f94bf44d98f6/config.json",
+          "file": "config.json",
+          "kind": "hf",
+          "pinned_by": "revision; hash-frozen here",
+          "repo": "microsoft/xclip-base-patch16",
+          "revision": "d6184e3fd8780d04c85d0f1eabe5f94bf44d98f6",
+          "sha256": "43d49d757dc8a3ef3dfd242d7ebe0c2effcfa0404f9343864e50c45245f99d3a",
+          "sha256_pinned_by_r19_t1": false
+        }
+      ],
+      "candidate_id": "CAND_D3_XCLIP16",
+      "code": {
+        "cache_path": "repos/D3",
+        "commit": "c798fbc57fe0c4198d63a73732c2c0f9e4b4816c",
+        "commit_verified": true,
+        "repo": "https://github.com/Zig-HS/D3"
+      },
+      "detector_family": "TEMPORAL_CONSISTENCY_MOTION",
+      "device": "cuda:0",
+      "error_code": null,
+      "error_detail": null,
+      "pin_status": "VERIFIED",
+      "upstream_files_sha256": {
+        "LICENSE": "3ce0173f2c168e8c498920cb7165e570279201985189db8d153ef8ec1e168ad8",
+        "data/__init__.py": "505b79e7fef2e9b9325f7ca8fb6e0e0f7b3359e65afa33c07dda7c0b3203c364",
+        "data/datasets.py": "b7a58fbb5da2525ebe3e3b3859bdea1e13ed2d37b28a40b71af7da00e329c7ea",
+        "models/D3_model.py": "017b68db492ab34f5e45320f14d5f70406355a9da2eb6bc2718499a46d8afc3d",
+        "models/__init__.py": "a021e316cc42b659fc73ea28d4294b00082669fb91dba8423a1211761efce9e2"
+      },
+      "weights": [
+        {
+          "cache_path": "hf/microsoft--xclip-base-patch16/d6184e3fd8780d04c85d0f1eabe5f94bf44d98f6/model.safetensors",
+          "file": "model.safetensors",
+          "kind": "hf",
+          "repo": "microsoft/xclip-base-patch16",
+          "revision": "d6184e3fd8780d04c85d0f1eabe5f94bf44d98f6",
+          "sha256": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e",
+          "sha256_pinned_by_r19_t1": true,
+          "size_bytes": 779789644,
+          "verified": true
+        }
+      ]
+    }
+  },
+  "container_image": {
+    "base_image": "deepguard-api-worker:latest",
+    "base_image_id": "sha256:c2332e400010e55cfae59318abb86935df813e5b0a8fc8d85a87f34564f7d8bd",
+    "d3_upstream_pins": [
+      "transformers==4.57.0",
+      "huggingface_hub==0.36.2",
+      "tokenizers==0.22.2"
+    ],
+    "dockerfile_sha256": "b09be27d5fec7d8556d1aa9923bcb21be1c920da3913e1632547f7bc4cd88603",
+    "eval_packages": [
+      "open_clip_torch==4.2.2",
+      "timm==1.0.31",
+      "albumentations==2.0.8"
+    ],
+    "image_id": "sha256:62593a0567b7ebf2bb2b8d539827c381785512091e39957fa95d27fabbe0fcd8",
+    "library_versions": {
+      "albumentations": "2.0.8",
+      "cuda_available": true,
+      "huggingface_hub": "0.36.2",
+      "numpy": "2.5.3",
+      "open_clip_torch": "4.2.2",
+      "opencv": "5.0.0",
+      "pillow": "12.3.0",
+      "timm": "1.0.31",
+      "torch": "2.13.0+cu126",
+      "torch_cuda": "12.6",
+      "torchvision": "0.28.0+cu126",
+      "transformers": "4.57.0"
+    },
+    "pip_constraints": [
+      "numpy==2.5.3",
+      "transformers==5.16.1",
+      "huggingface_hub==1.31.0",
+      "safetensors==0.8.0",
+      "opencv-python-headless==5.0.0.93",
+      "pandas==3.0.5",
+      "pydantic==2.13.5",
+      "scipy==1.18.1",
+      "tokenizers==0.23.2",
+      "torch==2.13.0+cu126",
+      "torchvision==0.28.0+cu126"
+    ],
+    "referenced_by_compose": false,
+    "tag": "deepguard-r19-eval:local",
+    "used_by_production": false
+  },
+  "frozen_protocols": {
+    "DETERMINISTIC_FIXED_WINDOW": {
+      "applies_to": [
+        "CAND_D3_XCLIP16"
+      ],
+      "decode": "ffmpeg -nostdin -v error -ss 0.0 -t 3.0 -i <video> -vf fps=8 -pix_fmt rgb24 -f image2 -vcodec png <dir>/%d.png",
+      "decode_failure": "ffprobe/ffmpeg failure or zero frames from the window -> FAILED FFMPEG_DECODE_ERROR",
+      "fps": 8,
+      "frame_format": "lossless PNG, rgb24 (never JPEG); replaces upstream utils/video2frame.py random.uniform window start and %d.jpg",
+      "frames_used": "upstream data/datasets.py read_video: first 16 frames if >= 16 decoded, first 8 if 8-15",
+      "not_applicable": "a decodable clip whose window yields 1-7 frames -> NOT_APPLICABLE TOO_FEW_FRAMES_FOR_D3_WINDOW (never FAILED)",
+      "policy": "DETERMINISTIC_FIXED_WINDOW",
+      "window_duration_s": 3.0,
+      "window_start_s": 0.0
+    },
+    "DETERMINISTIC_UNIFORM_8_PNG": {
+      "applies_to": [
+        "CAND_CLIPDET_LATENT10K_PLUS",
+        "CAND_CORVI2023_RES50NODOWN"
+      ],
+      "decode": "one pass: ffmpeg -nostdin -v error -i <video> -map 0:v:0 -vf select='eq(n,i_0)+...' -vsync passthrough -pix_fmt rgb24 -f image2 -vcodec png sel_%d.png",
+      "decode_failure": "no v:0 stream, D <= 0, zero decoded frames, a frame without a timestamp, or fewer extracted PNGs than selected frames -> FAILED FFMPEG_DECODE_ERROR",
+      "duration_source": "ffprobe v:0 stream duration (fallback: container format duration)",
+      "frame_at_timestamp": "the frame displayed at t_k: the last decoded v:0 frame whose presentation time (best_effort_timestamp, relative to the first decoded frame) is <= t_k; defined for every t_k in [0, D)",
+      "frame_format": "lossless PNG, rgb24, native resolution (never JPEG)",
+      "frame_times_source": "ffprobe -select_streams v:0 -show_entries frame=best_effort_timestamp_time,pts_time (full decode)",
+      "frames": 8,
+      "image_load": "PIL.Image.open(png).convert('RGB') (upstream main.py)",
+      "policy": "DETERMINISTIC_UNIFORM_8_PNG",
+      "short_clip_rule": "if v:0 decodes to 1-7 frames, use all of them in temporal order",
+      "timestamp_format": "t_k rounded to 6 decimals, seconds from the first decoded frame",
+      "timestamp_formula": "t_k = (k + 0.5) * D / 8, k = 0..7"
+    },
+    "change_policy": "frozen before any smoke inference; no post-result change to frame count, timestamps, decoding format, preprocessing or score orientation in R19-T2 or R19-T3",
+    "determinism": {
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+      "cudnn.benchmark": false,
+      "cudnn.deterministic": true,
+      "grad": "torch.no_grad(), eval()",
+      "seeds": 0,
+      "torch.use_deterministic_algorithms": "True (warn_only=True)",
+      "torch_cpu_threads": 8
+    },
+    "frame_policy_id": {
+      "CAND_CLIPDET_LATENT10K_PLUS": "DETERMINISTIC_UNIFORM_8_PNG",
+      "CAND_CORVI2023_RES50NODOWN": "DETERMINISTIC_UNIFORM_8_PNG",
+      "CAND_D3_XCLIP16": "DETERMINISTIC_FIXED_WINDOW_START0_3S_8FPS_MAX16_PNG"
+    },
+    "preprocessing": {
+      "CAND_CLIPDET_LATENT10K_PLUS": {
+        "backbone_load": "upstream hf_hub_download replaced by a resolver returning only the sha256-verified local open_clip_pytorch_model.bin @ d979a50b",
+        "model": "upstream networks create_architecture('opencliplinearnext_clipL14commonpool') + load_weights(head weights.pth)",
+        "output_reduction": "upstream main.py: out[:, 0] (1 class), mean over spatial axes if any",
+        "source": "upstream main.py transform for patch_size 'Clip224', verbatim",
+        "transform": "Resize(224, BICUBIC) -> CenterCrop((224, 224)) -> make_normalize('clip')"
+      },
+      "CAND_CORVI2023_RES50NODOWN": {
+        "model": "upstream networks create_architecture('res50nodown') + load_weights",
+        "output_reduction": "upstream main.py: out[:, 0], mean over spatial axes",
+        "source": "upstream main.py transform for patch_size null, verbatim",
+        "transform": "make_normalize('resnet') only: native resolution, no resize, no crop, no tiling"
+      },
+      "CAND_D3_XCLIP16": {
+        "center_crop": "crop_center_by_percentage(image, 0.1): 10% removed from each end of the longer axis",
+        "encoder_load": "XCLIPVisionModel.from_pretrained(<verified local snapshot d6184e3f>, local_files_only=True, dtype=float32) in place of upstream's unpinned from_pretrained('microsoft/xclip-base-patch16'), under upstream's transformers==4.57.0; NOT_RUNNABLE unless every vision_model.* tensor loads (0 missing / mismatched / unused)",
+        "image_load": "cv2.imread (BGR channel order, as upstream)",
+        "model": "upstream models/D3_model.py D3_model.forward verbatim, encoder_type XCLIP-16, loss_type l2: dis_1st = ||f_t - f_{t+1}||_2 of XCLIPVisionModel pooler_output, dis_2nd = dis_1st[1:] - dis_1st[:-1], dis_2nd_std = torch.std(dis_2nd)",
+        "normalize": {
+          "max_pixel_value": 255.0,
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ]
+        },
+        "resize": "albumentations.Resize(224, 224) (cv2 bilinear)",
+        "resize_hw": [
+          224,
+          224
+        ],
+        "source": "upstream data/datasets.py read_video + set_preprocessing(None, None), verbatim"
+      }
+    },
+    "score_orientation": {
+      "CAND_CLIPDET_LATENT10K_PLUS": {
+        "ai_positive_score": "LLR (no sign change)",
+        "fixed_before_scoring": true,
+        "raw_score": "LLR (positive = synthetic)"
+      },
+      "CAND_CORVI2023_RES50NODOWN": {
+        "ai_positive_score": "LLR (no sign change)",
+        "fixed_before_scoring": true,
+        "raw_score": "LLR (positive = synthetic)"
+      },
+      "CAND_D3_XCLIP16": {
+        "ai_positive_score": "-dis_2nd_std",
+        "fixed_before_scoring": true,
+        "raw_score": "dis_2nd_std (higher = more likely REAL upstream)"
+      }
+    },
+    "video_score_aggregation": {
+      "CAND_CLIPDET_LATENT10K_PLUS": "mean(unit ai_positive_score) over the sampled frames",
+      "CAND_CORVI2023_RES50NODOWN": "mean(unit ai_positive_score) over the sampled frames",
+      "CAND_D3_XCLIP16": "identity_single_window"
+    }
+  },
+  "inference_isolation": {
+    "command": "docker run --rm --network none (+ --gpus all for cuda candidates)",
+    "env": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1"
+    },
+    "in_container_check": "/sys/class/net == ['lo'] and an outbound connect fails, else NETWORK_NOT_ISOLATED",
+    "mounts_read_only": [
+      "~/deepguard-corpus -> /r19_corpus",
+      "~/deepguard-r19-cache -> /r19_cache",
+      "~/deepguard -> /workspace"
+    ]
+  },
+  "manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+  "refused_candidate_ids": [
+    "REF_NVIDIA_SVD",
+    "CAND_WAVEREP_DINOV2_G4"
+  ],
+  "schema_version": "r19-t2-integration-manifest-1",
+  "seal": {
+    "algorithm": "sha256",
+    "canonicalization": "JSON of every top-level key except 'manifest_sha256', sort_keys, separators (',', ':'), UTF-8"
+  },
+  "smoke_selection": {
+    "case_id": "sha256 (R18 case identity)",
+    "clips": [
+      {
+        "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_e40f90c36611_02c540565af3.mp4",
+        "face_present": true,
+        "generator_family": "Pika",
+        "ground_truth": "VERIFIED_AI",
+        "role": "SMOKE_1_AI_FACE_PRESENT",
+        "sha256": "02c540565af3df68b3291740d1ff02fa681f08480aac5d2e1463cd23b5936e18"
+      },
+      {
+        "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_7a12618f5246_031b5af1fa49.mp4",
+        "face_present": false,
+        "generator_family": "Veo",
+        "ground_truth": "VERIFIED_AI",
+        "role": "SMOKE_2_AI_FACELESS",
+        "sha256": "031b5af1fa4959a1337de9b6524c90d82ec1446fbc8ab7dcb4512e4cfd196fb0"
+      },
+      {
+        "canonical_path": "r18_t2_intake/google_youtube-ugc/ytugc_creator_b04bf57dba1b_025161ab0603.mp4",
+        "face_present": false,
+        "generator_family": null,
+        "ground_truth": "VERIFIED_REAL",
+        "role": "SMOKE_3_REAL_CONTROL",
+        "sha256": "025161ab060309d1ed21a387fb955d5597c4012bd217a153714e2ec26456d3ab"
+      }
+    ],
+    "partition": "DEV",
+    "rule": "lexicographically first VERIFIED_AI face_present, first VERIFIED_AI faceless, first VERIFIED_REAL (plan §4.2), by metadata alone before any detector runs"
+  },
+  "status_contract": {
+    "FAILED": "runnable candidate, eligible clip, unexpected runtime error",
+    "NOT_APPLICABLE": "runnable candidate, valid clip, input prerequisite not met (e.g. TOO_FEW_FRAMES_FOR_D3_WINDOW); never counted as FAILED",
+    "NOT_RUNNABLE": "pin / artifact / environment / isolation defect; never substituted",
+    "SUCCESS": "pins verified, clip eligible, finite unit_scores and video_score",
+    "eligible_for_t3": "not_runnable_count == 0 and failed_count == 0 and success_count >= 1"
+  },
+  "task_id": "R19-T2",
+  "verification": {
+    "production": {
+      "active_ruleset_version": "r9-v5.0.0",
+      "production_anchors": {
+        "FACE_T_HIGH": 0.9867589175701141,
+        "LIP_T_HIGH": 0.22962537594139576,
+        "SVD_T_HIGH": 0.9550971388816833
+      },
+      "production_thresholds_modified": false,
+      "ruleset_introspection": "ast parse of git show HEAD:apps/api/app/risk_engine.py (RULES_VERSION_V5)"
+    },
+    "r18": {
+      "frozen_file_sha256": {
+        "r18_t3_freeze": "7b1d7007c4892cca498269ef92eb95be7c6272f51520801df157ab846de7cd94",
+        "r18_t4_characterization_metrics": "01711defed586bf94e36f61c4aa3107884d6740220264b3abe19a8d69ebb6e31",
+        "r18_t4_detector_scores": "fa762dc3378cc9a3a3513a962bbb6b8f795edca4e84892fd6a12f37b93b675c1",
+        "r18_t5_candidate_registry": "938e84c2b544b65792aa61cd952be17dcc8997ce926573fa37d176e307c97203",
+        "r18_t5_val_evaluation": "75c60b6621b22c58515d76448a9cbad3c2348698caf3985ed850c72d8502215d",
+        "r18_t6_promotion_decision": "f30259fcbf4fd420e5ea2a9fe146ee4cd81ca8c1a90a7b8b1d9441bee476e753"
+      },
+      "locked_test_status": {
+        "cases_preserved": 91,
+        "clusters_preserved": 74,
+        "loaded_by_r19_t1": false,
+        "loaded_by_r19_t2": false,
+        "state": "SEALED_UNSCORED"
+      },
+      "r18_t3_manifest_sha256": "8197e0243f441865c00f28ef56132c47afb155079d3cf63b80424c85981f694b",
+      "verified": true
+    },
+    "shortlist": {
+      "admitted_primary_ids": [
+        "CAND_D3_XCLIP16",
+        "CAND_CLIPDET_LATENT10K_PLUS",
+        "CAND_CORVI2023_RES50NODOWN"
+      ],
+      "file_sha256_observed": "52d94f202c6e516c502ecdcab6791ad187193c145a7cf2fb1ac88903e3d4662c",
+      "path": "scripts/eval/specs/r19_t1_candidate_shortlist.json",
+      "pins_match_task_packet": true,
+      "shortlist_sha256": "ecc68a5d56e15a39488718b92a1dfd1935d5b5e2dc9bbc161c8a702e471be3cb",
+      "shortlist_sha256_verified": true
+    }
+  }
+}

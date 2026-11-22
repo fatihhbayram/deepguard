@@ -1,0 +1,2611 @@
+{
+  "G_T2_6_fail_closed_guards": "proven by scripts/eval/tests/test_r19_t2_integrate.py (unit tests; not a runtime gate)",
+  "authority": "r19_t2_implementation_plan.md (Rev 2, Architect Fixes 1-3) + r19_t1_candidate_shortlist.json t2_reproducibility_requirements (ruling R4)",
+  "candidates": {
+    "CAND_CLIPDET_LATENT10K_PLUS": {
+      "budget_projection": {
+        "basis": "mean smoke runtime per clip x 155 DEV clips (+ one model load)",
+        "mean_runtime_s_per_clip": 4.592,
+        "model_load_s": 8.896,
+        "projected_dev_155_hours": 0.2,
+        "smoke_success_clips": 3
+      },
+      "candidate_id": "CAND_CLIPDET_LATENT10K_PLUS",
+      "census_all_executions": {
+        "failed_count": 0,
+        "not_applicable_count": 0,
+        "not_runnable_count": 0,
+        "success_count": 6
+      },
+      "census_run_1": {
+        "failed_count": 0,
+        "not_applicable_count": 0,
+        "not_runnable_count": 0,
+        "success_count": 3
+      },
+      "detector_family": "VIT_DINO_REPRESENTATION",
+      "determinism": {
+        "all_identical": true,
+        "clips_compared": 3,
+        "rows": [
+          {
+            "identical": true,
+            "max_abs_diff": 0.0,
+            "role": "SMOKE_1_AI_FACE_PRESENT",
+            "sha256": "02c540565af3df68b3291740d1ff02fa681f08480aac5d2e1463cd23b5936e18",
+            "status_run_1": "SUCCESS",
+            "status_run_2": "SUCCESS"
+          },
+          {
+            "identical": true,
+            "max_abs_diff": 0.0,
+            "role": "SMOKE_2_AI_FACELESS",
+            "sha256": "031b5af1fa4959a1337de9b6524c90d82ec1446fbc8ab7dcb4512e4cfd196fb0",
+            "status_run_1": "SUCCESS",
+            "status_run_2": "SUCCESS"
+          },
+          {
+            "identical": true,
+            "max_abs_diff": 0.0,
+            "role": "SMOKE_3_REAL_CONTROL",
+            "sha256": "025161ab060309d1ed21a387fb955d5597c4012bd217a153714e2ec26456d3ab",
+            "status_run_1": "SUCCESS",
+            "status_run_2": "SUCCESS"
+          }
+        ]
+      },
+      "device": "cuda:0",
+      "docker_command_prefix": {
+        "1": "docker run --rm --network none --name r19t2-cand-clipdet-latent10k-plus-run1 --gpus all -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e PYTHONDONTWRITEBYTECODE=1 -e CUBLAS_WORKSPACE_CONFIG=:4096:8 -e PYTHONHASHSEED=0 -e NO_ALBUMENTATIONS_UPDATE=1 -e HF_HOME=/tmp/hf -e TORCH_HOME=/tmp/torch -e XDG_CACHE_HOME=/tmp/xdg -e R19_CACHE=/r19_cache -e R19_CORPUS=/r19_corpus -v /home/adentechio/deepguard-corpus:/r19_corpus:ro -v /home/adentechio/deepguard-r19-cache:/r19_cache:ro -v /home/adentechio/deepguard:/workspace:ro -w /workspace --entrypoint python deepguard-r19-eval:local ...",
+        "2": "docker run --rm --network none --name r19t2-cand-clipdet-latent10k-plus-run2 --gpus all -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e PYTHONDONTWRITEBYTECODE=1 -e CUBLAS_WORKSPACE_CONFIG=:4096:8 -e PYTHONHASHSEED=0 -e NO_ALBUMENTATIONS_UPDATE=1 -e HF_HOME=/tmp/hf -e TORCH_HOME=/tmp/torch -e XDG_CACHE_HOME=/tmp/xdg -e R19_CACHE=/r19_cache -e R19_CORPUS=/r19_corpus -v /home/adentechio/deepguard-corpus:/r19_corpus:ro -v /home/adentechio/deepguard-r19-cache:/r19_cache:ro -v /home/adentechio/deepguard:/workspace:ro -w /workspace --entrypoint python deepguard-r19-eval:local ..."
+      },
+      "eligible_for_t3": true,
+      "gates": {
+        "G_T2_1_pins_seal_protocol": true,
+        "G_T2_2_network_isolation": true,
+        "G_T2_3_status_and_t3_eligibility": true,
+        "G_T2_4_repeat_run_determinism": true,
+        "G_T2_5_hardware": true
+      },
+      "isolation": [
+        {
+          "HF_HUB_OFFLINE": "1",
+          "TRANSFORMERS_OFFLINE": "1",
+          "interfaces": [
+            "lo"
+          ],
+          "network_isolated": true,
+          "outbound_connect": "ENETUNREACH"
+        },
+        {
+          "HF_HUB_OFFLINE": "1",
+          "TRANSFORMERS_OFFLINE": "1",
+          "interfaces": [
+            "lo"
+          ],
+          "network_isolated": true,
+          "outbound_connect": "ENETUNREACH"
+        }
+      ],
+      "model_load_s": {
+        "1": 8.896,
+        "2": 9.144
+      },
+      "peak_vram_mb": 1676.6,
+      "run_plan": {
+        "1": [
+          "SMOKE_1_AI_FACE_PRESENT",
+          "SMOKE_2_AI_FACELESS",
+          "SMOKE_3_REAL_CONTROL"
+        ],
+        "2": [
+          "SMOKE_1_AI_FACE_PRESENT",
+          "SMOKE_2_AI_FACELESS",
+          "SMOKE_3_REAL_CONTROL"
+        ]
+      },
+      "runs": {
+        "1": [
+          {
+            "candidate_id": "CAND_CLIPDET_LATENT10K_PLUS",
+            "device": "cuda:0",
+            "error_code": null,
+            "error_detail": null,
+            "metadata": {
+              "backbone_revisions": {
+                "laion/CLIP-ViT-L-14-CommonPool.XL-s13B-b90K": "d979a50bf428edbb14b32c4dce7da2d49f7f46ed"
+              },
+              "candidate_id": "CAND_CLIPDET_LATENT10K_PLUS",
+              "code_commit": "c76ef7f5e158c5aba9e55b8b94ab0079720d281e",
+              "decode_backend": "ffmpeg_lossless_png_rgb24",
+              "duration_s": 5.041667,
+              "frame_indices": [
+                7,
+                22,
+                37,
+                52,
+                68,
+                83,
+                98,
+                113
+              ],
+              "frame_policy": "DETERMINISTIC_UNIFORM_8_PNG",
+              "frame_times_s": [
+                0.291667,
+                0.916667,
+                1.541667,
+                2.166667,
+                2.833333,
+                3.458333,
+                4.083333,
+                4.708333
+              ],
+              "frame_timestamps_s": [
+                0.315104,
+                0.945313,
+                1.575521,
+                2.205729,
+                2.835938,
+                3.466146,
+                4.096354,
+                4.726563
+              ],
+              "frames_decoded": 121,
+              "library_versions": {
+                "albumentations": "2.0.8",
+                "open_clip_torch": "4.2.2",
+                "timm": "1.0.31",
+                "torch": "2.13.0+cu126",
+                "torchvision": "0.28.0+cu126",
+                "transformers": "4.57.0"
+              },
+              "manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+              "mode": "UNIFORM_8",
+              "model_input_hw": [
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ]
+              ],
+              "network_isolated": true,
+              "packets": 121,
+              "preprocessing_params": {
+                "backbone_load": "upstream hf_hub_download replaced by a resolver returning only the sha256-verified local open_clip_pytorch_model.bin @ d979a50b",
+                "model": "upstream networks create_architecture('opencliplinearnext_clipL14commonpool') + load_weights(head weights.pth)",
+                "output_reduction": "upstream main.py: out[:, 0] (1 class), mean over spatial axes if any",
+                "source": "upstream main.py transform for patch_size 'Clip224', verbatim",
+                "transform": "Resize(224, BICUBIC) -> CenterCrop((224, 224)) -> make_normalize('clip')"
+              },
+              "video_score_aggregation": "mean(unit ai_positive_score) over the sampled frames",
+              "weights_sha256": {
+                "open_clip_pytorch_model.bin": "d7d0ab41ad7025f048eab0b27bc5b9a2f4fa32601be9835bde8ae5daec9ea0d6",
+                "weights/clipdet_latent10k_plus/weights.pth": "1c9c9f48a47d975bde67e9924983aa4e4ccda96a15e7e983b6305f0c56d9ee18"
+              }
+            },
+            "peak_vram_mb": 1676.6,
+            "role": "SMOKE_1_AI_FACE_PRESENT",
+            "runtime_s": 1.997,
+            "score_orientation": "AI_POSITIVE",
+            "sha256": "02c540565af3df68b3291740d1ff02fa681f08480aac5d2e1463cd23b5936e18",
+            "status": "SUCCESS",
+            "unit_scores": [
+              {
+                "ai_positive_score": 0.6132522821426392,
+                "frame_or_window_span": "t0.315104s_frame7",
+                "index": 0,
+                "raw_score": 0.6132522821426392
+              },
+              {
+                "ai_positive_score": 0.25048699975013733,
+                "frame_or_window_span": "t0.945313s_frame22",
+                "index": 1,
+                "raw_score": 0.25048699975013733
+              },
+              {
+                "ai_positive_score": 0.6580997705459595,
+                "frame_or_window_span": "t1.575521s_frame37",
+                "index": 2,
+                "raw_score": 0.6580997705459595
+              },
+              {
+                "ai_positive_score": 0.15065059065818787,
+                "frame_or_window_span": "t2.205729s_frame52",
+                "index": 3,
+                "raw_score": 0.15065059065818787
+              },
+              {
+                "ai_positive_score": 0.26337960362434387,
+                "frame_or_window_span": "t2.835938s_frame68",
+                "index": 4,
+                "raw_score": 0.26337960362434387
+              },
+              {
+                "ai_positive_score": 0.5667576789855957,
+                "frame_or_window_span": "t3.466146s_frame83",
+                "index": 5,
+                "raw_score": 0.5667576789855957
+              },
+              {
+                "ai_positive_score": 1.1721488237380981,
+                "frame_or_window_span": "t4.096354s_frame98",
+                "index": 6,
+                "raw_score": 1.1721488237380981
+              },
+              {
+                "ai_positive_score": 0.2626512944698334,
+                "frame_or_window_span": "t4.726563s_frame113",
+                "index": 7,
+                "raw_score": 0.2626512944698334
+              }
+            ],
+            "video_score": 0.49217838048934937
+          },
+          {
+            "candidate_id": "CAND_CLIPDET_LATENT10K_PLUS",
+            "device": "cuda:0",
+            "error_code": null,
+            "error_detail": null,
+            "metadata": {
+              "backbone_revisions": {
+                "laion/CLIP-ViT-L-14-CommonPool.XL-s13B-b90K": "d979a50bf428edbb14b32c4dce7da2d49f7f46ed"
+              },
+              "candidate_id": "CAND_CLIPDET_LATENT10K_PLUS",
+              "code_commit": "c76ef7f5e158c5aba9e55b8b94ab0079720d281e",
+              "decode_backend": "ffmpeg_lossless_png_rgb24",
+              "duration_s": 5.0,
+              "frame_indices": [
+                7,
+                22,
+                37,
+                52,
+                67,
+                82,
+                97,
+                112
+              ],
+              "frame_policy": "DETERMINISTIC_UNIFORM_8_PNG",
+              "frame_times_s": [
+                0.291667,
+                0.916667,
+                1.541667,
+                2.166667,
+                2.791667,
+                3.416667,
+                4.041667,
+                4.666667
+              ],
+              "frame_timestamps_s": [
+                0.3125,
+                0.9375,
+                1.5625,
+                2.1875,
+                2.8125,
+                3.4375,
+                4.0625,
+                4.6875
+              ],
+              "frames_decoded": 120,
+              "library_versions": {
+                "albumentations": "2.0.8",
+                "open_clip_torch": "4.2.2",
+                "timm": "1.0.31",
+                "torch": "2.13.0+cu126",
+                "torchvision": "0.28.0+cu126",
+                "transformers": "4.57.0"
+              },
+              "manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+              "mode": "UNIFORM_8",
+              "model_input_hw": [
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ]
+              ],
+              "network_isolated": true,
+              "packets": 120,
+              "preprocessing_params": {
+                "backbone_load": "upstream hf_hub_download replaced by a resolver returning only the sha256-verified local open_clip_pytorch_model.bin @ d979a50b",
+                "model": "upstream networks create_architecture('opencliplinearnext_clipL14commonpool') + load_weights(head weights.pth)",
+                "output_reduction": "upstream main.py: out[:, 0] (1 class), mean over spatial axes if any",
+                "source": "upstream main.py transform for patch_size 'Clip224', verbatim",
+                "transform": "Resize(224, BICUBIC) -> CenterCrop((224, 224)) -> make_normalize('clip')"
+              },
+              "video_score_aggregation": "mean(unit ai_positive_score) over the sampled frames",
+              "weights_sha256": {
+                "open_clip_pytorch_model.bin": "d7d0ab41ad7025f048eab0b27bc5b9a2f4fa32601be9835bde8ae5daec9ea0d6",
+                "weights/clipdet_latent10k_plus/weights.pth": "1c9c9f48a47d975bde67e9924983aa4e4ccda96a15e7e983b6305f0c56d9ee18"
+              }
+            },
+            "peak_vram_mb": 1676.6,
+            "role": "SMOKE_2_AI_FACELESS",
+            "runtime_s": 1.907,
+            "score_orientation": "AI_POSITIVE",
+            "sha256": "031b5af1fa4959a1337de9b6524c90d82ec1446fbc8ab7dcb4512e4cfd196fb0",
+            "status": "SUCCESS",
+            "unit_scores": [
+              {
+                "ai_positive_score": 1.4635791778564453,
+                "frame_or_window_span": "t0.312500s_frame7",
+                "index": 0,
+                "raw_score": 1.4635791778564453
+              },
+              {
+                "ai_positive_score": 1.7023096084594727,
+                "frame_or_window_span": "t0.937500s_frame22",
+                "index": 1,
+                "raw_score": 1.7023096084594727
+              },
+              {
+                "ai_positive_score": 1.3696836233139038,
+                "frame_or_window_span": "t1.562500s_frame37",
+                "index": 2,
+                "raw_score": 1.3696836233139038
+              },
+              {
+                "ai_positive_score": 2.0436201095581055,
+                "frame_or_window_span": "t2.187500s_frame52",
+                "index": 3,
+                "raw_score": 2.0436201095581055
+              },
+              {
+                "ai_positive_score": 1.6804943084716797,
+                "frame_or_window_span": "t2.812500s_frame67",
+                "index": 4,
+                "raw_score": 1.6804943084716797
+              },
+              {
+                "ai_positive_score": 1.994227409362793,
+                "frame_or_window_span": "t3.437500s_frame82",
+                "index": 5,
+                "raw_score": 1.994227409362793
+              },
+              {
+                "ai_positive_score": 1.7250382900238037,
+                "frame_or_window_span": "t4.062500s_frame97",
+                "index": 6,
+                "raw_score": 1.7250382900238037
+              },
+              {
+                "ai_positive_score": 1.7538855075836182,
+                "frame_or_window_span": "t4.687500s_frame112",
+                "index": 7,
+                "raw_score": 1.7538855075836182
+              }
+            ],
+            "video_score": 1.7166047543287277
+          },
+          {
+            "candidate_id": "CAND_CLIPDET_LATENT10K_PLUS",
+            "device": "cuda:0",
+            "error_code": null,
+            "error_detail": null,
+            "metadata": {
+              "backbone_revisions": {
+                "laion/CLIP-ViT-L-14-CommonPool.XL-s13B-b90K": "d979a50bf428edbb14b32c4dce7da2d49f7f46ed"
+              },
+              "candidate_id": "CAND_CLIPDET_LATENT10K_PLUS",
+              "code_commit": "c76ef7f5e158c5aba9e55b8b94ab0079720d281e",
+              "decode_backend": "ffmpeg_lossless_png_rgb24",
+              "duration_s": 20.0,
+              "frame_indices": [
+                37,
+                112,
+                187,
+                262,
+                337,
+                412,
+                487,
+                562
+              ],
+              "frame_policy": "DETERMINISTIC_UNIFORM_8_PNG",
+              "frame_times_s": [
+                1.233333,
+                3.733333,
+                6.233333,
+                8.733333,
+                11.233333,
+                13.733333,
+                16.233333,
+                18.733333
+              ],
+              "frame_timestamps_s": [
+                1.25,
+                3.75,
+                6.25,
+                8.75,
+                11.25,
+                13.75,
+                16.25,
+                18.75
+              ],
+              "frames_decoded": 600,
+              "library_versions": {
+                "albumentations": "2.0.8",
+                "open_clip_torch": "4.2.2",
+                "timm": "1.0.31",
+                "torch": "2.13.0+cu126",
+                "torchvision": "0.28.0+cu126",
+                "transformers": "4.57.0"
+              },
+              "manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+              "mode": "UNIFORM_8",
+              "model_input_hw": [
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ]
+              ],
+              "network_isolated": true,
+              "packets": 600,
+              "preprocessing_params": {
+                "backbone_load": "upstream hf_hub_download replaced by a resolver returning only the sha256-verified local open_clip_pytorch_model.bin @ d979a50b",
+                "model": "upstream networks create_architecture('opencliplinearnext_clipL14commonpool') + load_weights(head weights.pth)",
+                "output_reduction": "upstream main.py: out[:, 0] (1 class), mean over spatial axes if any",
+                "source": "upstream main.py transform for patch_size 'Clip224', verbatim",
+                "transform": "Resize(224, BICUBIC) -> CenterCrop((224, 224)) -> make_normalize('clip')"
+              },
+              "video_score_aggregation": "mean(unit ai_positive_score) over the sampled frames",
+              "weights_sha256": {
+                "open_clip_pytorch_model.bin": "d7d0ab41ad7025f048eab0b27bc5b9a2f4fa32601be9835bde8ae5daec9ea0d6",
+                "weights/clipdet_latent10k_plus/weights.pth": "1c9c9f48a47d975bde67e9924983aa4e4ccda96a15e7e983b6305f0c56d9ee18"
+              }
+            },
+            "peak_vram_mb": 1676.6,
+            "role": "SMOKE_3_REAL_CONTROL",
+            "runtime_s": 9.871,
+            "score_orientation": "AI_POSITIVE",
+            "sha256": "025161ab060309d1ed21a387fb955d5597c4012bd217a153714e2ec26456d3ab",
+            "status": "SUCCESS",
+            "unit_scores": [
+              {
+                "ai_positive_score": -0.914527416229248,
+                "frame_or_window_span": "t1.250000s_frame37",
+                "index": 0,
+                "raw_score": -0.914527416229248
+              },
+              {
+                "ai_positive_score": -0.9363820552825928,
+                "frame_or_window_span": "t3.750000s_frame112",
+                "index": 1,
+                "raw_score": -0.9363820552825928
+              },
+              {
+                "ai_positive_score": -0.7231884002685547,
+                "frame_or_window_span": "t6.250000s_frame187",
+                "index": 2,
+                "raw_score": -0.7231884002685547
+              },
+              {
+                "ai_positive_score": -1.0356085300445557,
+                "frame_or_window_span": "t8.750000s_frame262",
+                "index": 3,
+                "raw_score": -1.0356085300445557
+              },
+              {
+                "ai_positive_score": -0.6039999127388,
+                "frame_or_window_span": "t11.250000s_frame337",
+                "index": 4,
+                "raw_score": -0.6039999127388
+              },
+              {
+                "ai_positive_score": -0.7453891038894653,
+                "frame_or_window_span": "t13.750000s_frame412",
+                "index": 5,
+                "raw_score": -0.7453891038894653
+              },
+              {
+                "ai_positive_score": -1.2748342752456665,
+                "frame_or_window_span": "t16.250000s_frame487",
+                "index": 6,
+                "raw_score": -1.2748342752456665
+              },
+              {
+                "ai_positive_score": -1.0360369682312012,
+                "frame_or_window_span": "t18.750000s_frame562",
+                "index": 7,
+                "raw_score": -1.0360369682312012
+              }
+            ],
+            "video_score": -0.9087458327412605
+          }
+        ],
+        "2": [
+          {
+            "candidate_id": "CAND_CLIPDET_LATENT10K_PLUS",
+            "device": "cuda:0",
+            "error_code": null,
+            "error_detail": null,
+            "metadata": {
+              "backbone_revisions": {
+                "laion/CLIP-ViT-L-14-CommonPool.XL-s13B-b90K": "d979a50bf428edbb14b32c4dce7da2d49f7f46ed"
+              },
+              "candidate_id": "CAND_CLIPDET_LATENT10K_PLUS",
+              "code_commit": "c76ef7f5e158c5aba9e55b8b94ab0079720d281e",
+              "decode_backend": "ffmpeg_lossless_png_rgb24",
+              "duration_s": 5.041667,
+              "frame_indices": [
+                7,
+                22,
+                37,
+                52,
+                68,
+                83,
+                98,
+                113
+              ],
+              "frame_policy": "DETERMINISTIC_UNIFORM_8_PNG",
+              "frame_times_s": [
+                0.291667,
+                0.916667,
+                1.541667,
+                2.166667,
+                2.833333,
+                3.458333,
+                4.083333,
+                4.708333
+              ],
+              "frame_timestamps_s": [
+                0.315104,
+                0.945313,
+                1.575521,
+                2.205729,
+                2.835938,
+                3.466146,
+                4.096354,
+                4.726563
+              ],
+              "frames_decoded": 121,
+              "library_versions": {
+                "albumentations": "2.0.8",
+                "open_clip_torch": "4.2.2",
+                "timm": "1.0.31",
+                "torch": "2.13.0+cu126",
+                "torchvision": "0.28.0+cu126",
+                "transformers": "4.57.0"
+              },
+              "manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+              "mode": "UNIFORM_8",
+              "model_input_hw": [
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ]
+              ],
+              "network_isolated": true,
+              "packets": 121,
+              "preprocessing_params": {
+                "backbone_load": "upstream hf_hub_download replaced by a resolver returning only the sha256-verified local open_clip_pytorch_model.bin @ d979a50b",
+                "model": "upstream networks create_architecture('opencliplinearnext_clipL14commonpool') + load_weights(head weights.pth)",
+                "output_reduction": "upstream main.py: out[:, 0] (1 class), mean over spatial axes if any",
+                "source": "upstream main.py transform for patch_size 'Clip224', verbatim",
+                "transform": "Resize(224, BICUBIC) -> CenterCrop((224, 224)) -> make_normalize('clip')"
+              },
+              "video_score_aggregation": "mean(unit ai_positive_score) over the sampled frames",
+              "weights_sha256": {
+                "open_clip_pytorch_model.bin": "d7d0ab41ad7025f048eab0b27bc5b9a2f4fa32601be9835bde8ae5daec9ea0d6",
+                "weights/clipdet_latent10k_plus/weights.pth": "1c9c9f48a47d975bde67e9924983aa4e4ccda96a15e7e983b6305f0c56d9ee18"
+              }
+            },
+            "peak_vram_mb": 1676.6,
+            "role": "SMOKE_1_AI_FACE_PRESENT",
+            "runtime_s": 1.998,
+            "score_orientation": "AI_POSITIVE",
+            "sha256": "02c540565af3df68b3291740d1ff02fa681f08480aac5d2e1463cd23b5936e18",
+            "status": "SUCCESS",
+            "unit_scores": [
+              {
+                "ai_positive_score": 0.6132522821426392,
+                "frame_or_window_span": "t0.315104s_frame7",
+                "index": 0,
+                "raw_score": 0.6132522821426392
+              },
+              {
+                "ai_positive_score": 0.25048699975013733,
+                "frame_or_window_span": "t0.945313s_frame22",
+                "index": 1,
+                "raw_score": 0.25048699975013733
+              },
+              {
+                "ai_positive_score": 0.6580997705459595,
+                "frame_or_window_span": "t1.575521s_frame37",
+                "index": 2,
+                "raw_score": 0.6580997705459595
+              },
+              {
+                "ai_positive_score": 0.15065059065818787,
+                "frame_or_window_span": "t2.205729s_frame52",
+                "index": 3,
+                "raw_score": 0.15065059065818787
+              },
+              {
+                "ai_positive_score": 0.26337960362434387,
+                "frame_or_window_span": "t2.835938s_frame68",
+                "index": 4,
+                "raw_score": 0.26337960362434387
+              },
+              {
+                "ai_positive_score": 0.5667576789855957,
+                "frame_or_window_span": "t3.466146s_frame83",
+                "index": 5,
+                "raw_score": 0.5667576789855957
+              },
+              {
+                "ai_positive_score": 1.1721488237380981,
+                "frame_or_window_span": "t4.096354s_frame98",
+                "index": 6,
+                "raw_score": 1.1721488237380981
+              },
+              {
+                "ai_positive_score": 0.2626512944698334,
+                "frame_or_window_span": "t4.726563s_frame113",
+                "index": 7,
+                "raw_score": 0.2626512944698334
+              }
+            ],
+            "video_score": 0.49217838048934937
+          },
+          {
+            "candidate_id": "CAND_CLIPDET_LATENT10K_PLUS",
+            "device": "cuda:0",
+            "error_code": null,
+            "error_detail": null,
+            "metadata": {
+              "backbone_revisions": {
+                "laion/CLIP-ViT-L-14-CommonPool.XL-s13B-b90K": "d979a50bf428edbb14b32c4dce7da2d49f7f46ed"
+              },
+              "candidate_id": "CAND_CLIPDET_LATENT10K_PLUS",
+              "code_commit": "c76ef7f5e158c5aba9e55b8b94ab0079720d281e",
+              "decode_backend": "ffmpeg_lossless_png_rgb24",
+              "duration_s": 5.0,
+              "frame_indices": [
+                7,
+                22,
+                37,
+                52,
+                67,
+                82,
+                97,
+                112
+              ],
+              "frame_policy": "DETERMINISTIC_UNIFORM_8_PNG",
+              "frame_times_s": [
+                0.291667,
+                0.916667,
+                1.541667,
+                2.166667,
+                2.791667,
+                3.416667,
+                4.041667,
+                4.666667
+              ],
+              "frame_timestamps_s": [
+                0.3125,
+                0.9375,
+                1.5625,
+                2.1875,
+                2.8125,
+                3.4375,
+                4.0625,
+                4.6875
+              ],
+              "frames_decoded": 120,
+              "library_versions": {
+                "albumentations": "2.0.8",
+                "open_clip_torch": "4.2.2",
+                "timm": "1.0.31",
+                "torch": "2.13.0+cu126",
+                "torchvision": "0.28.0+cu126",
+                "transformers": "4.57.0"
+              },
+              "manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+              "mode": "UNIFORM_8",
+              "model_input_hw": [
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ]
+              ],
+              "network_isolated": true,
+              "packets": 120,
+              "preprocessing_params": {
+                "backbone_load": "upstream hf_hub_download replaced by a resolver returning only the sha256-verified local open_clip_pytorch_model.bin @ d979a50b",
+                "model": "upstream networks create_architecture('opencliplinearnext_clipL14commonpool') + load_weights(head weights.pth)",
+                "output_reduction": "upstream main.py: out[:, 0] (1 class), mean over spatial axes if any",
+                "source": "upstream main.py transform for patch_size 'Clip224', verbatim",
+                "transform": "Resize(224, BICUBIC) -> CenterCrop((224, 224)) -> make_normalize('clip')"
+              },
+              "video_score_aggregation": "mean(unit ai_positive_score) over the sampled frames",
+              "weights_sha256": {
+                "open_clip_pytorch_model.bin": "d7d0ab41ad7025f048eab0b27bc5b9a2f4fa32601be9835bde8ae5daec9ea0d6",
+                "weights/clipdet_latent10k_plus/weights.pth": "1c9c9f48a47d975bde67e9924983aa4e4ccda96a15e7e983b6305f0c56d9ee18"
+              }
+            },
+            "peak_vram_mb": 1676.6,
+            "role": "SMOKE_2_AI_FACELESS",
+            "runtime_s": 1.896,
+            "score_orientation": "AI_POSITIVE",
+            "sha256": "031b5af1fa4959a1337de9b6524c90d82ec1446fbc8ab7dcb4512e4cfd196fb0",
+            "status": "SUCCESS",
+            "unit_scores": [
+              {
+                "ai_positive_score": 1.4635791778564453,
+                "frame_or_window_span": "t0.312500s_frame7",
+                "index": 0,
+                "raw_score": 1.4635791778564453
+              },
+              {
+                "ai_positive_score": 1.7023096084594727,
+                "frame_or_window_span": "t0.937500s_frame22",
+                "index": 1,
+                "raw_score": 1.7023096084594727
+              },
+              {
+                "ai_positive_score": 1.3696836233139038,
+                "frame_or_window_span": "t1.562500s_frame37",
+                "index": 2,
+                "raw_score": 1.3696836233139038
+              },
+              {
+                "ai_positive_score": 2.0436201095581055,
+                "frame_or_window_span": "t2.187500s_frame52",
+                "index": 3,
+                "raw_score": 2.0436201095581055
+              },
+              {
+                "ai_positive_score": 1.6804943084716797,
+                "frame_or_window_span": "t2.812500s_frame67",
+                "index": 4,
+                "raw_score": 1.6804943084716797
+              },
+              {
+                "ai_positive_score": 1.994227409362793,
+                "frame_or_window_span": "t3.437500s_frame82",
+                "index": 5,
+                "raw_score": 1.994227409362793
+              },
+              {
+                "ai_positive_score": 1.7250382900238037,
+                "frame_or_window_span": "t4.062500s_frame97",
+                "index": 6,
+                "raw_score": 1.7250382900238037
+              },
+              {
+                "ai_positive_score": 1.7538855075836182,
+                "frame_or_window_span": "t4.687500s_frame112",
+                "index": 7,
+                "raw_score": 1.7538855075836182
+              }
+            ],
+            "video_score": 1.7166047543287277
+          },
+          {
+            "candidate_id": "CAND_CLIPDET_LATENT10K_PLUS",
+            "device": "cuda:0",
+            "error_code": null,
+            "error_detail": null,
+            "metadata": {
+              "backbone_revisions": {
+                "laion/CLIP-ViT-L-14-CommonPool.XL-s13B-b90K": "d979a50bf428edbb14b32c4dce7da2d49f7f46ed"
+              },
+              "candidate_id": "CAND_CLIPDET_LATENT10K_PLUS",
+              "code_commit": "c76ef7f5e158c5aba9e55b8b94ab0079720d281e",
+              "decode_backend": "ffmpeg_lossless_png_rgb24",
+              "duration_s": 20.0,
+              "frame_indices": [
+                37,
+                112,
+                187,
+                262,
+                337,
+                412,
+                487,
+                562
+              ],
+              "frame_policy": "DETERMINISTIC_UNIFORM_8_PNG",
+              "frame_times_s": [
+                1.233333,
+                3.733333,
+                6.233333,
+                8.733333,
+                11.233333,
+                13.733333,
+                16.233333,
+                18.733333
+              ],
+              "frame_timestamps_s": [
+                1.25,
+                3.75,
+                6.25,
+                8.75,
+                11.25,
+                13.75,
+                16.25,
+                18.75
+              ],
+              "frames_decoded": 600,
+              "library_versions": {
+                "albumentations": "2.0.8",
+                "open_clip_torch": "4.2.2",
+                "timm": "1.0.31",
+                "torch": "2.13.0+cu126",
+                "torchvision": "0.28.0+cu126",
+                "transformers": "4.57.0"
+              },
+              "manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+              "mode": "UNIFORM_8",
+              "model_input_hw": [
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ],
+                [
+                  224,
+                  224
+                ]
+              ],
+              "network_isolated": true,
+              "packets": 600,
+              "preprocessing_params": {
+                "backbone_load": "upstream hf_hub_download replaced by a resolver returning only the sha256-verified local open_clip_pytorch_model.bin @ d979a50b",
+                "model": "upstream networks create_architecture('opencliplinearnext_clipL14commonpool') + load_weights(head weights.pth)",
+                "output_reduction": "upstream main.py: out[:, 0] (1 class), mean over spatial axes if any",
+                "source": "upstream main.py transform for patch_size 'Clip224', verbatim",
+                "transform": "Resize(224, BICUBIC) -> CenterCrop((224, 224)) -> make_normalize('clip')"
+              },
+              "video_score_aggregation": "mean(unit ai_positive_score) over the sampled frames",
+              "weights_sha256": {
+                "open_clip_pytorch_model.bin": "d7d0ab41ad7025f048eab0b27bc5b9a2f4fa32601be9835bde8ae5daec9ea0d6",
+                "weights/clipdet_latent10k_plus/weights.pth": "1c9c9f48a47d975bde67e9924983aa4e4ccda96a15e7e983b6305f0c56d9ee18"
+              }
+            },
+            "peak_vram_mb": 1676.6,
+            "role": "SMOKE_3_REAL_CONTROL",
+            "runtime_s": 9.936,
+            "score_orientation": "AI_POSITIVE",
+            "sha256": "025161ab060309d1ed21a387fb955d5597c4012bd217a153714e2ec26456d3ab",
+            "status": "SUCCESS",
+            "unit_scores": [
+              {
+                "ai_positive_score": -0.914527416229248,
+                "frame_or_window_span": "t1.250000s_frame37",
+                "index": 0,
+                "raw_score": -0.914527416229248
+              },
+              {
+                "ai_positive_score": -0.9363820552825928,
+                "frame_or_window_span": "t3.750000s_frame112",
+                "index": 1,
+                "raw_score": -0.9363820552825928
+              },
+              {
+                "ai_positive_score": -0.7231884002685547,
+                "frame_or_window_span": "t6.250000s_frame187",
+                "index": 2,
+                "raw_score": -0.7231884002685547
+              },
+              {
+                "ai_positive_score": -1.0356085300445557,
+                "frame_or_window_span": "t8.750000s_frame262",
+                "index": 3,
+                "raw_score": -1.0356085300445557
+              },
+              {
+                "ai_positive_score": -0.6039999127388,
+                "frame_or_window_span": "t11.250000s_frame337",
+                "index": 4,
+                "raw_score": -0.6039999127388
+              },
+              {
+                "ai_positive_score": -0.7453891038894653,
+                "frame_or_window_span": "t13.750000s_frame412",
+                "index": 5,
+                "raw_score": -0.7453891038894653
+              },
+              {
+                "ai_positive_score": -1.2748342752456665,
+                "frame_or_window_span": "t16.250000s_frame487",
+                "index": 6,
+                "raw_score": -1.2748342752456665
+              },
+              {
+                "ai_positive_score": -1.0360369682312012,
+                "frame_or_window_span": "t18.750000s_frame562",
+                "index": 7,
+                "raw_score": -1.0360369682312012
+              }
+            ],
+            "video_score": -0.9087458327412605
+          }
+        ]
+      },
+      "smoke_gate_passed": true,
+      "vram_limit_mb": 5500.0
+    },
+    "CAND_CORVI2023_RES50NODOWN": {
+      "budget_projection": {
+        "basis": "CPU runtime scales with native frame pixels: s per megapixel-frame from smoke x 8 frames x each DEV clip's ffprobe resolution",
+        "dev_clips_with_resolution": 155,
+        "mean_runtime_s_per_clip": 209.021,
+        "model_load_s": 0.918,
+        "projected_dev_155_hours": 10.21,
+        "s_per_megapixel_frame": 20.012,
+        "smoke_success_clips": 3
+      },
+      "candidate_id": "CAND_CORVI2023_RES50NODOWN",
+      "census_all_executions": {
+        "failed_count": 0,
+        "not_applicable_count": 0,
+        "not_runnable_count": 0,
+        "success_count": 4
+      },
+      "census_run_1": {
+        "failed_count": 0,
+        "not_applicable_count": 0,
+        "not_runnable_count": 0,
+        "success_count": 3
+      },
+      "detector_family": "SPATIAL_FREQUENCY_DIFFUSION",
+      "determinism": {
+        "all_identical": true,
+        "clips_compared": 1,
+        "rows": [
+          {
+            "identical": true,
+            "max_abs_diff": 0.0,
+            "role": "SMOKE_1_AI_FACE_PRESENT",
+            "sha256": "02c540565af3df68b3291740d1ff02fa681f08480aac5d2e1463cd23b5936e18",
+            "status_run_1": "SUCCESS",
+            "status_run_2": "SUCCESS"
+          }
+        ]
+      },
+      "device": "cpu",
+      "docker_command_prefix": {
+        "1": "docker run --rm --network none --name r19t2-cand-corvi2023-res50nodown-run1 -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e PYTHONDONTWRITEBYTECODE=1 -e CUBLAS_WORKSPACE_CONFIG=:4096:8 -e PYTHONHASHSEED=0 -e NO_ALBUMENTATIONS_UPDATE=1 -e HF_HOME=/tmp/hf -e TORCH_HOME=/tmp/torch -e XDG_CACHE_HOME=/tmp/xdg -e R19_CACHE=/r19_cache -e R19_CORPUS=/r19_corpus -v /home/adentechio/deepguard-corpus:/r19_corpus:ro -v /home/adentechio/deepguard-r19-cache:/r19_cache:ro -v /home/adentechio/deepguard:/workspace:ro -w /workspace --entrypoint python deepguard-r19-eval:local ...",
+        "2": "docker run --rm --network none --name r19t2-cand-corvi2023-res50nodown-run2 -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e PYTHONDONTWRITEBYTECODE=1 -e CUBLAS_WORKSPACE_CONFIG=:4096:8 -e PYTHONHASHSEED=0 -e NO_ALBUMENTATIONS_UPDATE=1 -e HF_HOME=/tmp/hf -e TORCH_HOME=/tmp/torch -e XDG_CACHE_HOME=/tmp/xdg -e R19_CACHE=/r19_cache -e R19_CORPUS=/r19_corpus -v /home/adentechio/deepguard-corpus:/r19_corpus:ro -v /home/adentechio/deepguard-r19-cache:/r19_cache:ro -v /home/adentechio/deepguard:/workspace:ro -w /workspace --entrypoint python deepguard-r19-eval:local ..."
+      },
+      "eligible_for_t3": true,
+      "gates": {
+        "G_T2_1_pins_seal_protocol": true,
+        "G_T2_2_network_isolation": true,
+        "G_T2_3_status_and_t3_eligibility": true,
+        "G_T2_4_repeat_run_determinism": true,
+        "G_T2_5_hardware": true
+      },
+      "isolation": [
+        {
+          "HF_HUB_OFFLINE": "1",
+          "TRANSFORMERS_OFFLINE": "1",
+          "interfaces": [
+            "lo"
+          ],
+          "network_isolated": true,
+          "outbound_connect": "ENETUNREACH"
+        },
+        {
+          "HF_HUB_OFFLINE": "1",
+          "TRANSFORMERS_OFFLINE": "1",
+          "interfaces": [
+            "lo"
+          ],
+          "network_isolated": true,
+          "outbound_connect": "ENETUNREACH"
+        }
+      ],
+      "model_load_s": {
+        "1": 0.918,
+        "2": 1.214
+      },
+      "peak_vram_mb": null,
+      "run_plan": {
+        "1": [
+          "SMOKE_1_AI_FACE_PRESENT",
+          "SMOKE_2_AI_FACELESS",
+          "SMOKE_3_REAL_CONTROL"
+        ],
+        "2": [
+          "SMOKE_1_AI_FACE_PRESENT"
+        ]
+      },
+      "runs": {
+        "1": [
+          {
+            "candidate_id": "CAND_CORVI2023_RES50NODOWN",
+            "device": "cpu",
+            "error_code": null,
+            "error_detail": null,
+            "metadata": {
+              "backbone_revisions": {},
+              "candidate_id": "CAND_CORVI2023_RES50NODOWN",
+              "code_commit": "c76ef7f5e158c5aba9e55b8b94ab0079720d281e",
+              "decode_backend": "ffmpeg_lossless_png_rgb24",
+              "duration_s": 5.041667,
+              "frame_indices": [
+                7,
+                22,
+                37,
+                52,
+                68,
+                83,
+                98,
+                113
+              ],
+              "frame_policy": "DETERMINISTIC_UNIFORM_8_PNG",
+              "frame_times_s": [
+                0.291667,
+                0.916667,
+                1.541667,
+                2.166667,
+                2.833333,
+                3.458333,
+                4.083333,
+                4.708333
+              ],
+              "frame_timestamps_s": [
+                0.315104,
+                0.945313,
+                1.575521,
+                2.205729,
+                2.835938,
+                3.466146,
+                4.096354,
+                4.726563
+              ],
+              "frames_decoded": 121,
+              "library_versions": {
+                "albumentations": "2.0.8",
+                "open_clip_torch": "4.2.2",
+                "timm": "1.0.31",
+                "torch": "2.13.0+cu126",
+                "torchvision": "0.28.0+cu126",
+                "transformers": "4.57.0"
+              },
+              "manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+              "mode": "UNIFORM_8",
+              "model_input_hw": [
+                [
+                  720,
+                  1280
+                ],
+                [
+                  720,
+                  1280
+                ],
+                [
+                  720,
+                  1280
+                ],
+                [
+                  720,
+                  1280
+                ],
+                [
+                  720,
+                  1280
+                ],
+                [
+                  720,
+                  1280
+                ],
+                [
+                  720,
+                  1280
+                ],
+                [
+                  720,
+                  1280
+                ]
+              ],
+              "network_isolated": true,
+              "packets": 121,
+              "preprocessing_params": {
+                "model": "upstream networks create_architecture('res50nodown') + load_weights",
+                "output_reduction": "upstream main.py: out[:, 0], mean over spatial axes",
+                "source": "upstream main.py transform for patch_size null, verbatim",
+                "transform": "make_normalize('resnet') only: native resolution, no resize, no crop, no tiling"
+              },
+              "video_score_aggregation": "mean(unit ai_positive_score) over the sampled frames",
+              "weights_sha256": {
+                "weights/Corvi2023/weights.pth": "0168451e84a2a35d0b141ad4f2e361a74efdd06eb8d11434087f8a0bb6e3abad"
+              }
+            },
+            "peak_vram_mb": null,
+            "role": "SMOKE_1_AI_FACE_PRESENT",
+            "runtime_s": 146.18,
+            "score_orientation": "AI_POSITIVE",
+            "sha256": "02c540565af3df68b3291740d1ff02fa681f08480aac5d2e1463cd23b5936e18",
+            "status": "SUCCESS",
+            "unit_scores": [
+              {
+                "ai_positive_score": -5.066059589385986,
+                "frame_or_window_span": "t0.315104s_frame7",
+                "index": 0,
+                "raw_score": -5.066059589385986
+              },
+              {
+                "ai_positive_score": -5.38309383392334,
+                "frame_or_window_span": "t0.945313s_frame22",
+                "index": 1,
+                "raw_score": -5.38309383392334
+              },
+              {
+                "ai_positive_score": -4.456430435180664,
+                "frame_or_window_span": "t1.575521s_frame37",
+                "index": 2,
+                "raw_score": -4.456430435180664
+              },
+              {
+                "ai_positive_score": -4.349697589874268,
+                "frame_or_window_span": "t2.205729s_frame52",
+                "index": 3,
+                "raw_score": -4.349697589874268
+              },
+              {
+                "ai_positive_score": -4.453381538391113,
+                "frame_or_window_span": "t2.835938s_frame68",
+                "index": 4,
+                "raw_score": -4.453381538391113
+              },
+              {
+                "ai_positive_score": -4.364818572998047,
+                "frame_or_window_span": "t3.466146s_frame83",
+                "index": 5,
+                "raw_score": -4.364818572998047
+              },
+              {
+                "ai_positive_score": -3.7744626998901367,
+                "frame_or_window_span": "t4.096354s_frame98",
+                "index": 6,
+                "raw_score": -3.7744626998901367
+              },
+              {
+                "ai_positive_score": -4.028890132904053,
+                "frame_or_window_span": "t4.726563s_frame113",
+                "index": 7,
+                "raw_score": -4.028890132904053
+              }
+            ],
+            "video_score": -4.484604299068451
+          },
+          {
+            "candidate_id": "CAND_CORVI2023_RES50NODOWN",
+            "device": "cpu",
+            "error_code": null,
+            "error_detail": null,
+            "metadata": {
+              "backbone_revisions": {},
+              "candidate_id": "CAND_CORVI2023_RES50NODOWN",
+              "code_commit": "c76ef7f5e158c5aba9e55b8b94ab0079720d281e",
+              "decode_backend": "ffmpeg_lossless_png_rgb24",
+              "duration_s": 5.0,
+              "frame_indices": [
+                7,
+                22,
+                37,
+                52,
+                67,
+                82,
+                97,
+                112
+              ],
+              "frame_policy": "DETERMINISTIC_UNIFORM_8_PNG",
+              "frame_times_s": [
+                0.291667,
+                0.916667,
+                1.541667,
+                2.166667,
+                2.791667,
+                3.416667,
+                4.041667,
+                4.666667
+              ],
+              "frame_timestamps_s": [
+                0.3125,
+                0.9375,
+                1.5625,
+                2.1875,
+                2.8125,
+                3.4375,
+                4.0625,
+                4.6875
+              ],
+              "frames_decoded": 120,
+              "library_versions": {
+                "albumentations": "2.0.8",
+                "open_clip_torch": "4.2.2",
+                "timm": "1.0.31",
+                "torch": "2.13.0+cu126",
+                "torchvision": "0.28.0+cu126",
+                "transformers": "4.57.0"
+              },
+              "manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+              "mode": "UNIFORM_8",
+              "model_input_hw": [
+                [
+                  720,
+                  1280
+                ],
+                [
+                  720,
+                  1280
+                ],
+                [
+                  720,
+                  1280
+                ],
+                [
+                  720,
+                  1280
+                ],
+                [
+                  720,
+                  1280
+                ],
+                [
+                  720,
+                  1280
+                ],
+                [
+                  720,
+                  1280
+                ],
+                [
+                  720,
+                  1280
+                ]
+              ],
+              "network_isolated": true,
+              "packets": 120,
+              "preprocessing_params": {
+                "model": "upstream networks create_architecture('res50nodown') + load_weights",
+                "output_reduction": "upstream main.py: out[:, 0], mean over spatial axes",
+                "source": "upstream main.py transform for patch_size null, verbatim",
+                "transform": "make_normalize('resnet') only: native resolution, no resize, no crop, no tiling"
+              },
+              "video_score_aggregation": "mean(unit ai_positive_score) over the sampled frames",
+              "weights_sha256": {
+                "weights/Corvi2023/weights.pth": "0168451e84a2a35d0b141ad4f2e361a74efdd06eb8d11434087f8a0bb6e3abad"
+              }
+            },
+            "peak_vram_mb": null,
+            "role": "SMOKE_2_AI_FACELESS",
+            "runtime_s": 144.966,
+            "score_orientation": "AI_POSITIVE",
+            "sha256": "031b5af1fa4959a1337de9b6524c90d82ec1446fbc8ab7dcb4512e4cfd196fb0",
+            "status": "SUCCESS",
+            "unit_scores": [
+              {
+                "ai_positive_score": -0.4467940330505371,
+                "frame_or_window_span": "t0.312500s_frame7",
+                "index": 0,
+                "raw_score": -0.4467940330505371
+              },
+              {
+                "ai_positive_score": -0.46727120876312256,
+                "frame_or_window_span": "t0.937500s_frame22",
+                "index": 1,
+                "raw_score": -0.46727120876312256
+              },
+              {
+                "ai_positive_score": -0.021183904260396957,
+                "frame_or_window_span": "t1.562500s_frame37",
+                "index": 2,
+                "raw_score": -0.021183904260396957
+              },
+              {
+                "ai_positive_score": -0.23402966558933258,
+                "frame_or_window_span": "t2.187500s_frame52",
+                "index": 3,
+                "raw_score": -0.23402966558933258
+              },
+              {
+                "ai_positive_score": 0.16855332255363464,
+                "frame_or_window_span": "t2.812500s_frame67",
+                "index": 4,
+                "raw_score": 0.16855332255363464
+              },
+              {
+                "ai_positive_score": 0.4671613276004791,
+                "frame_or_window_span": "t3.437500s_frame82",
+                "index": 5,
+                "raw_score": 0.4671613276004791
+              },
+              {
+                "ai_positive_score": 0.5358328819274902,
+                "frame_or_window_span": "t4.062500s_frame97",
+                "index": 6,
+                "raw_score": 0.5358328819274902
+              },
+              {
+                "ai_positive_score": -0.8767316341400146,
+                "frame_or_window_span": "t4.687500s_frame112",
+                "index": 7,
+                "raw_score": -0.8767316341400146
+              }
+            ],
+            "video_score": -0.10930786421522498
+          },
+          {
+            "candidate_id": "CAND_CORVI2023_RES50NODOWN",
+            "device": "cpu",
+            "error_code": null,
+            "error_detail": null,
+            "metadata": {
+              "backbone_revisions": {},
+              "candidate_id": "CAND_CORVI2023_RES50NODOWN",
+              "code_commit": "c76ef7f5e158c5aba9e55b8b94ab0079720d281e",
+              "decode_backend": "ffmpeg_lossless_png_rgb24",
+              "duration_s": 20.0,
+              "frame_indices": [
+                37,
+                112,
+                187,
+                262,
+                337,
+                412,
+                487,
+                562
+              ],
+              "frame_policy": "DETERMINISTIC_UNIFORM_8_PNG",
+              "frame_times_s": [
+                1.233333,
+                3.733333,
+                6.233333,
+                8.733333,
+                11.233333,
+                13.733333,
+                16.233333,
+                18.733333
+              ],
+              "frame_timestamps_s": [
+                1.25,
+                3.75,
+                6.25,
+                8.75,
+                11.25,
+                13.75,
+                16.25,
+                18.75
+              ],
+              "frames_decoded": 600,
+              "library_versions": {
+                "albumentations": "2.0.8",
+                "open_clip_torch": "4.2.2",
+                "timm": "1.0.31",
+                "torch": "2.13.0+cu126",
+                "torchvision": "0.28.0+cu126",
+                "transformers": "4.57.0"
+              },
+              "manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+              "mode": "UNIFORM_8",
+              "model_input_hw": [
+                [
+                  1080,
+                  1920
+                ],
+                [
+                  1080,
+                  1920
+                ],
+                [
+                  1080,
+                  1920
+                ],
+                [
+                  1080,
+                  1920
+                ],
+                [
+                  1080,
+                  1920
+                ],
+                [
+                  1080,
+                  1920
+                ],
+                [
+                  1080,
+                  1920
+                ],
+                [
+                  1080,
+                  1920
+                ]
+              ],
+              "network_isolated": true,
+              "packets": 600,
+              "preprocessing_params": {
+                "model": "upstream networks create_architecture('res50nodown') + load_weights",
+                "output_reduction": "upstream main.py: out[:, 0], mean over spatial axes",
+                "source": "upstream main.py transform for patch_size null, verbatim",
+                "transform": "make_normalize('resnet') only: native resolution, no resize, no crop, no tiling"
+              },
+              "video_score_aggregation": "mean(unit ai_positive_score) over the sampled frames",
+              "weights_sha256": {
+                "weights/Corvi2023/weights.pth": "0168451e84a2a35d0b141ad4f2e361a74efdd06eb8d11434087f8a0bb6e3abad"
+              }
+            },
+            "peak_vram_mb": null,
+            "role": "SMOKE_3_REAL_CONTROL",
+            "runtime_s": 335.916,
+            "score_orientation": "AI_POSITIVE",
+            "sha256": "025161ab060309d1ed21a387fb955d5597c4012bd217a153714e2ec26456d3ab",
+            "status": "SUCCESS",
+            "unit_scores": [
+              {
+                "ai_positive_score": -16.088953018188477,
+                "frame_or_window_span": "t1.250000s_frame37",
+                "index": 0,
+                "raw_score": -16.088953018188477
+              },
+              {
+                "ai_positive_score": -16.15856170654297,
+                "frame_or_window_span": "t3.750000s_frame112",
+                "index": 1,
+                "raw_score": -16.15856170654297
+              },
+              {
+                "ai_positive_score": -16.360734939575195,
+                "frame_or_window_span": "t6.250000s_frame187",
+                "index": 2,
+                "raw_score": -16.360734939575195
+              },
+              {
+                "ai_positive_score": -16.159881591796875,
+                "frame_or_window_span": "t8.750000s_frame262",
+                "index": 3,
+                "raw_score": -16.159881591796875
+              },
+              {
+                "ai_positive_score": -16.074522018432617,
+                "frame_or_window_span": "t11.250000s_frame337",
+                "index": 4,
+                "raw_score": -16.074522018432617
+              },
+              {
+                "ai_positive_score": -16.04428482055664,
+                "frame_or_window_span": "t13.750000s_frame412",
+                "index": 5,
+                "raw_score": -16.04428482055664
+              },
+              {
+                "ai_positive_score": -15.892248153686523,
+                "frame_or_window_span": "t16.250000s_frame487",
+                "index": 6,
+                "raw_score": -15.892248153686523
+              },
+              {
+                "ai_positive_score": -15.818679809570312,
+                "frame_or_window_span": "t18.750000s_frame562",
+                "index": 7,
+                "raw_score": -15.818679809570312
+              }
+            ],
+            "video_score": -16.0747332572937
+          }
+        ],
+        "2": [
+          {
+            "candidate_id": "CAND_CORVI2023_RES50NODOWN",
+            "device": "cpu",
+            "error_code": null,
+            "error_detail": null,
+            "metadata": {
+              "backbone_revisions": {},
+              "candidate_id": "CAND_CORVI2023_RES50NODOWN",
+              "code_commit": "c76ef7f5e158c5aba9e55b8b94ab0079720d281e",
+              "decode_backend": "ffmpeg_lossless_png_rgb24",
+              "duration_s": 5.041667,
+              "frame_indices": [
+                7,
+                22,
+                37,
+                52,
+                68,
+                83,
+                98,
+                113
+              ],
+              "frame_policy": "DETERMINISTIC_UNIFORM_8_PNG",
+              "frame_times_s": [
+                0.291667,
+                0.916667,
+                1.541667,
+                2.166667,
+                2.833333,
+                3.458333,
+                4.083333,
+                4.708333
+              ],
+              "frame_timestamps_s": [
+                0.315104,
+                0.945313,
+                1.575521,
+                2.205729,
+                2.835938,
+                3.466146,
+                4.096354,
+                4.726563
+              ],
+              "frames_decoded": 121,
+              "library_versions": {
+                "albumentations": "2.0.8",
+                "open_clip_torch": "4.2.2",
+                "timm": "1.0.31",
+                "torch": "2.13.0+cu126",
+                "torchvision": "0.28.0+cu126",
+                "transformers": "4.57.0"
+              },
+              "manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+              "mode": "UNIFORM_8",
+              "model_input_hw": [
+                [
+                  720,
+                  1280
+                ],
+                [
+                  720,
+                  1280
+                ],
+                [
+                  720,
+                  1280
+                ],
+                [
+                  720,
+                  1280
+                ],
+                [
+                  720,
+                  1280
+                ],
+                [
+                  720,
+                  1280
+                ],
+                [
+                  720,
+                  1280
+                ],
+                [
+                  720,
+                  1280
+                ]
+              ],
+              "network_isolated": true,
+              "packets": 121,
+              "preprocessing_params": {
+                "model": "upstream networks create_architecture('res50nodown') + load_weights",
+                "output_reduction": "upstream main.py: out[:, 0], mean over spatial axes",
+                "source": "upstream main.py transform for patch_size null, verbatim",
+                "transform": "make_normalize('resnet') only: native resolution, no resize, no crop, no tiling"
+              },
+              "video_score_aggregation": "mean(unit ai_positive_score) over the sampled frames",
+              "weights_sha256": {
+                "weights/Corvi2023/weights.pth": "0168451e84a2a35d0b141ad4f2e361a74efdd06eb8d11434087f8a0bb6e3abad"
+              }
+            },
+            "peak_vram_mb": null,
+            "role": "SMOKE_1_AI_FACE_PRESENT",
+            "runtime_s": 148.785,
+            "score_orientation": "AI_POSITIVE",
+            "sha256": "02c540565af3df68b3291740d1ff02fa681f08480aac5d2e1463cd23b5936e18",
+            "status": "SUCCESS",
+            "unit_scores": [
+              {
+                "ai_positive_score": -5.066059589385986,
+                "frame_or_window_span": "t0.315104s_frame7",
+                "index": 0,
+                "raw_score": -5.066059589385986
+              },
+              {
+                "ai_positive_score": -5.38309383392334,
+                "frame_or_window_span": "t0.945313s_frame22",
+                "index": 1,
+                "raw_score": -5.38309383392334
+              },
+              {
+                "ai_positive_score": -4.456430435180664,
+                "frame_or_window_span": "t1.575521s_frame37",
+                "index": 2,
+                "raw_score": -4.456430435180664
+              },
+              {
+                "ai_positive_score": -4.349697589874268,
+                "frame_or_window_span": "t2.205729s_frame52",
+                "index": 3,
+                "raw_score": -4.349697589874268
+              },
+              {
+                "ai_positive_score": -4.453381538391113,
+                "frame_or_window_span": "t2.835938s_frame68",
+                "index": 4,
+                "raw_score": -4.453381538391113
+              },
+              {
+                "ai_positive_score": -4.364818572998047,
+                "frame_or_window_span": "t3.466146s_frame83",
+                "index": 5,
+                "raw_score": -4.364818572998047
+              },
+              {
+                "ai_positive_score": -3.7744626998901367,
+                "frame_or_window_span": "t4.096354s_frame98",
+                "index": 6,
+                "raw_score": -3.7744626998901367
+              },
+              {
+                "ai_positive_score": -4.028890132904053,
+                "frame_or_window_span": "t4.726563s_frame113",
+                "index": 7,
+                "raw_score": -4.028890132904053
+              }
+            ],
+            "video_score": -4.484604299068451
+          }
+        ]
+      },
+      "smoke_gate_passed": true,
+      "vram_limit_mb": null
+    },
+    "CAND_D3_XCLIP16": {
+      "budget_projection": {
+        "basis": "mean smoke runtime per clip x 155 DEV clips (+ one model load)",
+        "mean_runtime_s_per_clip": 1.517,
+        "model_load_s": 4.039,
+        "projected_dev_155_hours": 0.07,
+        "smoke_success_clips": 3
+      },
+      "candidate_id": "CAND_D3_XCLIP16",
+      "census_all_executions": {
+        "failed_count": 0,
+        "not_applicable_count": 0,
+        "not_runnable_count": 0,
+        "success_count": 6
+      },
+      "census_run_1": {
+        "failed_count": 0,
+        "not_applicable_count": 0,
+        "not_runnable_count": 0,
+        "success_count": 3
+      },
+      "detector_family": "TEMPORAL_CONSISTENCY_MOTION",
+      "determinism": {
+        "all_identical": true,
+        "clips_compared": 3,
+        "rows": [
+          {
+            "identical": true,
+            "max_abs_diff": 0.0,
+            "role": "SMOKE_1_AI_FACE_PRESENT",
+            "sha256": "02c540565af3df68b3291740d1ff02fa681f08480aac5d2e1463cd23b5936e18",
+            "status_run_1": "SUCCESS",
+            "status_run_2": "SUCCESS"
+          },
+          {
+            "identical": true,
+            "max_abs_diff": 0.0,
+            "role": "SMOKE_2_AI_FACELESS",
+            "sha256": "031b5af1fa4959a1337de9b6524c90d82ec1446fbc8ab7dcb4512e4cfd196fb0",
+            "status_run_1": "SUCCESS",
+            "status_run_2": "SUCCESS"
+          },
+          {
+            "identical": true,
+            "max_abs_diff": 0.0,
+            "role": "SMOKE_3_REAL_CONTROL",
+            "sha256": "025161ab060309d1ed21a387fb955d5597c4012bd217a153714e2ec26456d3ab",
+            "status_run_1": "SUCCESS",
+            "status_run_2": "SUCCESS"
+          }
+        ]
+      },
+      "device": "cuda:0",
+      "docker_command_prefix": {
+        "1": "docker run --rm --network none --name r19t2-cand-d3-xclip16-run1 --gpus all -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e PYTHONDONTWRITEBYTECODE=1 -e CUBLAS_WORKSPACE_CONFIG=:4096:8 -e PYTHONHASHSEED=0 -e NO_ALBUMENTATIONS_UPDATE=1 -e HF_HOME=/tmp/hf -e TORCH_HOME=/tmp/torch -e XDG_CACHE_HOME=/tmp/xdg -e R19_CACHE=/r19_cache -e R19_CORPUS=/r19_corpus -v /home/adentechio/deepguard-corpus:/r19_corpus:ro -v /home/adentechio/deepguard-r19-cache:/r19_cache:ro -v /home/adentechio/deepguard:/workspace:ro -w /workspace --entrypoint python deepguard-r19-eval:local ...",
+        "2": "docker run --rm --network none --name r19t2-cand-d3-xclip16-run2 --gpus all -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e PYTHONDONTWRITEBYTECODE=1 -e CUBLAS_WORKSPACE_CONFIG=:4096:8 -e PYTHONHASHSEED=0 -e NO_ALBUMENTATIONS_UPDATE=1 -e HF_HOME=/tmp/hf -e TORCH_HOME=/tmp/torch -e XDG_CACHE_HOME=/tmp/xdg -e R19_CACHE=/r19_cache -e R19_CORPUS=/r19_corpus -v /home/adentechio/deepguard-corpus:/r19_corpus:ro -v /home/adentechio/deepguard-r19-cache:/r19_cache:ro -v /home/adentechio/deepguard:/workspace:ro -w /workspace --entrypoint python deepguard-r19-eval:local ..."
+      },
+      "eligible_for_t3": true,
+      "gates": {
+        "G_T2_1_pins_seal_protocol": true,
+        "G_T2_2_network_isolation": true,
+        "G_T2_3_status_and_t3_eligibility": true,
+        "G_T2_4_repeat_run_determinism": true,
+        "G_T2_5_hardware": true
+      },
+      "isolation": [
+        {
+          "HF_HUB_OFFLINE": "1",
+          "TRANSFORMERS_OFFLINE": "1",
+          "interfaces": [
+            "lo"
+          ],
+          "network_isolated": true,
+          "outbound_connect": "ENETUNREACH"
+        },
+        {
+          "HF_HUB_OFFLINE": "1",
+          "TRANSFORMERS_OFFLINE": "1",
+          "interfaces": [
+            "lo"
+          ],
+          "network_isolated": true,
+          "outbound_connect": "ENETUNREACH"
+        }
+      ],
+      "model_load_s": {
+        "1": 4.039,
+        "2": 4.14
+      },
+      "peak_vram_mb": 745.0,
+      "run_plan": {
+        "1": [
+          "SMOKE_1_AI_FACE_PRESENT",
+          "SMOKE_2_AI_FACELESS",
+          "SMOKE_3_REAL_CONTROL"
+        ],
+        "2": [
+          "SMOKE_1_AI_FACE_PRESENT",
+          "SMOKE_2_AI_FACELESS",
+          "SMOKE_3_REAL_CONTROL"
+        ]
+      },
+      "runs": {
+        "1": [
+          {
+            "candidate_id": "CAND_D3_XCLIP16",
+            "device": "cuda:0",
+            "error_code": null,
+            "error_detail": null,
+            "metadata": {
+              "backbone_revisions": {
+                "microsoft/xclip-base-patch16": "d6184e3fd8780d04c85d0f1eabe5f94bf44d98f6"
+              },
+              "candidate_id": "CAND_D3_XCLIP16",
+              "code_commit": "c798fbc57fe0c4198d63a73732c2c0f9e4b4816c",
+              "decode_backend": "ffmpeg_lossless_png_rgb24",
+              "duration_s": 5.041667,
+              "frame_indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "frame_policy": "DETERMINISTIC_FIXED_WINDOW_START0_3S_8FPS_MAX16_PNG",
+              "frame_timestamps_s": [
+                0.0,
+                0.125,
+                0.25,
+                0.375,
+                0.5,
+                0.625,
+                0.75,
+                0.875,
+                1.0,
+                1.125,
+                1.25,
+                1.375,
+                1.5,
+                1.625,
+                1.75,
+                1.875
+              ],
+              "frames_decoded_in_window": 24,
+              "library_versions": {
+                "albumentations": "2.0.8",
+                "open_clip_torch": "4.2.2",
+                "timm": "1.0.31",
+                "torch": "2.13.0+cu126",
+                "torchvision": "0.28.0+cu126",
+                "transformers": "4.57.0"
+              },
+              "manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+              "network_isolated": true,
+              "packets": 121,
+              "preprocessing_params": {
+                "center_crop": "crop_center_by_percentage(image, 0.1): 10% removed from each end of the longer axis",
+                "encoder_load": "XCLIPVisionModel.from_pretrained(<verified local snapshot d6184e3f>, local_files_only=True, dtype=float32) in place of upstream's unpinned from_pretrained('microsoft/xclip-base-patch16'), under upstream's transformers==4.57.0; NOT_RUNNABLE unless every vision_model.* tensor loads (0 missing / mismatched / unused)",
+                "image_load": "cv2.imread (BGR channel order, as upstream)",
+                "model": "upstream models/D3_model.py D3_model.forward verbatim, encoder_type XCLIP-16, loss_type l2: dis_1st = ||f_t - f_{t+1}||_2 of XCLIPVisionModel pooler_output, dis_2nd = dis_1st[1:] - dis_1st[:-1], dis_2nd_std = torch.std(dis_2nd)",
+                "normalize": {
+                  "max_pixel_value": 255.0,
+                  "mean": [
+                    0.485,
+                    0.456,
+                    0.406
+                  ],
+                  "std": [
+                    0.229,
+                    0.224,
+                    0.225
+                  ]
+                },
+                "resize": "albumentations.Resize(224, 224) (cv2 bilinear)",
+                "resize_hw": [
+                  224,
+                  224
+                ],
+                "source": "upstream data/datasets.py read_video + set_preprocessing(None, None), verbatim"
+              },
+              "video_score_aggregation": "identity_single_window",
+              "weights_sha256": {
+                "model.safetensors": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e"
+              }
+            },
+            "peak_vram_mb": 745.0,
+            "role": "SMOKE_1_AI_FACE_PRESENT",
+            "runtime_s": 1.481,
+            "score_orientation": "AI_POSITIVE",
+            "sha256": "02c540565af3df68b3291740d1ff02fa681f08480aac5d2e1463cd23b5936e18",
+            "status": "SUCCESS",
+            "unit_scores": [
+              {
+                "ai_positive_score": -1.6379395723342896,
+                "frame_or_window_span": "window_0.0s_3.0s_16frames",
+                "index": 0,
+                "raw_score": 1.6379395723342896
+              }
+            ],
+            "video_score": -1.6379395723342896
+          },
+          {
+            "candidate_id": "CAND_D3_XCLIP16",
+            "device": "cuda:0",
+            "error_code": null,
+            "error_detail": null,
+            "metadata": {
+              "backbone_revisions": {
+                "microsoft/xclip-base-patch16": "d6184e3fd8780d04c85d0f1eabe5f94bf44d98f6"
+              },
+              "candidate_id": "CAND_D3_XCLIP16",
+              "code_commit": "c798fbc57fe0c4198d63a73732c2c0f9e4b4816c",
+              "decode_backend": "ffmpeg_lossless_png_rgb24",
+              "duration_s": 5.0,
+              "frame_indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "frame_policy": "DETERMINISTIC_FIXED_WINDOW_START0_3S_8FPS_MAX16_PNG",
+              "frame_timestamps_s": [
+                0.0,
+                0.125,
+                0.25,
+                0.375,
+                0.5,
+                0.625,
+                0.75,
+                0.875,
+                1.0,
+                1.125,
+                1.25,
+                1.375,
+                1.5,
+                1.625,
+                1.75,
+                1.875
+              ],
+              "frames_decoded_in_window": 24,
+              "library_versions": {
+                "albumentations": "2.0.8",
+                "open_clip_torch": "4.2.2",
+                "timm": "1.0.31",
+                "torch": "2.13.0+cu126",
+                "torchvision": "0.28.0+cu126",
+                "transformers": "4.57.0"
+              },
+              "manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+              "network_isolated": true,
+              "packets": 120,
+              "preprocessing_params": {
+                "center_crop": "crop_center_by_percentage(image, 0.1): 10% removed from each end of the longer axis",
+                "encoder_load": "XCLIPVisionModel.from_pretrained(<verified local snapshot d6184e3f>, local_files_only=True, dtype=float32) in place of upstream's unpinned from_pretrained('microsoft/xclip-base-patch16'), under upstream's transformers==4.57.0; NOT_RUNNABLE unless every vision_model.* tensor loads (0 missing / mismatched / unused)",
+                "image_load": "cv2.imread (BGR channel order, as upstream)",
+                "model": "upstream models/D3_model.py D3_model.forward verbatim, encoder_type XCLIP-16, loss_type l2: dis_1st = ||f_t - f_{t+1}||_2 of XCLIPVisionModel pooler_output, dis_2nd = dis_1st[1:] - dis_1st[:-1], dis_2nd_std = torch.std(dis_2nd)",
+                "normalize": {
+                  "max_pixel_value": 255.0,
+                  "mean": [
+                    0.485,
+                    0.456,
+                    0.406
+                  ],
+                  "std": [
+                    0.229,
+                    0.224,
+                    0.225
+                  ]
+                },
+                "resize": "albumentations.Resize(224, 224) (cv2 bilinear)",
+                "resize_hw": [
+                  224,
+                  224
+                ],
+                "source": "upstream data/datasets.py read_video + set_preprocessing(None, None), verbatim"
+              },
+              "video_score_aggregation": "identity_single_window",
+              "weights_sha256": {
+                "model.safetensors": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e"
+              }
+            },
+            "peak_vram_mb": 745.0,
+            "role": "SMOKE_2_AI_FACELESS",
+            "runtime_s": 1.08,
+            "score_orientation": "AI_POSITIVE",
+            "sha256": "031b5af1fa4959a1337de9b6524c90d82ec1446fbc8ab7dcb4512e4cfd196fb0",
+            "status": "SUCCESS",
+            "unit_scores": [
+              {
+                "ai_positive_score": -1.7244218587875366,
+                "frame_or_window_span": "window_0.0s_3.0s_16frames",
+                "index": 0,
+                "raw_score": 1.7244218587875366
+              }
+            ],
+            "video_score": -1.7244218587875366
+          },
+          {
+            "candidate_id": "CAND_D3_XCLIP16",
+            "device": "cuda:0",
+            "error_code": null,
+            "error_detail": null,
+            "metadata": {
+              "backbone_revisions": {
+                "microsoft/xclip-base-patch16": "d6184e3fd8780d04c85d0f1eabe5f94bf44d98f6"
+              },
+              "candidate_id": "CAND_D3_XCLIP16",
+              "code_commit": "c798fbc57fe0c4198d63a73732c2c0f9e4b4816c",
+              "decode_backend": "ffmpeg_lossless_png_rgb24",
+              "duration_s": 20.0,
+              "frame_indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "frame_policy": "DETERMINISTIC_FIXED_WINDOW_START0_3S_8FPS_MAX16_PNG",
+              "frame_timestamps_s": [
+                0.0,
+                0.125,
+                0.25,
+                0.375,
+                0.5,
+                0.625,
+                0.75,
+                0.875,
+                1.0,
+                1.125,
+                1.25,
+                1.375,
+                1.5,
+                1.625,
+                1.75,
+                1.875
+              ],
+              "frames_decoded_in_window": 24,
+              "library_versions": {
+                "albumentations": "2.0.8",
+                "open_clip_torch": "4.2.2",
+                "timm": "1.0.31",
+                "torch": "2.13.0+cu126",
+                "torchvision": "0.28.0+cu126",
+                "transformers": "4.57.0"
+              },
+              "manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+              "network_isolated": true,
+              "packets": 600,
+              "preprocessing_params": {
+                "center_crop": "crop_center_by_percentage(image, 0.1): 10% removed from each end of the longer axis",
+                "encoder_load": "XCLIPVisionModel.from_pretrained(<verified local snapshot d6184e3f>, local_files_only=True, dtype=float32) in place of upstream's unpinned from_pretrained('microsoft/xclip-base-patch16'), under upstream's transformers==4.57.0; NOT_RUNNABLE unless every vision_model.* tensor loads (0 missing / mismatched / unused)",
+                "image_load": "cv2.imread (BGR channel order, as upstream)",
+                "model": "upstream models/D3_model.py D3_model.forward verbatim, encoder_type XCLIP-16, loss_type l2: dis_1st = ||f_t - f_{t+1}||_2 of XCLIPVisionModel pooler_output, dis_2nd = dis_1st[1:] - dis_1st[:-1], dis_2nd_std = torch.std(dis_2nd)",
+                "normalize": {
+                  "max_pixel_value": 255.0,
+                  "mean": [
+                    0.485,
+                    0.456,
+                    0.406
+                  ],
+                  "std": [
+                    0.229,
+                    0.224,
+                    0.225
+                  ]
+                },
+                "resize": "albumentations.Resize(224, 224) (cv2 bilinear)",
+                "resize_hw": [
+                  224,
+                  224
+                ],
+                "source": "upstream data/datasets.py read_video + set_preprocessing(None, None), verbatim"
+              },
+              "video_score_aggregation": "identity_single_window",
+              "weights_sha256": {
+                "model.safetensors": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e"
+              }
+            },
+            "peak_vram_mb": 745.0,
+            "role": "SMOKE_3_REAL_CONTROL",
+            "runtime_s": 1.99,
+            "score_orientation": "AI_POSITIVE",
+            "sha256": "025161ab060309d1ed21a387fb955d5597c4012bd217a153714e2ec26456d3ab",
+            "status": "SUCCESS",
+            "unit_scores": [
+              {
+                "ai_positive_score": -1.0685889720916748,
+                "frame_or_window_span": "window_0.0s_3.0s_16frames",
+                "index": 0,
+                "raw_score": 1.0685889720916748
+              }
+            ],
+            "video_score": -1.0685889720916748
+          }
+        ],
+        "2": [
+          {
+            "candidate_id": "CAND_D3_XCLIP16",
+            "device": "cuda:0",
+            "error_code": null,
+            "error_detail": null,
+            "metadata": {
+              "backbone_revisions": {
+                "microsoft/xclip-base-patch16": "d6184e3fd8780d04c85d0f1eabe5f94bf44d98f6"
+              },
+              "candidate_id": "CAND_D3_XCLIP16",
+              "code_commit": "c798fbc57fe0c4198d63a73732c2c0f9e4b4816c",
+              "decode_backend": "ffmpeg_lossless_png_rgb24",
+              "duration_s": 5.041667,
+              "frame_indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "frame_policy": "DETERMINISTIC_FIXED_WINDOW_START0_3S_8FPS_MAX16_PNG",
+              "frame_timestamps_s": [
+                0.0,
+                0.125,
+                0.25,
+                0.375,
+                0.5,
+                0.625,
+                0.75,
+                0.875,
+                1.0,
+                1.125,
+                1.25,
+                1.375,
+                1.5,
+                1.625,
+                1.75,
+                1.875
+              ],
+              "frames_decoded_in_window": 24,
+              "library_versions": {
+                "albumentations": "2.0.8",
+                "open_clip_torch": "4.2.2",
+                "timm": "1.0.31",
+                "torch": "2.13.0+cu126",
+                "torchvision": "0.28.0+cu126",
+                "transformers": "4.57.0"
+              },
+              "manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+              "network_isolated": true,
+              "packets": 121,
+              "preprocessing_params": {
+                "center_crop": "crop_center_by_percentage(image, 0.1): 10% removed from each end of the longer axis",
+                "encoder_load": "XCLIPVisionModel.from_pretrained(<verified local snapshot d6184e3f>, local_files_only=True, dtype=float32) in place of upstream's unpinned from_pretrained('microsoft/xclip-base-patch16'), under upstream's transformers==4.57.0; NOT_RUNNABLE unless every vision_model.* tensor loads (0 missing / mismatched / unused)",
+                "image_load": "cv2.imread (BGR channel order, as upstream)",
+                "model": "upstream models/D3_model.py D3_model.forward verbatim, encoder_type XCLIP-16, loss_type l2: dis_1st = ||f_t - f_{t+1}||_2 of XCLIPVisionModel pooler_output, dis_2nd = dis_1st[1:] - dis_1st[:-1], dis_2nd_std = torch.std(dis_2nd)",
+                "normalize": {
+                  "max_pixel_value": 255.0,
+                  "mean": [
+                    0.485,
+                    0.456,
+                    0.406
+                  ],
+                  "std": [
+                    0.229,
+                    0.224,
+                    0.225
+                  ]
+                },
+                "resize": "albumentations.Resize(224, 224) (cv2 bilinear)",
+                "resize_hw": [
+                  224,
+                  224
+                ],
+                "source": "upstream data/datasets.py read_video + set_preprocessing(None, None), verbatim"
+              },
+              "video_score_aggregation": "identity_single_window",
+              "weights_sha256": {
+                "model.safetensors": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e"
+              }
+            },
+            "peak_vram_mb": 745.0,
+            "role": "SMOKE_1_AI_FACE_PRESENT",
+            "runtime_s": 1.342,
+            "score_orientation": "AI_POSITIVE",
+            "sha256": "02c540565af3df68b3291740d1ff02fa681f08480aac5d2e1463cd23b5936e18",
+            "status": "SUCCESS",
+            "unit_scores": [
+              {
+                "ai_positive_score": -1.6379395723342896,
+                "frame_or_window_span": "window_0.0s_3.0s_16frames",
+                "index": 0,
+                "raw_score": 1.6379395723342896
+              }
+            ],
+            "video_score": -1.6379395723342896
+          },
+          {
+            "candidate_id": "CAND_D3_XCLIP16",
+            "device": "cuda:0",
+            "error_code": null,
+            "error_detail": null,
+            "metadata": {
+              "backbone_revisions": {
+                "microsoft/xclip-base-patch16": "d6184e3fd8780d04c85d0f1eabe5f94bf44d98f6"
+              },
+              "candidate_id": "CAND_D3_XCLIP16",
+              "code_commit": "c798fbc57fe0c4198d63a73732c2c0f9e4b4816c",
+              "decode_backend": "ffmpeg_lossless_png_rgb24",
+              "duration_s": 5.0,
+              "frame_indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "frame_policy": "DETERMINISTIC_FIXED_WINDOW_START0_3S_8FPS_MAX16_PNG",
+              "frame_timestamps_s": [
+                0.0,
+                0.125,
+                0.25,
+                0.375,
+                0.5,
+                0.625,
+                0.75,
+                0.875,
+                1.0,
+                1.125,
+                1.25,
+                1.375,
+                1.5,
+                1.625,
+                1.75,
+                1.875
+              ],
+              "frames_decoded_in_window": 24,
+              "library_versions": {
+                "albumentations": "2.0.8",
+                "open_clip_torch": "4.2.2",
+                "timm": "1.0.31",
+                "torch": "2.13.0+cu126",
+                "torchvision": "0.28.0+cu126",
+                "transformers": "4.57.0"
+              },
+              "manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+              "network_isolated": true,
+              "packets": 120,
+              "preprocessing_params": {
+                "center_crop": "crop_center_by_percentage(image, 0.1): 10% removed from each end of the longer axis",
+                "encoder_load": "XCLIPVisionModel.from_pretrained(<verified local snapshot d6184e3f>, local_files_only=True, dtype=float32) in place of upstream's unpinned from_pretrained('microsoft/xclip-base-patch16'), under upstream's transformers==4.57.0; NOT_RUNNABLE unless every vision_model.* tensor loads (0 missing / mismatched / unused)",
+                "image_load": "cv2.imread (BGR channel order, as upstream)",
+                "model": "upstream models/D3_model.py D3_model.forward verbatim, encoder_type XCLIP-16, loss_type l2: dis_1st = ||f_t - f_{t+1}||_2 of XCLIPVisionModel pooler_output, dis_2nd = dis_1st[1:] - dis_1st[:-1], dis_2nd_std = torch.std(dis_2nd)",
+                "normalize": {
+                  "max_pixel_value": 255.0,
+                  "mean": [
+                    0.485,
+                    0.456,
+                    0.406
+                  ],
+                  "std": [
+                    0.229,
+                    0.224,
+                    0.225
+                  ]
+                },
+                "resize": "albumentations.Resize(224, 224) (cv2 bilinear)",
+                "resize_hw": [
+                  224,
+                  224
+                ],
+                "source": "upstream data/datasets.py read_video + set_preprocessing(None, None), verbatim"
+              },
+              "video_score_aggregation": "identity_single_window",
+              "weights_sha256": {
+                "model.safetensors": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e"
+              }
+            },
+            "peak_vram_mb": 745.0,
+            "role": "SMOKE_2_AI_FACELESS",
+            "runtime_s": 1.022,
+            "score_orientation": "AI_POSITIVE",
+            "sha256": "031b5af1fa4959a1337de9b6524c90d82ec1446fbc8ab7dcb4512e4cfd196fb0",
+            "status": "SUCCESS",
+            "unit_scores": [
+              {
+                "ai_positive_score": -1.7244218587875366,
+                "frame_or_window_span": "window_0.0s_3.0s_16frames",
+                "index": 0,
+                "raw_score": 1.7244218587875366
+              }
+            ],
+            "video_score": -1.7244218587875366
+          },
+          {
+            "candidate_id": "CAND_D3_XCLIP16",
+            "device": "cuda:0",
+            "error_code": null,
+            "error_detail": null,
+            "metadata": {
+              "backbone_revisions": {
+                "microsoft/xclip-base-patch16": "d6184e3fd8780d04c85d0f1eabe5f94bf44d98f6"
+              },
+              "candidate_id": "CAND_D3_XCLIP16",
+              "code_commit": "c798fbc57fe0c4198d63a73732c2c0f9e4b4816c",
+              "decode_backend": "ffmpeg_lossless_png_rgb24",
+              "duration_s": 20.0,
+              "frame_indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "frame_policy": "DETERMINISTIC_FIXED_WINDOW_START0_3S_8FPS_MAX16_PNG",
+              "frame_timestamps_s": [
+                0.0,
+                0.125,
+                0.25,
+                0.375,
+                0.5,
+                0.625,
+                0.75,
+                0.875,
+                1.0,
+                1.125,
+                1.25,
+                1.375,
+                1.5,
+                1.625,
+                1.75,
+                1.875
+              ],
+              "frames_decoded_in_window": 24,
+              "library_versions": {
+                "albumentations": "2.0.8",
+                "open_clip_torch": "4.2.2",
+                "timm": "1.0.31",
+                "torch": "2.13.0+cu126",
+                "torchvision": "0.28.0+cu126",
+                "transformers": "4.57.0"
+              },
+              "manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+              "network_isolated": true,
+              "packets": 600,
+              "preprocessing_params": {
+                "center_crop": "crop_center_by_percentage(image, 0.1): 10% removed from each end of the longer axis",
+                "encoder_load": "XCLIPVisionModel.from_pretrained(<verified local snapshot d6184e3f>, local_files_only=True, dtype=float32) in place of upstream's unpinned from_pretrained('microsoft/xclip-base-patch16'), under upstream's transformers==4.57.0; NOT_RUNNABLE unless every vision_model.* tensor loads (0 missing / mismatched / unused)",
+                "image_load": "cv2.imread (BGR channel order, as upstream)",
+                "model": "upstream models/D3_model.py D3_model.forward verbatim, encoder_type XCLIP-16, loss_type l2: dis_1st = ||f_t - f_{t+1}||_2 of XCLIPVisionModel pooler_output, dis_2nd = dis_1st[1:] - dis_1st[:-1], dis_2nd_std = torch.std(dis_2nd)",
+                "normalize": {
+                  "max_pixel_value": 255.0,
+                  "mean": [
+                    0.485,
+                    0.456,
+                    0.406
+                  ],
+                  "std": [
+                    0.229,
+                    0.224,
+                    0.225
+                  ]
+                },
+                "resize": "albumentations.Resize(224, 224) (cv2 bilinear)",
+                "resize_hw": [
+                  224,
+                  224
+                ],
+                "source": "upstream data/datasets.py read_video + set_preprocessing(None, None), verbatim"
+              },
+              "video_score_aggregation": "identity_single_window",
+              "weights_sha256": {
+                "model.safetensors": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e"
+              }
+            },
+            "peak_vram_mb": 745.0,
+            "role": "SMOKE_3_REAL_CONTROL",
+            "runtime_s": 2.029,
+            "score_orientation": "AI_POSITIVE",
+            "sha256": "025161ab060309d1ed21a387fb955d5597c4012bd217a153714e2ec26456d3ab",
+            "status": "SUCCESS",
+            "unit_scores": [
+              {
+                "ai_positive_score": -1.0685889720916748,
+                "frame_or_window_span": "window_0.0s_3.0s_16frames",
+                "index": 0,
+                "raw_score": 1.0685889720916748
+              }
+            ],
+            "video_score": -1.0685889720916748
+          }
+        ]
+      },
+      "smoke_gate_passed": true,
+      "vram_limit_mb": 5500.0
+    }
+  },
+  "locked_test_loaded": false,
+  "manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+  "partition": "DEV",
+  "production_ruleset": "r9-v5.0.0",
+  "schema_version": "r19-t2-smoke-results-1",
+  "scope": "engineering smoke only (ruling D4): no AUROC, AUPRC, ROC, TPR/FPR, separation, ranking, threshold, tuning or candidate drop is computed from these scores",
+  "shortlist_sha256": "ecc68a5d56e15a39488718b92a1dfd1935d5b5e2dc9bbc161c8a702e471be3cb",
+  "smoke_clips": [
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_e40f90c36611_02c540565af3.mp4",
+      "face_present": true,
+      "generator_family": "Pika",
+      "ground_truth": "VERIFIED_AI",
+      "role": "SMOKE_1_AI_FACE_PRESENT",
+      "sha256": "02c540565af3df68b3291740d1ff02fa681f08480aac5d2e1463cd23b5936e18"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_7a12618f5246_031b5af1fa49.mp4",
+      "face_present": false,
+      "generator_family": "Veo",
+      "ground_truth": "VERIFIED_AI",
+      "role": "SMOKE_2_AI_FACELESS",
+      "sha256": "031b5af1fa4959a1337de9b6524c90d82ec1446fbc8ab7dcb4512e4cfd196fb0"
+    },
+    {
+      "canonical_path": "r18_t2_intake/google_youtube-ugc/ytugc_creator_b04bf57dba1b_025161ab0603.mp4",
+      "face_present": false,
+      "generator_family": null,
+      "ground_truth": "VERIFIED_REAL",
+      "role": "SMOKE_3_REAL_CONTROL",
+      "sha256": "025161ab060309d1ed21a387fb955d5597c4012bd217a153714e2ec26456d3ab"
+    }
+  ],
+  "smoke_sha256": "0cb5de6398bab0333310962d968ed8c43a79c0f420e2d2fb52b9873f727d7c0c",
+  "task_id": "R19-T2",
+  "val_loaded": false
+}
