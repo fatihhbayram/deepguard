@@ -1,0 +1,925 @@
+{
+  "G_MAC_6_fail_closed_guards": "proven by scripts/eval/tests/test_r19_t2_mac_pilot.py (unit tests; not a runtime gate)",
+  "authority": "r19_t2_mac_implementation_plan.md (Rev 2, Architect Fixes 1-4)",
+  "candidates": {
+    "CAND_CLIPDET_LATENT10K_PLUS": {
+      "candidate_id": "CAND_CLIPDET_LATENT10K_PLUS",
+      "executed": false,
+      "not_executed_reason": "STOP after CAND_D3_XCLIP16 failed a gate"
+    },
+    "CAND_CORVI2023_RES50NODOWN": {
+      "candidate_id": "CAND_CORVI2023_RES50NODOWN",
+      "executed": false,
+      "not_executed_reason": "STOP after CAND_D3_XCLIP16 failed a gate"
+    },
+    "CAND_D3_XCLIP16": {
+      "all_gates_passed": false,
+      "candidate_id": "CAND_D3_XCLIP16",
+      "census_all_executions": {
+        "failed_count": 0,
+        "not_applicable_count": 0,
+        "not_runnable_count": 0,
+        "success_count": 6
+      },
+      "container_wall_s": {
+        "1": 15.794,
+        "2": 15.313
+      },
+      "determinism": {
+        "all_identical": true,
+        "clips_compared": 3,
+        "rows": [
+          {
+            "identical": true,
+            "max_abs_diff": 0.0,
+            "role": "SMOKE_1_AI_FACE_PRESENT",
+            "sha256": "02c540565af3df68b3291740d1ff02fa681f08480aac5d2e1463cd23b5936e18",
+            "status_run_1": "SUCCESS",
+            "status_run_2": "SUCCESS"
+          },
+          {
+            "identical": true,
+            "max_abs_diff": 0.0,
+            "role": "SMOKE_2_AI_FACELESS",
+            "sha256": "031b5af1fa4959a1337de9b6524c90d82ec1446fbc8ab7dcb4512e4cfd196fb0",
+            "status_run_1": "SUCCESS",
+            "status_run_2": "SUCCESS"
+          },
+          {
+            "identical": true,
+            "max_abs_diff": 0.0,
+            "role": "SMOKE_3_REAL_CONTROL",
+            "sha256": "025161ab060309d1ed21a387fb955d5597c4012bd217a153714e2ec26456d3ab",
+            "status_run_1": "SUCCESS",
+            "status_run_2": "SUCCESS"
+          }
+        ]
+      },
+      "dev_runtime_limit_hours": 2.0,
+      "device": "cpu",
+      "docker_command_prefix": {
+        "1": "docker run --rm --platform linux/arm64 --network none --cpus 8.0 --memory 6g --memory-swap 6g --name r19mac-cand-d3-xclip16-run1 -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e PYTHONDONTWRITEBYTECODE=1 -e PYTHONHASHSEED=0 -e NO_ALBUMENTATIONS_UPDATE=1 -e HF_HOME=/tmp/hf -e TORCH_HOME=/tmp/torch -e XDG_CACHE_HOME=/tmp/xdg -e R19_CACHE=/r19_cache -e R19_CORPUS=/r19_corpus -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8 -e VECLIB_MAXIMUM_THREADS=8 -e NUMEXPR_NUM_THREADS=8 -v ~/deepguard-corpus:/r19_corpus:ro -v ~/deepguard-r19-cache:/r19_cache:ro -v <repo>:/workspace:ro -w /workspace --entrypoint python deepguard-r19-eval-mac-cpu:local ...",
+        "2": "docker run --rm --platform linux/arm64 --network none --cpus 8.0 --memory 6g --memory-swap 6g --name r19mac-cand-d3-xclip16-run2 -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e PYTHONDONTWRITEBYTECODE=1 -e PYTHONHASHSEED=0 -e NO_ALBUMENTATIONS_UPDATE=1 -e HF_HOME=/tmp/hf -e TORCH_HOME=/tmp/torch -e XDG_CACHE_HOME=/tmp/xdg -e R19_CACHE=/r19_cache -e R19_CORPUS=/r19_corpus -e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8 -e VECLIB_MAXIMUM_THREADS=8 -e NUMEXPR_NUM_THREADS=8 -v ~/deepguard-corpus:/r19_corpus:ro -v ~/deepguard-r19-cache:/r19_cache:ro -v <repo>:/workspace:ro -w /workspace --entrypoint python deepguard-r19-eval-mac-cpu:local ..."
+      },
+      "environment": [
+        {
+          "PYTHONHASHSEED": "0",
+          "cuda_available": false,
+          "deterministic": true,
+          "num_interop_threads": 1,
+          "num_threads": 8,
+          "thread_env": {
+            "MKL_NUM_THREADS": "8",
+            "NUMEXPR_NUM_THREADS": "8",
+            "OMP_NUM_THREADS": "8",
+            "OPENBLAS_NUM_THREADS": "8",
+            "VECLIB_MAXIMUM_THREADS": "8"
+          },
+          "torch": "2.13.0+cpu"
+        },
+        {
+          "PYTHONHASHSEED": "0",
+          "cuda_available": false,
+          "deterministic": true,
+          "num_interop_threads": 1,
+          "num_threads": 8,
+          "thread_env": {
+            "MKL_NUM_THREADS": "8",
+            "NUMEXPR_NUM_THREADS": "8",
+            "OMP_NUM_THREADS": "8",
+            "OPENBLAS_NUM_THREADS": "8",
+            "VECLIB_MAXIMUM_THREADS": "8"
+          },
+          "torch": "2.13.0+cpu"
+        }
+      ],
+      "executed": true,
+      "gates": {
+        "G_MAC_1_pins_and_seals": true,
+        "G_MAC_2_network_and_gpu_isolation": true,
+        "G_MAC_3_repeat_determinism": true,
+        "G_MAC_4_reference_parity": false,
+        "G_MAC_5_memory_and_runtime": true
+      },
+      "isolation": [
+        {
+          "HF_HUB_OFFLINE": "1",
+          "TRANSFORMERS_OFFLINE": "1",
+          "criterion": "R19-T2-MAC Option A (Mac-only)",
+          "interface_state": {
+            "erspan0": {
+              "flags": "0x1002",
+              "operstate": "down",
+              "type": 1
+            },
+            "gre0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 778
+            },
+            "gretap0": {
+              "flags": "0x1002",
+              "operstate": "down",
+              "type": 1
+            },
+            "ip6_vti0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 769
+            },
+            "ip6gre0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 823
+            },
+            "ip6tnl0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 769
+            },
+            "ip_vti0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 768
+            },
+            "lo": {
+              "flags": "0x9",
+              "operstate": "unknown",
+              "type": 772
+            },
+            "sit0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 776
+            },
+            "tunl0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 768
+            }
+          },
+          "interfaces": [
+            "erspan0",
+            "gre0",
+            "gretap0",
+            "ip6_vti0",
+            "ip6gre0",
+            "ip6tnl0",
+            "ip_vti0",
+            "lo",
+            "sit0",
+            "tunl0"
+          ],
+          "ipv4_routes": 0,
+          "ipv6_routes_lo_only": 3,
+          "network_isolated": true,
+          "outbound_connect": "ENETUNREACH",
+          "outbound_connect_v6": "ENETUNREACH",
+          "sysfs_control_files": [
+            "bonding_masters"
+          ]
+        },
+        {
+          "HF_HUB_OFFLINE": "1",
+          "TRANSFORMERS_OFFLINE": "1",
+          "criterion": "R19-T2-MAC Option A (Mac-only)",
+          "interface_state": {
+            "erspan0": {
+              "flags": "0x1002",
+              "operstate": "down",
+              "type": 1
+            },
+            "gre0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 778
+            },
+            "gretap0": {
+              "flags": "0x1002",
+              "operstate": "down",
+              "type": 1
+            },
+            "ip6_vti0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 769
+            },
+            "ip6gre0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 823
+            },
+            "ip6tnl0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 769
+            },
+            "ip_vti0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 768
+            },
+            "lo": {
+              "flags": "0x9",
+              "operstate": "unknown",
+              "type": 772
+            },
+            "sit0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 776
+            },
+            "tunl0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 768
+            }
+          },
+          "interfaces": [
+            "erspan0",
+            "gre0",
+            "gretap0",
+            "ip6_vti0",
+            "ip6gre0",
+            "ip6tnl0",
+            "ip_vti0",
+            "lo",
+            "sit0",
+            "tunl0"
+          ],
+          "ipv4_routes": 0,
+          "ipv6_routes_lo_only": 3,
+          "network_isolated": true,
+          "outbound_connect": "ENETUNREACH",
+          "outbound_connect_v6": "ENETUNREACH",
+          "sysfs_control_files": [
+            "bonding_masters"
+          ]
+        }
+      ],
+      "memory": [
+        {
+          "cgroup_memory_peak_mb": 1477.8,
+          "children_peak_rss_mb": 1284.6,
+          "peak_rss_mb": 1284.6,
+          "process_peak_rss_mb": 1284.6
+        },
+        {
+          "cgroup_memory_peak_mb": 1453.1,
+          "children_peak_rss_mb": 1280.4,
+          "peak_rss_mb": 1280.4,
+          "process_peak_rss_mb": 1280.4
+        }
+      ],
+      "model_load_s": {
+        "1": 1.884,
+        "2": 1.802
+      },
+      "peak_rss_limit_mb": 4000.0,
+      "peak_rss_mb": 1284.6,
+      "reference_parity": {
+        "clips_compared": 3,
+        "cross_platform_mismatch_count": 3,
+        "max_unit_abs_diff": 0.028981328010559082,
+        "max_video_abs_diff": 0.028981328010559082,
+        "parity_passed": false,
+        "rows": [
+          {
+            "classification": "CROSS_PLATFORM_MISMATCH",
+            "mac_video_score": -1.6653039455413818,
+            "max_unit_abs_diff": 0.027364373207092285,
+            "mismatches": [
+              "unit 0 |diff| 2.736e-02 > 0.0001",
+              "video_score |diff| 2.736e-02 > 0.0001"
+            ],
+            "role": "SMOKE_1_AI_FACE_PRESENT",
+            "sha256": "02c540565af3df68b3291740d1ff02fa681f08480aac5d2e1463cd23b5936e18",
+            "tolerance_abs": 0.0001,
+            "ubuntu_video_score": -1.6379395723342896,
+            "unit_abs_diffs": [
+              0.027364373207092285
+            ],
+            "video_abs_diff": 0.027364373207092285
+          },
+          {
+            "classification": "CROSS_PLATFORM_MISMATCH",
+            "mac_video_score": -1.7349236011505127,
+            "max_unit_abs_diff": 0.010501742362976074,
+            "mismatches": [
+              "unit 0 |diff| 1.050e-02 > 0.0001",
+              "video_score |diff| 1.050e-02 > 0.0001"
+            ],
+            "role": "SMOKE_2_AI_FACELESS",
+            "sha256": "031b5af1fa4959a1337de9b6524c90d82ec1446fbc8ab7dcb4512e4cfd196fb0",
+            "tolerance_abs": 0.0001,
+            "ubuntu_video_score": -1.7244218587875366,
+            "unit_abs_diffs": [
+              0.010501742362976074
+            ],
+            "video_abs_diff": 0.010501742362976074
+          },
+          {
+            "classification": "CROSS_PLATFORM_MISMATCH",
+            "mac_video_score": -1.0975703001022339,
+            "max_unit_abs_diff": 0.028981328010559082,
+            "mismatches": [
+              "unit 0 |diff| 2.898e-02 > 0.0001",
+              "video_score |diff| 2.898e-02 > 0.0001"
+            ],
+            "role": "SMOKE_3_REAL_CONTROL",
+            "sha256": "025161ab060309d1ed21a387fb955d5597c4012bd217a153714e2ec26456d3ab",
+            "tolerance_abs": 0.0001,
+            "ubuntu_video_score": -1.0685889720916748,
+            "unit_abs_diffs": [
+              0.028981328010559082
+            ],
+            "video_abs_diff": 0.028981328010559082
+          }
+        ],
+        "tolerance_abs": 0.0001,
+        "video_score_order_matches_reference": true
+      },
+      "runs": {
+        "1": [
+          {
+            "candidate_id": "CAND_D3_XCLIP16",
+            "device": "cpu",
+            "error_code": null,
+            "error_detail": null,
+            "memory_after_clip": {
+              "cgroup_memory_peak_mb": 1196.3,
+              "children_peak_rss_mb": 498.8,
+              "peak_rss_mb": 1281.4,
+              "process_peak_rss_mb": 1281.4
+            },
+            "metadata": {
+              "candidate_id": "CAND_D3_XCLIP16",
+              "code_commit": "c798fbc57fe0c4198d63a73732c2c0f9e4b4816c",
+              "decode_backend": "ffmpeg_lossless_png_rgb24",
+              "duration_s": 5.041667,
+              "frame_indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "frame_policy": "DETERMINISTIC_FIXED_WINDOW_START0_3S_8FPS_MAX16_PNG",
+              "frame_timestamps_s": [
+                0.0,
+                0.125,
+                0.25,
+                0.375,
+                0.5,
+                0.625,
+                0.75,
+                0.875,
+                1.0,
+                1.125,
+                1.25,
+                1.375,
+                1.5,
+                1.625,
+                1.75,
+                1.875
+              ],
+              "frames_decoded_in_window": 24,
+              "mac_manifest_sha256": "d14a95e3f3a4ba1c7e2414aefbd823f1e437c6faebc7cea60bfa63ada181056b",
+              "manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+              "network_isolated": true,
+              "packets": 121,
+              "video_score_aggregation": "identity_single_window",
+              "weights_sha256": {
+                "model.safetensors": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e"
+              }
+            },
+            "peak_vram_mb": null,
+            "role": "SMOKE_1_AI_FACE_PRESENT",
+            "runtime_s": 3.007,
+            "score_orientation": "AI_POSITIVE",
+            "sha256": "02c540565af3df68b3291740d1ff02fa681f08480aac5d2e1463cd23b5936e18",
+            "status": "SUCCESS",
+            "unit_scores": [
+              {
+                "ai_positive_score": -1.6653039455413818,
+                "frame_or_window_span": "window_0.0s_3.0s_16frames",
+                "index": 0,
+                "raw_score": 1.6653039455413818
+              }
+            ],
+            "video_score": -1.6653039455413818
+          },
+          {
+            "candidate_id": "CAND_D3_XCLIP16",
+            "device": "cpu",
+            "error_code": null,
+            "error_detail": null,
+            "memory_after_clip": {
+              "cgroup_memory_peak_mb": 1325.6,
+              "children_peak_rss_mb": 1281.4,
+              "peak_rss_mb": 1284.6,
+              "process_peak_rss_mb": 1284.6
+            },
+            "metadata": {
+              "candidate_id": "CAND_D3_XCLIP16",
+              "code_commit": "c798fbc57fe0c4198d63a73732c2c0f9e4b4816c",
+              "decode_backend": "ffmpeg_lossless_png_rgb24",
+              "duration_s": 5.0,
+              "frame_indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "frame_policy": "DETERMINISTIC_FIXED_WINDOW_START0_3S_8FPS_MAX16_PNG",
+              "frame_timestamps_s": [
+                0.0,
+                0.125,
+                0.25,
+                0.375,
+                0.5,
+                0.625,
+                0.75,
+                0.875,
+                1.0,
+                1.125,
+                1.25,
+                1.375,
+                1.5,
+                1.625,
+                1.75,
+                1.875
+              ],
+              "frames_decoded_in_window": 24,
+              "mac_manifest_sha256": "d14a95e3f3a4ba1c7e2414aefbd823f1e437c6faebc7cea60bfa63ada181056b",
+              "manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+              "network_isolated": true,
+              "packets": 120,
+              "video_score_aggregation": "identity_single_window",
+              "weights_sha256": {
+                "model.safetensors": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e"
+              }
+            },
+            "peak_vram_mb": null,
+            "role": "SMOKE_2_AI_FACELESS",
+            "runtime_s": 2.513,
+            "score_orientation": "AI_POSITIVE",
+            "sha256": "031b5af1fa4959a1337de9b6524c90d82ec1446fbc8ab7dcb4512e4cfd196fb0",
+            "status": "SUCCESS",
+            "unit_scores": [
+              {
+                "ai_positive_score": -1.7349236011505127,
+                "frame_or_window_span": "window_0.0s_3.0s_16frames",
+                "index": 0,
+                "raw_score": 1.7349236011505127
+              }
+            ],
+            "video_score": -1.7349236011505127
+          },
+          {
+            "candidate_id": "CAND_D3_XCLIP16",
+            "device": "cpu",
+            "error_code": null,
+            "error_detail": null,
+            "memory_after_clip": {
+              "cgroup_memory_peak_mb": 1477.8,
+              "children_peak_rss_mb": 1284.6,
+              "peak_rss_mb": 1284.6,
+              "process_peak_rss_mb": 1284.6
+            },
+            "metadata": {
+              "candidate_id": "CAND_D3_XCLIP16",
+              "code_commit": "c798fbc57fe0c4198d63a73732c2c0f9e4b4816c",
+              "decode_backend": "ffmpeg_lossless_png_rgb24",
+              "duration_s": 20.0,
+              "frame_indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "frame_policy": "DETERMINISTIC_FIXED_WINDOW_START0_3S_8FPS_MAX16_PNG",
+              "frame_timestamps_s": [
+                0.0,
+                0.125,
+                0.25,
+                0.375,
+                0.5,
+                0.625,
+                0.75,
+                0.875,
+                1.0,
+                1.125,
+                1.25,
+                1.375,
+                1.5,
+                1.625,
+                1.75,
+                1.875
+              ],
+              "frames_decoded_in_window": 24,
+              "mac_manifest_sha256": "d14a95e3f3a4ba1c7e2414aefbd823f1e437c6faebc7cea60bfa63ada181056b",
+              "manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+              "network_isolated": true,
+              "packets": 600,
+              "video_score_aggregation": "identity_single_window",
+              "weights_sha256": {
+                "model.safetensors": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e"
+              }
+            },
+            "peak_vram_mb": null,
+            "role": "SMOKE_3_REAL_CONTROL",
+            "runtime_s": 3.247,
+            "score_orientation": "AI_POSITIVE",
+            "sha256": "025161ab060309d1ed21a387fb955d5597c4012bd217a153714e2ec26456d3ab",
+            "status": "SUCCESS",
+            "unit_scores": [
+              {
+                "ai_positive_score": -1.0975703001022339,
+                "frame_or_window_span": "window_0.0s_3.0s_16frames",
+                "index": 0,
+                "raw_score": 1.0975703001022339
+              }
+            ],
+            "video_score": -1.0975703001022339
+          }
+        ],
+        "2": [
+          {
+            "candidate_id": "CAND_D3_XCLIP16",
+            "device": "cpu",
+            "error_code": null,
+            "error_detail": null,
+            "memory_after_clip": {
+              "cgroup_memory_peak_mb": 1182.3,
+              "children_peak_rss_mb": 500.4,
+              "peak_rss_mb": 1280.4,
+              "process_peak_rss_mb": 1280.4
+            },
+            "metadata": {
+              "candidate_id": "CAND_D3_XCLIP16",
+              "code_commit": "c798fbc57fe0c4198d63a73732c2c0f9e4b4816c",
+              "decode_backend": "ffmpeg_lossless_png_rgb24",
+              "duration_s": 5.041667,
+              "frame_indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "frame_policy": "DETERMINISTIC_FIXED_WINDOW_START0_3S_8FPS_MAX16_PNG",
+              "frame_timestamps_s": [
+                0.0,
+                0.125,
+                0.25,
+                0.375,
+                0.5,
+                0.625,
+                0.75,
+                0.875,
+                1.0,
+                1.125,
+                1.25,
+                1.375,
+                1.5,
+                1.625,
+                1.75,
+                1.875
+              ],
+              "frames_decoded_in_window": 24,
+              "mac_manifest_sha256": "d14a95e3f3a4ba1c7e2414aefbd823f1e437c6faebc7cea60bfa63ada181056b",
+              "manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+              "network_isolated": true,
+              "packets": 121,
+              "video_score_aggregation": "identity_single_window",
+              "weights_sha256": {
+                "model.safetensors": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e"
+              }
+            },
+            "peak_vram_mb": null,
+            "role": "SMOKE_1_AI_FACE_PRESENT",
+            "runtime_s": 2.741,
+            "score_orientation": "AI_POSITIVE",
+            "sha256": "02c540565af3df68b3291740d1ff02fa681f08480aac5d2e1463cd23b5936e18",
+            "status": "SUCCESS",
+            "unit_scores": [
+              {
+                "ai_positive_score": -1.6653039455413818,
+                "frame_or_window_span": "window_0.0s_3.0s_16frames",
+                "index": 0,
+                "raw_score": 1.6653039455413818
+              }
+            ],
+            "video_score": -1.6653039455413818
+          },
+          {
+            "candidate_id": "CAND_D3_XCLIP16",
+            "device": "cpu",
+            "error_code": null,
+            "error_detail": null,
+            "memory_after_clip": {
+              "cgroup_memory_peak_mb": 1182.3,
+              "children_peak_rss_mb": 1280.4,
+              "peak_rss_mb": 1280.4,
+              "process_peak_rss_mb": 1280.4
+            },
+            "metadata": {
+              "candidate_id": "CAND_D3_XCLIP16",
+              "code_commit": "c798fbc57fe0c4198d63a73732c2c0f9e4b4816c",
+              "decode_backend": "ffmpeg_lossless_png_rgb24",
+              "duration_s": 5.0,
+              "frame_indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "frame_policy": "DETERMINISTIC_FIXED_WINDOW_START0_3S_8FPS_MAX16_PNG",
+              "frame_timestamps_s": [
+                0.0,
+                0.125,
+                0.25,
+                0.375,
+                0.5,
+                0.625,
+                0.75,
+                0.875,
+                1.0,
+                1.125,
+                1.25,
+                1.375,
+                1.5,
+                1.625,
+                1.75,
+                1.875
+              ],
+              "frames_decoded_in_window": 24,
+              "mac_manifest_sha256": "d14a95e3f3a4ba1c7e2414aefbd823f1e437c6faebc7cea60bfa63ada181056b",
+              "manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+              "network_isolated": true,
+              "packets": 120,
+              "video_score_aggregation": "identity_single_window",
+              "weights_sha256": {
+                "model.safetensors": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e"
+              }
+            },
+            "peak_vram_mb": null,
+            "role": "SMOKE_2_AI_FACELESS",
+            "runtime_s": 2.48,
+            "score_orientation": "AI_POSITIVE",
+            "sha256": "031b5af1fa4959a1337de9b6524c90d82ec1446fbc8ab7dcb4512e4cfd196fb0",
+            "status": "SUCCESS",
+            "unit_scores": [
+              {
+                "ai_positive_score": -1.7349236011505127,
+                "frame_or_window_span": "window_0.0s_3.0s_16frames",
+                "index": 0,
+                "raw_score": 1.7349236011505127
+              }
+            ],
+            "video_score": -1.7349236011505127
+          },
+          {
+            "candidate_id": "CAND_D3_XCLIP16",
+            "device": "cpu",
+            "error_code": null,
+            "error_detail": null,
+            "memory_after_clip": {
+              "cgroup_memory_peak_mb": 1453.1,
+              "children_peak_rss_mb": 1280.4,
+              "peak_rss_mb": 1280.4,
+              "process_peak_rss_mb": 1280.4
+            },
+            "metadata": {
+              "candidate_id": "CAND_D3_XCLIP16",
+              "code_commit": "c798fbc57fe0c4198d63a73732c2c0f9e4b4816c",
+              "decode_backend": "ffmpeg_lossless_png_rgb24",
+              "duration_s": 20.0,
+              "frame_indices": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "frame_policy": "DETERMINISTIC_FIXED_WINDOW_START0_3S_8FPS_MAX16_PNG",
+              "frame_timestamps_s": [
+                0.0,
+                0.125,
+                0.25,
+                0.375,
+                0.5,
+                0.625,
+                0.75,
+                0.875,
+                1.0,
+                1.125,
+                1.25,
+                1.375,
+                1.5,
+                1.625,
+                1.75,
+                1.875
+              ],
+              "frames_decoded_in_window": 24,
+              "mac_manifest_sha256": "d14a95e3f3a4ba1c7e2414aefbd823f1e437c6faebc7cea60bfa63ada181056b",
+              "manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+              "network_isolated": true,
+              "packets": 600,
+              "video_score_aggregation": "identity_single_window",
+              "weights_sha256": {
+                "model.safetensors": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e"
+              }
+            },
+            "peak_vram_mb": null,
+            "role": "SMOKE_3_REAL_CONTROL",
+            "runtime_s": 3.353,
+            "score_orientation": "AI_POSITIVE",
+            "sha256": "025161ab060309d1ed21a387fb955d5597c4012bd217a153714e2ec26456d3ab",
+            "status": "SUCCESS",
+            "unit_scores": [
+              {
+                "ai_positive_score": -1.0975703001022339,
+                "frame_or_window_span": "window_0.0s_3.0s_16frames",
+                "index": 0,
+                "raw_score": 1.0975703001022339
+              }
+            ],
+            "video_score": -1.0975703001022339
+          }
+        ]
+      },
+      "runtime_projection": {
+        "basis": "mean Mac run-1 seconds per clip x 155 + one model load",
+        "mean_runtime_s_per_clip": 2.922,
+        "model_load_s": 1.884,
+        "notice": "ESTIMATE, NOT A GUARANTEE: every DEV runtime figure is an engineering extrapolation from three smoke clips on one MacBook; actual R19-T3 runtime may differ.",
+        "projected_dev_155_hours": 0.126,
+        "smoke_success_clips": 3
+      },
+      "ubuntu_reference_device": "cuda:0"
+    }
+  },
+  "execution_order": [
+    "CAND_D3_XCLIP16 run 1",
+    "CAND_D3_XCLIP16 run 2"
+  ],
+  "extrapolation_notice": "ESTIMATE, NOT A GUARANTEE: every DEV runtime figure is an engineering extrapolation from three smoke clips on one MacBook; actual R19-T3 runtime may differ.",
+  "full_dev_scored": false,
+  "gates": {
+    "G_MAC_1_pins_and_seals": false,
+    "G_MAC_2_network_and_gpu_isolation": false,
+    "G_MAC_3_repeat_determinism": false,
+    "G_MAC_4_reference_parity": false,
+    "G_MAC_5_memory_and_17h_runtime_budget": false
+  },
+  "inference_executions": 6,
+  "locked_test_loaded": false,
+  "mac_manifest_sha256": "d14a95e3f3a4ba1c7e2414aefbd823f1e437c6faebc7cea60bfa63ada181056b",
+  "mac_parity_sha256": "f72bba44654b17944033bc1d3e810221f2895888cd539301553c123dfc4b2ae6",
+  "outcome": "STOPPED_FOR_ARCHITECT_REVIEW (CAND_D3_XCLIP16 failed)",
+  "partition": "DEV",
+  "production_ruleset": "r9-v5.0.0",
+  "publication": {
+    "notice": "REDACTED PUBLICATION COPY - not byte-identical to the sealed original. The original seal value is kept for identity but does not verify against this content; `publication_sha256` seals this copy. The original file is kept outside Git in a private archive (see original_file_sha256).",
+    "original_file_sha256": "27e5e6bdc4c9f1f4ecb38cfbcad909c99eaa5164f3bf7c6f4de5adc15254e026",
+    "original_location": "outside Git, private access-restricted archive (not published)",
+    "original_seal": "f72bba44654b17944033bc1d3e810221f2895888cd539301553c123dfc4b2ae6",
+    "original_seal_key": "mac_parity_sha256",
+    "redacted": true,
+    "redaction_rules": [
+      "repository working path -> <repo>",
+      "home directory -> ~",
+      "private IPv4 address (RFC 1918, RFC 6598) -> <private-host>"
+    ],
+    "replacements": {
+      "home directory": 4,
+      "repository working path": 2
+    },
+    "unchanged": "every score, status, decision, gate value, seal reference and inference evidence field; only the substrings above were replaced"
+  },
+  "publication_sha256": "60069bb3e96df9ade0c93d271a5497e5288a4ed30ed47541ab742804b59e1d46",
+  "r19_t2_manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+  "r19_t2_smoke_sha256": "0cb5de6398bab0333310962d968ed8c43a79c0f420e2d2fb52b9873f727d7c0c",
+  "references": {
+    "locked_test_loaded": false,
+    "production_ruleset": "r9-v5.0.0",
+    "r18_frozen_file_sha256": {
+      "r18_t3_freeze": "7b1d7007c4892cca498269ef92eb95be7c6272f51520801df157ab846de7cd94",
+      "r18_t4_characterization_metrics": "01711defed586bf94e36f61c4aa3107884d6740220264b3abe19a8d69ebb6e31",
+      "r18_t4_detector_scores": "fa762dc3378cc9a3a3513a962bbb6b8f795edca4e84892fd6a12f37b93b675c1",
+      "r18_t5_candidate_registry": "938e84c2b544b65792aa61cd952be17dcc8997ce926573fa37d176e307c97203",
+      "r18_t5_val_evaluation": "75c60b6621b22c58515d76448a9cbad3c2348698caf3985ed850c72d8502215d",
+      "r18_t6_promotion_decision": "f30259fcbf4fd420e5ea2a9fe146ee4cd81ca8c1a90a7b8b1d9441bee476e753"
+    },
+    "r18_t3_freeze_file_sha256": "7b1d7007c4892cca498269ef92eb95be7c6272f51520801df157ab846de7cd94",
+    "r18_t3_manifest_sha256": "8197e0243f441865c00f28ef56132c47afb155079d3cf63b80424c85981f694b",
+    "r19_t2_manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+    "r19_t2_smoke_sha256": "0cb5de6398bab0333310962d968ed8c43a79c0f420e2d2fb52b9873f727d7c0c",
+    "shortlist_sha256": "ecc68a5d56e15a39488718b92a1dfd1935d5b5e2dc9bbc161c8a702e471be3cb",
+    "val_loaded": false,
+    "verified": true
+  },
+  "schema_version": "r19-t2-mac-smoke-parity-1",
+  "scope": "CPU compatibility and reproducibility only: no AUROC, AUPRC, ROC, TPR/FPR, separation, ranking, threshold, tuning or candidate drop is computed",
+  "smoke_clips": [
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_e40f90c36611_02c540565af3.mp4",
+      "face_present": true,
+      "generator_family": "Pika",
+      "ground_truth": "VERIFIED_AI",
+      "role": "SMOKE_1_AI_FACE_PRESENT",
+      "sha256": "02c540565af3df68b3291740d1ff02fa681f08480aac5d2e1463cd23b5936e18"
+    },
+    {
+      "canonical_path": "r18_t2_intake/Rapidata_text-2-video-human-preferences-moonvalley-marey/rapidata_prompt_7a12618f5246_031b5af1fa49.mp4",
+      "face_present": false,
+      "generator_family": "Veo",
+      "ground_truth": "VERIFIED_AI",
+      "role": "SMOKE_2_AI_FACELESS",
+      "sha256": "031b5af1fa4959a1337de9b6524c90d82ec1446fbc8ab7dcb4512e4cfd196fb0"
+    },
+    {
+      "canonical_path": "r18_t2_intake/google_youtube-ugc/ytugc_creator_b04bf57dba1b_025161ab0603.mp4",
+      "face_present": false,
+      "generator_family": null,
+      "ground_truth": "VERIFIED_REAL",
+      "role": "SMOKE_3_REAL_CONTROL",
+      "sha256": "025161ab060309d1ed21a387fb955d5597c4012bd217a153714e2ec26456d3ab"
+    }
+  ],
+  "task_id": "R19-T2-MAC",
+  "total_dev_runtime_limit_hours": 17.0,
+  "total_projected_dev_155_hours": null,
+  "val_loaded": false
+}

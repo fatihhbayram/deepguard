@@ -1,0 +1,190 @@
+{
+  "authority": "Architect ruling R19-T2-MAC: NO-GO for R19-T3 on Mac CPU; one bounded read-only Ubuntu frame-hash diagnostic, only on a verified historical decoding environment; NOT_EVALUABLE gate presentation",
+  "clips_accessed": 0,
+  "comparison": null,
+  "corrected_gate_presentation": {
+    "original_pilot": {
+      "per_candidate": {
+        "CAND_CLIPDET_LATENT10K_PLUS": "NOT_EVALUABLE (not executed)",
+        "CAND_CORVI2023_RES50NODOWN": "NOT_EVALUABLE (not executed)",
+        "CAND_D3_XCLIP16": {
+          "G_MAC_1_pins_and_seals": {
+            "basis": "in-container pin verification",
+            "status": "PASS"
+          },
+          "G_MAC_2_network_and_gpu_isolation": {
+            "basis": "in-container isolation record",
+            "status": "PASS"
+          },
+          "G_MAC_3_repeat_determinism": {
+            "basis": "3 clip(s) scored in both runs",
+            "status": "PASS"
+          },
+          "G_MAC_4_reference_parity": {
+            "basis": "3 Mac run-1 score(s)",
+            "status": "FAIL"
+          },
+          "G_MAC_5_memory_and_runtime": {
+            "basis": "peak RSS 1284.6 MB, 0.126 h",
+            "status": "PASS"
+          }
+        }
+      },
+      "pilot_level": {
+        "G_MAC_1_pins_and_seals": {
+          "basis": "not executed: CAND_CLIPDET_LATENT10K_PLUS, CAND_CORVI2023_RES50NODOWN",
+          "status": "NOT_EVALUABLE"
+        },
+        "G_MAC_2_network_and_gpu_isolation": {
+          "basis": "not executed: CAND_CLIPDET_LATENT10K_PLUS, CAND_CORVI2023_RES50NODOWN",
+          "status": "NOT_EVALUABLE"
+        },
+        "G_MAC_3_repeat_determinism": {
+          "basis": "not executed: CAND_CLIPDET_LATENT10K_PLUS, CAND_CORVI2023_RES50NODOWN",
+          "status": "NOT_EVALUABLE"
+        },
+        "G_MAC_4_reference_parity": {
+          "basis": "failed by CAND_D3_XCLIP16",
+          "status": "FAIL"
+        },
+        "G_MAC_5_memory_and_runtime": {
+          "basis": "not executed: CAND_CLIPDET_LATENT10K_PLUS, CAND_CORVI2023_RES50NODOWN",
+          "status": "NOT_EVALUABLE"
+        }
+      }
+    },
+    "rule": "unavailable measurement = NOT_EVALUABLE, never a vacuous PASS; a container killed (exit 137) under the sealed memory cap = G_MAC_5 FAIL; sealed booleans are unchanged",
+    "supplemental": {
+      "per_candidate": {
+        "CAND_CLIPDET_LATENT10K_PLUS": {
+          "G_MAC_1_pins_and_seals": {
+            "basis": "in-container pin verification",
+            "status": "PASS"
+          },
+          "G_MAC_2_network_and_gpu_isolation": {
+            "basis": "in-container isolation record",
+            "status": "PASS"
+          },
+          "G_MAC_3_repeat_determinism": {
+            "basis": "3 clip(s) scored in both runs",
+            "status": "PASS"
+          },
+          "G_MAC_4_reference_parity": {
+            "basis": "3 Mac run-1 score(s)",
+            "status": "FAIL"
+          },
+          "G_MAC_5_memory_and_runtime": {
+            "basis": "peak RSS 4119.2 MB, 0.39 h",
+            "status": "FAIL"
+          }
+        },
+        "CAND_CORVI2023_RES50NODOWN": {
+          "G_MAC_1_pins_and_seals": {
+            "basis": "no container returned a verification record",
+            "status": "NOT_EVALUABLE"
+          },
+          "G_MAC_2_network_and_gpu_isolation": {
+            "basis": "no container returned an isolation record",
+            "status": "NOT_EVALUABLE"
+          },
+          "G_MAC_3_repeat_determinism": {
+            "basis": "no clip scored in both runs",
+            "status": "NOT_EVALUABLE"
+          },
+          "G_MAC_4_reference_parity": {
+            "basis": "no Mac run-1 score to compare",
+            "status": "NOT_EVALUABLE"
+          },
+          "G_MAC_5_memory_and_runtime": {
+            "basis": "container killed (exit 137) under the sealed 6 GB cap; peak RSS and runtime not measurable",
+            "status": "FAIL"
+          }
+        }
+      }
+    }
+  },
+  "decode_executions": 0,
+  "detector_inference_executions": 0,
+  "diagnostic_sha256": "052dafdc30348e99c9274a8ff6cf935fbb18999605537c868fef854771f75f0e",
+  "evidence": {
+    "date": "2026-11-28",
+    "identity_check": {
+      "image_id_observed": null,
+      "reachable": false,
+      "required_image": "sha256:62593a0567b7ebf2bb2b8d539827c381785512091e39957fa95d27fabbe0fcd8"
+    },
+    "not_done": "no decode, no detector inference, no clip copied or opened, no service restarted",
+    "steps": [
+      {
+        "result": "0 digest hits; no image archive (a home tar cannot contain /var/lib/docker)",
+        "searched": "ai-ubuntu-home-2026-11-23.filelist.txt (420,182 entries) for the image digest 62593a0567b7, 'deepguard-r19-eval', docker/OCI image archives (blobs/sha256, repositories, image .tar)",
+        "step": "1. WD_BLACK home archive listing (no extraction)"
+      },
+      {
+        "result": "images.json lists the base deepguard-api-worker:latest sha256:c2332e40... (linux/amd64, Python 3.12.14, created 2026-10-07) but NOT deepguard-r19-eval:local sha256:62593a05...; base identity alone does not verify the historical eval image or its ffmpeg",
+        "searched": "images.json (31 images), containers.json, volumes.json, manifest.json, manifest-v2.json, legacy-manifest.json, verified.json",
+        "step": "2. WD_BLACK backup metadata"
+      },
+      {
+        "result": "no Docker image backup; only devopsclass/Docker-Images (two unrelated Dockerfiles)",
+        "searched": "*.tar.zst manifests (home paths + named volumes only, no image exports); drive-level *docker* / *image* / *.oci names",
+        "step": "3. Other WD_BLACK archives / folders"
+      },
+      {
+        "result": "port 22 'Operation timed out' on both; ping 100% loss; no command reached the host, nothing modified",
+        "searched": "configured host ai-ubuntu (<private-host>) and its alias ai-ubuntu-external (<private-host>), BatchMode, 8 s connect timeout",
+        "step": "4. Read-only SSH identity check (uname, docker image inspect)"
+      }
+    ]
+  },
+  "locked_test_loaded": false,
+  "mac_side_hashes_sealed_in_supplemental": {
+    "SMOKE_1_AI_FACE_PRESENT": {
+      "input_tensor_sha256": "35a397005dbbd5d3841d383df21a0cacc523858b609724fe1e6bb01c9bb78f83",
+      "png_listing_sha256": "553b314210092aea0d64d8b1fea07144fd550c70a83f318a1a7a0ae401efc657"
+    },
+    "SMOKE_2_AI_FACELESS": {
+      "input_tensor_sha256": "d20210967c4a9edbd557fc721e71a220d364da7a8a54c504e45c56faea5872c4",
+      "png_listing_sha256": "58c24fd10eb362f4b14100aa2b63ab6e857efab752fa0e8c48351e52a2f1e8b0"
+    },
+    "SMOKE_3_REAL_CONTROL": {
+      "input_tensor_sha256": "72e7ecefbe637c4390b6bd5ff0ad1c09c0aeb5281b7682fcfb833b90ba0174c7",
+      "png_listing_sha256": "7ada82728d8c0282fa2f56087fabb3002781d8463b03a98dd052b1045678f2e2"
+    }
+  },
+  "publication": {
+    "notice": "REDACTED PUBLICATION COPY - not byte-identical to the sealed original. The original seal value is kept for identity but does not verify against this content; `publication_sha256` seals this copy. The original file is kept outside Git in a private archive (see original_file_sha256).",
+    "original_file_sha256": "24853afc85ce2bbadb3c57f15240f5dd2b52a3db942452eab64d569fddccfaa7",
+    "original_location": "outside Git, private access-restricted archive (not published)",
+    "original_seal": "052dafdc30348e99c9274a8ff6cf935fbb18999605537c868fef854771f75f0e",
+    "original_seal_key": "diagnostic_sha256",
+    "redacted": true,
+    "redaction_rules": [
+      "repository working path -> <repo>",
+      "home directory -> ~",
+      "private IPv4 address (RFC 1918, RFC 6598) -> <private-host>"
+    ],
+    "replacements": {
+      "private IPv4 address": 2
+    },
+    "unchanged": "every score, status, decision, gate value, seal reference and inference evidence field; only the substrings above were replaced"
+  },
+  "publication_sha256": "250f030b152408586b177fd424e3601adce3b16561565af6f668b7f758fd786b",
+  "r19_t3_decision": "NO-GO on the current Mac CPU setup (Architect)",
+  "reason": "the exact historical Ubuntu decoding environment could not be located or its identity verified; no decode was run and no comparison is possible",
+  "required_identity": {
+    "base_image_id": "sha256:c2332e400010e55cfae59318abb86935df813e5b0a8fc8d85a87f34564f7d8bd",
+    "image_id": "sha256:62593a0567b7ebf2bb2b8d539827c381785512091e39957fa95d27fabbe0fcd8",
+    "platform": "linux/amd64"
+  },
+  "schema_version": "r19-t2-mac-ubuntu-frame-hash-diagnostic-1",
+  "sealed_references": {
+    "mac_manifest_sha256": "d14a95e3f3a4ba1c7e2414aefbd823f1e437c6faebc7cea60bfa63ada181056b",
+    "mac_parity_sha256": "f72bba44654b17944033bc1d3e810221f2895888cd539301553c123dfc4b2ae6",
+    "r19_t2_manifest_sha256": "69201266959f316977765ebc8ea330bbf707bec7837ca07c381b334d65727803",
+    "supplemental_sha256": "7480be2df41cd3696c41c4ad8391431f78c5c6a339258ada4e2a4956990aac3e"
+  },
+  "status": "NOT_EVALUABLE",
+  "task_id": "R19-T2-MAC-UBUNTU-FRAME-HASH",
+  "val_loaded": false
+}
