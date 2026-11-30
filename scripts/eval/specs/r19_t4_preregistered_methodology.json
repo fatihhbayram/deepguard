@@ -1,0 +1,675 @@
+{
+  "authority": "r19_t4_implementation_plan.md (Rev 3, Architect PASS WITH FIXES 1-6) + Architect R19-T4 external-source ruling 2026-11-30",
+  "boundary_nature": "EXPLORATORY_HEURISTIC_NOT_VALIDATED_SAFETY_CRITERION",
+  "budgets": {
+    "disk_free_stop_gib": 160.0,
+    "failed_share_limit": 0.05,
+    "new_media_bytes_max": 5368709120,
+    "rss_ceiling_mb": {
+      "CAND_CLIPDET_LATENT10K_PLUS": 5500.0,
+      "CAND_D3_XCLIP16": 4000.0
+    },
+    "smoke_preflight": "3 sealed clips, D3 and CLIPDET, max_abs_diff == 0.0"
+  },
+  "candidates": {
+    "descriptive_secondary": "CAND_D3_XCLIP16",
+    "not_runnable": {
+      "CAND_CORVI2023_RES50NODOWN": "MEMORY_CAP_OOM_EXIT_137"
+    },
+    "primary_classification": "CAND_CLIPDET_LATENT10K_PLUS"
+  },
+  "dataset_name": "r19_eval_v1",
+  "diagnose_fp": {
+    "clips": [
+      "c185dca29a5b",
+      "3ae8c04c0b7e",
+      "83b295486c11",
+      "afc56c567906",
+      "74bac1d8aef2",
+      "eca098368c0c",
+      "025161ab0603",
+      "97ce00f120dc",
+      "04b8f7cf29f9",
+      "5763e32c08f7"
+    ],
+    "descriptors": [
+      "laplacian_var",
+      "sobel_energy_ratio",
+      "blockiness_8x8",
+      "flat_block_fraction",
+      "dominant_color_fraction",
+      "crop_area_retention",
+      "bitrate_bps",
+      "bits_per_pixel"
+    ],
+    "frames": "DETERMINISTIC_UNIFORM_8_PNG (r19_t2_integrate.extract_uniform_frames) and the 224x224 bicubic Resize + CenterCrop of each",
+    "indicator_rule": "HIGH_<d> at percentile >= 90, LOW_<d> at <= 10; primary = most extreme, secondary = next; descriptive only, no re-scoring",
+    "llr": "from the sealed R19-T3 unit_scores: peak frame, max - median spike, positive-frame count",
+    "reference": "percentile of each clip-level median descriptor among the 83 DEV REAL"
+  },
+  "eval_contract_id": "r19-mac-cpu-eval-v1",
+  "external_ai": {
+    "admission_gates": [
+      "sha256 equals the publisher LFS oid at the pinned revision",
+      "ffprobe INSPECTABLE video stream",
+      "executing-agent visual review PASS: synthetic portrait / talking-head subject relevant to the target, no real-camera composite evident",
+      "not a byte or <=10-bit perceptual duplicate across splits"
+    ],
+    "approved_source": "NetherlandsForensicInstitute/synthetic-portrait-videos @ 53f07ed31127fa21c2bd7db4e043dd1770f9a921",
+    "digest": "HF Git-LFS SHA-256 per file at the pinned revision",
+    "license": "CC-BY-SA-4.0",
+    "max_clips": 127,
+    "not_approved": [
+      "candidate:microsoft-vcd1-th-ob-th-bb",
+      "candidate:hf-nzc415-wan2.1-t2v-14b-2k",
+      "archive:r15-t2-owner-iphone-img2679-2684",
+      "archive:r18-t2-ytugc-ambiguous-88",
+      "archive:r16-owner-pilot-derivatives-and-edits",
+      "metadata-audit:other-hf-generator-repos-and-scraper-sets"
+    ],
+    "source_grouping": "conservative: one source group per generator provider directory (6 groups). No prompt-level provenance exists, so clips are NOT treated as independent clusters (Architect ruling item 2).",
+    "split_rule": "groups ordered by sha256(f'20261021:{group}'); first 3 DEV, next 1 VAL, last 2 TEST"
+  },
+  "fix1_ground_truth": {
+    "assigned": "before admission, from capture_origin and post_processing_class only",
+    "binary_eval_eligibility": {
+      "ELIGIBLE_PRIMARY_BINARY": "SYNTHETIC_GENERATED, or CAMERA_CAPTURED with NONE_OR_STANDARD_DELIVERY / CODEC_TRANSCODE_OR_RESCALE / SIGNAL_DEGRADATION_TRANSFORM",
+      "ELIGIBLE_STRESS_TRACK_ONLY": "SCREEN_CAPTURED_CAMERA, BACKGROUND_SEGMENTATION_COMPOSITE or BEAUTY_OR_SKIN_FILTER: separate per-domain stress tables only, never in the primary REAL denominator",
+      "EXCLUDED_AMBIGUOUS_HYBRID": "MIXED_COMPOSITE, UNKNOWN, VFX_OR_CGI_COMPOSITE or FRAME_INTERPOLATION_SYNTHESIS: excluded from every binary metric"
+    },
+    "capture_origin": [
+      "CAMERA_CAPTURED",
+      "SYNTHETIC_GENERATED",
+      "SCREEN_CAPTURED_CAMERA",
+      "MIXED_COMPOSITE",
+      "UNKNOWN"
+    ],
+    "post_processing_class": [
+      "NONE_OR_STANDARD_DELIVERY",
+      "CODEC_TRANSCODE_OR_RESCALE",
+      "SIGNAL_DEGRADATION_TRANSFORM",
+      "BACKGROUND_SEGMENTATION_COMPOSITE",
+      "BEAUTY_OR_SKIN_FILTER",
+      "VFX_OR_CGI_COMPOSITE",
+      "FRAME_INTERPOLATION_SYNTHESIS"
+    ],
+    "r18_labels": "all 306 r18_t3_freeze.json labels preserved; nothing relabelled"
+  },
+  "fix2_format_confound": {
+    "caveat": "Post-hoc H.264, frame-rate, duration, and resolution matching tests sensitivity to delivery-format disparities; it does NOT eliminate upstream camera sensor, ISP, scene composition, or first-generation publisher-encoding confounds.",
+    "cohorts": {
+      "M0": "original DEV AI (72) vs original DEV REAL (83), sealed R19-T3 r19-mac-cpu-eval-v1 scores (not re-scored)",
+      "M1": "FMT_SYM_5S_24FPS_NATIVE_CRF18",
+      "M2": "FMT_SYM_5S_24FPS_540P_CRF23",
+      "M3": "FMT_SYM_5S_30FPS_720P_CRF23"
+    },
+    "independence": "one transform_profile_id per cohort or domain calculation (at most 1 derivative per parent); bootstrap resamples whole parent source_cluster_id clusters",
+    "lineage": "every derivative carries parent_sha256 and inherits split DEV, source_cluster_id, partition_unit_id and subject_id (known or null)",
+    "profiles": {
+      "FMT_SYM_5S_24FPS_540P_CRF23": {
+        "description": "0-5 s, 24 fps, short side 540 (bicubic), H.264 CRF 23",
+        "ffmpeg": [
+          "ffmpeg",
+          "-nostdin",
+          "-v",
+          "error",
+          "-i",
+          "<parent>",
+          "-t",
+          "5.0",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "fps=24,scale='if(lte(iw,ih),540,-2)':'if(lte(iw,ih),-2,540)':flags=bicubic",
+          "-an",
+          "-sn",
+          "-dn",
+          "-map_metadata",
+          "-1",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "medium",
+          "-pix_fmt",
+          "yuv420p",
+          "-threads",
+          "2",
+          "-bitexact",
+          "-movflags",
+          "+faststart",
+          "-crf",
+          "23",
+          "<derivative>"
+        ],
+        "profile_id": "FMT_SYM_5S_24FPS_540P_CRF23"
+      },
+      "FMT_SYM_5S_24FPS_NATIVE_CRF18": {
+        "description": "0-5 s, 24 fps, native resolution (even pad), H.264 CRF 18",
+        "ffmpeg": [
+          "ffmpeg",
+          "-nostdin",
+          "-v",
+          "error",
+          "-i",
+          "<parent>",
+          "-t",
+          "5.0",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "fps=24,pad=ceil(iw/2)*2:ceil(ih/2)*2",
+          "-an",
+          "-sn",
+          "-dn",
+          "-map_metadata",
+          "-1",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "medium",
+          "-pix_fmt",
+          "yuv420p",
+          "-threads",
+          "2",
+          "-bitexact",
+          "-movflags",
+          "+faststart",
+          "-crf",
+          "18",
+          "<derivative>"
+        ],
+        "profile_id": "FMT_SYM_5S_24FPS_NATIVE_CRF18"
+      },
+      "FMT_SYM_5S_30FPS_720P_CRF23": {
+        "description": "0-5 s, 30 fps, short side 720 (bicubic), H.264 CRF 23",
+        "ffmpeg": [
+          "ffmpeg",
+          "-nostdin",
+          "-v",
+          "error",
+          "-i",
+          "<parent>",
+          "-t",
+          "5.0",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "fps=30,scale='if(lte(iw,ih),720,-2)':'if(lte(iw,ih),-2,720)':flags=bicubic",
+          "-an",
+          "-sn",
+          "-dn",
+          "-map_metadata",
+          "-1",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "medium",
+          "-pix_fmt",
+          "yuv420p",
+          "-threads",
+          "2",
+          "-bitexact",
+          "-movflags",
+          "+faststart",
+          "-crf",
+          "23",
+          "<derivative>"
+        ],
+        "profile_id": "FMT_SYM_5S_30FPS_720P_CRF23"
+      },
+      "HN_BEAUTY_BILATERAL_FILTER": {
+        "description": "full duration, full-frame bilateral smoothing (sigmaS 10, sigmaR 0.1, all planes; not face-localised), H.264 CRF 23",
+        "ffmpeg": [
+          "ffmpeg",
+          "-nostdin",
+          "-v",
+          "error",
+          "-i",
+          "<parent>",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "bilateral=sigmaS=10:sigmaR=0.1:planes=7,pad=ceil(iw/2)*2:ceil(ih/2)*2",
+          "-an",
+          "-sn",
+          "-dn",
+          "-map_metadata",
+          "-1",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "medium",
+          "-pix_fmt",
+          "yuv420p",
+          "-threads",
+          "2",
+          "-bitexact",
+          "-movflags",
+          "+faststart",
+          "-crf",
+          "23",
+          "<derivative>"
+        ],
+        "profile_id": "HN_BEAUTY_BILATERAL_FILTER"
+      },
+      "HN_DIAGNOSTIC_STANDIN_CENTER_ELLIPSE_BG_BLUR": {
+        "description": "full duration, sharp centre ellipse (0.30 W x 0.45 H radii, centre at 0.45 H) over Gaussian blur sigma 12, H.264 CRF 23. DIAGNOSTIC STAND-IN: fixed centre-ellipse sharp region over a Gaussian-blurred frame. It is NOT person segmentation and NOT genuine background-blur conferencing footage (Architect ruling 2026-11-30, item 5).",
+        "ffmpeg": [
+          "ffmpeg",
+          "-nostdin",
+          "-v",
+          "error",
+          "-i",
+          "<parent>",
+          "-filter_complex",
+          "[0:v]pad=ceil(iw/2)*2:ceil(ih/2)*2,split[a][b];[b]gblur=sigma=12[bl];[a]format=yuva444p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='if(lte(pow((X-W/2)/(0.30*W),2)+pow((Y-0.45*H)/(0.45*H),2),1),255,0)'[fg];[bl][fg]overlay=format=auto,format=yuv420p[v]",
+          "-map",
+          "[v]",
+          "-an",
+          "-sn",
+          "-dn",
+          "-map_metadata",
+          "-1",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "medium",
+          "-pix_fmt",
+          "yuv420p",
+          "-threads",
+          "2",
+          "-bitexact",
+          "-movflags",
+          "+faststart",
+          "-crf",
+          "23",
+          "<derivative>"
+        ],
+        "profile_id": "HN_DIAGNOSTIC_STANDIN_CENTER_ELLIPSE_BG_BLUR"
+      },
+      "HN_LOWLIGHT_SENSOR_NOISE": {
+        "description": "full duration, darken (brightness -0.15, contrast 0.85) + seeded temporal uniform noise (alls 12), H.264 CRF 23",
+        "ffmpeg": [
+          "ffmpeg",
+          "-nostdin",
+          "-v",
+          "error",
+          "-i",
+          "<parent>",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "eq=brightness=-0.15:contrast=0.85,noise=alls=12:allf=t+u:all_seed=20261021,pad=ceil(iw/2)*2:ceil(ih/2)*2",
+          "-an",
+          "-sn",
+          "-dn",
+          "-map_metadata",
+          "-1",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "medium",
+          "-pix_fmt",
+          "yuv420p",
+          "-threads",
+          "2",
+          "-bitexact",
+          "-movflags",
+          "+faststart",
+          "-crf",
+          "23",
+          "<derivative>"
+        ],
+        "profile_id": "HN_LOWLIGHT_SENSOR_NOISE"
+      },
+      "HN_LOW_BITRATE_400K": {
+        "description": "full duration, native resolution, H.264 single pass 400 kbit/s cap",
+        "ffmpeg": [
+          "ffmpeg",
+          "-nostdin",
+          "-v",
+          "error",
+          "-i",
+          "<parent>",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "pad=ceil(iw/2)*2:ceil(ih/2)*2",
+          "-an",
+          "-sn",
+          "-dn",
+          "-map_metadata",
+          "-1",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "medium",
+          "-pix_fmt",
+          "yuv420p",
+          "-threads",
+          "2",
+          "-bitexact",
+          "-movflags",
+          "+faststart",
+          "-b:v",
+          "400k",
+          "-maxrate",
+          "400k",
+          "-bufsize",
+          "800k",
+          "<derivative>"
+        ],
+        "profile_id": "HN_LOW_BITRATE_400K"
+      },
+      "HN_MOTION_DEFOCUS_BLUR": {
+        "description": "full duration, Gaussian blur sigma 2.5, H.264 CRF 23",
+        "ffmpeg": [
+          "ffmpeg",
+          "-nostdin",
+          "-v",
+          "error",
+          "-i",
+          "<parent>",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "gblur=sigma=2.5,pad=ceil(iw/2)*2:ceil(ih/2)*2",
+          "-an",
+          "-sn",
+          "-dn",
+          "-map_metadata",
+          "-1",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "medium",
+          "-pix_fmt",
+          "yuv420p",
+          "-threads",
+          "2",
+          "-bitexact",
+          "-movflags",
+          "+faststart",
+          "-crf",
+          "23",
+          "<derivative>"
+        ],
+        "profile_id": "HN_MOTION_DEFOCUS_BLUR"
+      },
+      "HN_SOCIAL_RECOMPRESS_CRF34": {
+        "description": "full duration, native fps, short side 720, H.264 CRF 34",
+        "ffmpeg": [
+          "ffmpeg",
+          "-nostdin",
+          "-v",
+          "error",
+          "-i",
+          "<parent>",
+          "-map",
+          "0:v:0",
+          "-vf",
+          "scale='if(lte(iw,ih),720,-2)':'if(lte(iw,ih),-2,720)':flags=bicubic",
+          "-an",
+          "-sn",
+          "-dn",
+          "-map_metadata",
+          "-1",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "medium",
+          "-pix_fmt",
+          "yuv420p",
+          "-threads",
+          "2",
+          "-bitexact",
+          "-movflags",
+          "+faststart",
+          "-crf",
+          "34",
+          "<derivative>"
+        ],
+        "profile_id": "HN_SOCIAL_RECOMPRESS_CRF34"
+      }
+    },
+    "reporting_blocks": [
+      "(a) paired original vs transformed REAL score deltas",
+      "(b) paired original vs transformed AI score deltas",
+      "(c) matched-cohort AUROC, AUPRC, dAUROC vs M0 (paired cluster bootstrap), TPR at cohort-own FPR 0 / 0.01 / 0.05 and at the fixed R19-T3 reference thresholds"
+    ]
+  },
+  "fix3_fix5_leakage": {
+    "all_records": "0 cross-split sha256, source_cluster_id and partition_unit_id overlap; 8-frame dHash min Hamming distance <= 10 bits checked for every record",
+    "known_subject": "0 cross-split overlap for normalised non-null subject_id values",
+    "media_access": "R18 VAL and LOCKED_TEST media are never extracted, opened, decoded, probed, scored or inspected",
+    "null_subject": "never joined on null and never evidence of independence",
+    "perceptual_resolution": "any cross-split pair at <= 10 bits involving an R19 record is UNRESOLVED (no media may be opened to adjudicate it) and the R19 record is quarantined before the freeze. Derivatives get no exemption (Architect ruling item 4); the frozen R18-T3 adjudication of the parent is recorded for information only",
+    "r18_inputs": "r18_t3_freeze.json records (sha256, source_cluster_id, partition_unit_id, subject_id, split) and r18_t3_perceptual_adjudications.json frame_hashes[<sha256>].frames only",
+    "r19_val_test": "SEALED_UNSCORED; media kept outside the scoring corpus mount",
+    "schema": "'subject_id' key must be present (missing key -> STOP); null is an explicitly unknown subject"
+  },
+  "hard_negative_domains": {
+    "diagnostic_stand_in": [
+      "HN_DIAGNOSTIC_STANDIN_CENTER_ELLIPSE_BG_BLUR"
+    ],
+    "external_real": "none approved (VCD1 TH-OB/TH-BB not approved; no archive clip passes the frozen R18 trust-anchor rules)",
+    "parents": {
+      "DEV_REAL": "the 83 frozen R18-DEV REAL clips",
+      "DEV_REAL_FACE": "the frozen R18-DEV REAL clips with face_present true"
+    },
+    "primary_binary": [
+      "HN_SOCIAL_RECOMPRESS_CRF34",
+      "HN_LOW_BITRATE_400K",
+      "HN_MOTION_DEFOCUS_BLUR",
+      "HN_LOWLIGHT_SENSOR_NOISE"
+    ],
+    "stand_in_label": "DIAGNOSTIC STAND-IN: fixed centre-ellipse sharp region over a Gaussian-blurred frame. It is NOT person segmentation and NOT genuine background-blur conferencing footage (Architect ruling 2026-11-30, item 5).",
+    "stress_track": [
+      "HN_BEAUTY_BILATERAL_FILTER"
+    ]
+  },
+  "methodology_sha256": "567276e95f736c5b55d0086cbd0eb3ed8d262f4bf29cc2f0f353125b81a3d107",
+  "no_automatic_authorization": "No category in any outcome dimension automatically authorizes production promotion, threshold selection, R19-T5 execution or any production change. Advancing to R19-T5 requires an explicit post-T4 Architect review and ruling.",
+  "outcome_dimensions": {
+    "FORMAT_CONFOUND_OUTCOME": {
+      "boundaries": [
+        {
+          "boundary_nature": "EXPLORATORY_HEURISTIC_NOT_VALIDATED_SAFETY_CRITERION",
+          "meaning": "every cohort must keep all 72 DEV AI parents",
+          "name": "min_usable_ai_per_cohort",
+          "value": 72
+        },
+        {
+          "boundary_nature": "EXPLORATORY_HEURISTIC_NOT_VALIDATED_SAFETY_CRITERION",
+          "meaning": "every cohort must keep all 83 DEV REAL parents",
+          "name": "min_usable_real_per_cohort",
+          "value": 83
+        },
+        {
+          "boundary_nature": "EXPLORATORY_HEURISTIC_NOT_VALIDATED_SAFETY_CRITERION",
+          "meaning": "TPR_Mk(<=1% FPR) < 0.5 x TPR_M0",
+          "name": "relative_low_fpr_recall_drop",
+          "value": 0.5
+        },
+        {
+          "boundary_nature": "EXPLORATORY_HEURISTIC_NOT_VALIDATED_SAFETY_CRITERION",
+          "meaning": "max |median paired delta| >= 0.25 x (median AI - median REAL) at M0",
+          "name": "median_shift_share_of_m0_gap",
+          "value": 0.25
+        },
+        {
+          "boundary_nature": "EXPLORATORY_HEURISTIC_NOT_VALIDATED_SAFETY_CRITERION",
+          "meaning": "95% cluster-bootstrap AUROC CI lower bound",
+          "name": "auroc_ci_lower_chance",
+          "value": 0.5
+        }
+      ],
+      "evaluated_on": "CAND_CLIPDET_LATENT10K_PLUS (primary); cohorts M0..M3",
+      "rules": [
+        {
+          "category": "INSUFFICIENT_EVIDENCE",
+          "condition": "any cohort M0..M3 has < 72 usable AI or < 83 usable REAL, OR the M0 median gap <= 0, OR any cohort's AUROC bootstrap has valid_replicate_count == 0",
+          "order": 1
+        },
+        {
+          "category": "DOMINATED_BY_FORMAT_CONFOUND",
+          "condition": "rule 1 false AND some Mk (k=1..3) has AUROC CI lower <= 0.5 OR TPR at cohort-own <=1% FPR == 0.0",
+          "order": 2
+        },
+        {
+          "category": "PARTIALLY_FORMAT_SENSITIVE",
+          "condition": "rules 1-2 false AND some Mk has TPR(<=1%) < 0.5 x TPR_M0(<=1%) OR max(|median dAI_k|, |median dREAL_k|) >= 0.25 x M0 median gap",
+          "order": 3
+        },
+        {
+          "category": "FORMAT_ROBUST_SEPARATION",
+          "condition": "else",
+          "order": 4
+        }
+      ]
+    },
+    "HARD_NEGATIVE_REAL_OUTCOME": {
+      "boundaries": [
+        {
+          "boundary_nature": "EXPLORATORY_HEURISTIC_NOT_VALIDATED_SAFETY_CRITERION",
+          "meaning": "share of domain clips >= 0.777513",
+          "name": "flag_rate_at_t3_0fp",
+          "value": 0.2
+        },
+        {
+          "boundary_nature": "EXPLORATORY_HEURISTIC_NOT_VALIDATED_SAFETY_CRITERION",
+          "meaning": "domain median LLR",
+          "name": "median_score_zero",
+          "value": 0.0
+        }
+      ],
+      "evaluated_on": "CAND_CLIPDET_LATENT10K_PLUS; per hard-negative domain; rolled up separately for ELIGIBLE_PRIMARY_BINARY and ELIGIBLE_STRESS_TRACK_ONLY domains (diagnostic stand-in domains are reported but excluded from rollups)",
+      "rollup_empty_group": "INSUFFICIENT_EVIDENCE",
+      "rollup_precedence": [
+        "SYSTEMATIC_FALSE_POSITIVE_DOMAIN",
+        "TAIL_BREACH_ABOVE_T3_MAX_REAL",
+        "INSUFFICIENT_EVIDENCE",
+        "BOUNDED_BELOW_T3_MAX_REAL"
+      ],
+      "rules": [
+        {
+          "category": "INSUFFICIENT_EVIDENCE",
+          "condition": "N_d == 0",
+          "order": 1
+        },
+        {
+          "category": "SYSTEMATIC_FALSE_POSITIVE_DOMAIN",
+          "condition": "rule 1 false AND (median >= 0.0 OR flag rate at 0.777513 >= 20%)",
+          "order": 2
+        },
+        {
+          "category": "TAIL_BREACH_ABOVE_T3_MAX_REAL",
+          "condition": "rules 1-2 false AND max > 0.777513",
+          "order": 3
+        },
+        {
+          "category": "BOUNDED_BELOW_T3_MAX_REAL",
+          "condition": "else",
+          "order": 4
+        }
+      ]
+    },
+    "NON_RAPIDATA_AI_OUTCOME": {
+      "boundaries": [
+        {
+          "boundary_nature": "EXPLORATORY_HEURISTIC_NOT_VALIDATED_SAFETY_CRITERION",
+          "meaning": "usable non-Rapidata DEV clips",
+          "name": "N_ext_min",
+          "value": 15
+        },
+        {
+          "boundary_nature": "EXPLORATORY_HEURISTIC_NOT_VALIDATED_SAFETY_CRITERION",
+          "meaning": "independent non-Rapidata DEV source groups",
+          "name": "K_ext_min",
+          "value": 5
+        },
+        {
+          "boundary_nature": "EXPLORATORY_HEURISTIC_NOT_VALIDATED_SAFETY_CRITERION",
+          "meaning": "95% cluster-bootstrap AUROC CI lower",
+          "name": "auroc_ci_lower_chance",
+          "value": 0.5
+        }
+      ],
+      "evaluated_on": "CAND_CLIPDET_LATENT10K_PLUS; R19-EXT-AI-DEV vs the 83 R18-DEV REAL (sealed R19-T3 scores)",
+      "rules": [
+        {
+          "category": "INSUFFICIENT_EVIDENCE",
+          "condition": "N_ext < 15 OR K_ext < 5 OR the AUROC bootstrap is undefined",
+          "order": 1
+        },
+        {
+          "category": "FAILS_ON_NON_RAPIDATA_AI",
+          "condition": "rule 1 false AND AUROC CI lower <= 0.5",
+          "order": 2
+        },
+        {
+          "category": "SEPARATES_BUT_SHIFTED_OPERATING_POINT",
+          "condition": "rules 1-2 false AND recall at 0.777513 == 0.0",
+          "order": 3
+        },
+        {
+          "category": "GENERALIZES_TO_NON_RAPIDATA_AI",
+          "condition": "else",
+          "order": 4
+        }
+      ]
+    },
+    "R19_T5_EVIDENCE_SUFFICIENCY": {
+      "boundaries": [],
+      "evaluated_on": "synthesis of dimensions 1-3; descriptive, for Architect review only",
+      "rules": [
+        {
+          "category": "INSUFFICIENT_EVIDENCE",
+          "condition": "leakage audit status != CLEAN OR dimension 1 == INSUFFICIENT_EVIDENCE OR every ELIGIBLE_PRIMARY_BINARY hard-negative domain is INSUFFICIENT_EVIDENCE",
+          "order": 1
+        },
+        {
+          "category": "CONFOUNDED_OR_NON_GENERALIZING_EVIDENCE",
+          "condition": "rule 1 false AND (dimension 1 == DOMINATED_BY_FORMAT_CONFOUND OR dimension 2 == FAILS_ON_NON_RAPIDATA_AI)",
+          "order": 2
+        },
+        {
+          "category": "CAVEATED_EVIDENCE_REQUIRES_ARCHITECT_RULING",
+          "condition": "rules 1-2 false AND (dimension 1 == PARTIALLY_FORMAT_SENSITIVE OR dimension 2 in {INSUFFICIENT_EVIDENCE, SEPARATES_BUT_SHIFTED_OPERATING_POINT} OR any ELIGIBLE_PRIMARY_BINARY hard-negative domain in {INSUFFICIENT_EVIDENCE, SYSTEMATIC_FALSE_POSITIVE_DOMAIN, TAIL_BREACH_ABOVE_T3_MAX_REAL})",
+          "order": 3
+        },
+        {
+          "category": "UNCONFOUNDED_DEV_EVIDENCE_FOR_ARCHITECT_T5_REVIEW",
+          "condition": "else",
+          "order": 4
+        }
+      ]
+    }
+  },
+  "precedence": "deterministic top-to-bottom, first matching rule wins; rule 4 is the else branch, so the categories are mutually exclusive and collectively exhaustive",
+  "schema": "r19-t4-preregistered-methodology-1",
+  "statistics": {
+    "bootstrap": "class-stratified source-cluster bootstrap (r18_t4_characterize.bootstrap); dAUROC pairs Mk with M0 on the same resampled parents",
+    "bootstrap_replicates": 1000,
+    "ci_level": 0.95,
+    "comparator": "score >= threshold",
+    "metric_population": "status == SUCCESS only",
+    "reference_thresholds": {
+      "CAND_CLIPDET_LATENT10K_PLUS": {
+        "t3_0fp": 0.7775131724774839,
+        "t3_le5pct_fpr": -0.3615196235477924
+      },
+      "CAND_D3_XCLIP16": {
+        "t3_0fp": -0.407875508069992,
+        "t3_le5pct_fpr": -0.6058886051177977
+      }
+    },
+    "seed": 20261021,
+    "target_fprs": [
+      0.0,
+      0.01,
+      0.05
+    ]
+  },
+  "task_id": "R19-T4"
+}
