@@ -1,0 +1,365 @@
+{
+  "authority": "r19_t5_implementation_plan.md (Rev 3, Architect PASS WITH FIXES 1-7 + Rev 2 Corrections 1-3, 2026-11-30)",
+  "candidates": [
+    {
+      "family": "A",
+      "id": "C_R19_01_CLIPDET_MEAN_R18_0FP",
+      "kind": "CLIP",
+      "pool": "POOL_MEAN",
+      "quality_gate": null,
+      "rule": "DETECTED iff POOL_MEAN >= tau; decided iff CLIPDET SUCCESS",
+      "specialists": [],
+      "tau_rule": "TAU_R18_DEV_0FP"
+    },
+    {
+      "family": "A",
+      "id": "C_R19_02_CLIPDET_MEAN_ALL_HN_0FP",
+      "kind": "CLIP",
+      "pool": "POOL_MEAN",
+      "quality_gate": null,
+      "rule": "as C_R19_01 with TAU_R18_PLUS_ALL_PRIMARY_HN_0FP",
+      "specialists": [],
+      "tau_rule": "TAU_R18_PLUS_ALL_PRIMARY_HN_0FP"
+    },
+    {
+      "family": "B",
+      "id": "C_R19_03_CLIPDET_TRIM1_R18_0FP",
+      "kind": "CLIP",
+      "pool": "POOL_TRIM_TOP1",
+      "quality_gate": null,
+      "rule": "DETECTED iff POOL_TRIM_TOP1 >= tau",
+      "specialists": [],
+      "tau_rule": "TAU_R18_DEV_0FP"
+    },
+    {
+      "family": "B",
+      "id": "C_R19_04_CLIPDET_TRIM1_CLEAN_HN_0FP",
+      "kind": "CLIP",
+      "pool": "POOL_TRIM_TOP1",
+      "quality_gate": null,
+      "rule": "DETECTED iff POOL_TRIM_TOP1 >= tau",
+      "specialists": [],
+      "tau_rule": "TAU_R18_PLUS_CLEAN_HN_0FP"
+    },
+    {
+      "family": "B",
+      "id": "C_R19_05_CLIPDET_ORDER6_R18_0FP",
+      "kind": "CLIP",
+      "pool": "POOL_ORDER6_P75",
+      "quality_gate": null,
+      "rule": "DETECTED iff POOL_ORDER6_P75 >= tau",
+      "specialists": [],
+      "tau_rule": "TAU_R18_DEV_0FP"
+    },
+    {
+      "family": "B",
+      "id": "C_R19_06_CLIPDET_MEDIAN_R18_0FP",
+      "kind": "CLIP",
+      "pool": "POOL_MEDIAN",
+      "quality_gate": null,
+      "rule": "DETECTED iff POOL_MEDIAN >= tau",
+      "specialists": [],
+      "tau_rule": "TAU_R18_DEV_0FP"
+    },
+    {
+      "family": "C",
+      "id": "C_R19_07_CLIPDET_MEAN_QBLUR_ALL_HN_0FP",
+      "kind": "CLIP",
+      "pool": "POOL_MEAN",
+      "quality_gate": "QG_BLUR_P05",
+      "rule": "Q fail -> ABSTAIN_LOW_QUALITY_BLUR; else DETECTED iff POOL_MEAN >= tau",
+      "specialists": [],
+      "tau_rule": "TAU_R18_PLUS_ALL_PRIMARY_HN_0FP"
+    },
+    {
+      "family": "C",
+      "id": "C_R19_08_CLIPDET_TRIM1_QBLUR_ALL_HN_0FP",
+      "kind": "CLIP",
+      "pool": "POOL_TRIM_TOP1",
+      "quality_gate": "QG_BLUR_P05",
+      "rule": "Q fail -> ABSTAIN_LOW_QUALITY_BLUR; else DETECTED iff POOL_TRIM_TOP1 >= tau",
+      "specialists": [],
+      "tau_rule": "TAU_R18_PLUS_ALL_PRIMARY_HN_0FP"
+    },
+    {
+      "family": "C",
+      "id": "C_R19_09_CLIPDET_TRIM1_QJOINT_ALL_HN_0FP",
+      "kind": "CLIP",
+      "pool": "POOL_TRIM_TOP1",
+      "quality_gate": "QG_BLUR_BPP_JOINT",
+      "rule": "Q fail -> ABSTAIN_LOW_QUALITY_BLUR_OR_BPP; else DETECTED iff POOL_TRIM_TOP1 >= tau",
+      "specialists": [],
+      "tau_rule": "TAU_R18_PLUS_ALL_PRIMARY_HN_0FP"
+    },
+    {
+      "family": "D",
+      "id": "C_R19_10_OR_CLIPDET_TRIM1_B7_MEAN_R18_0FP",
+      "kind": "OR",
+      "pool": "POOL_TRIM_TOP1",
+      "quality_gate": null,
+      "rule": "DETECTED iff POOL_TRIM_TOP1 >= tau_clip OR (B7 SUCCESS and B7 >= tau_b7); decided iff CLIPDET SUCCESS or a hit; signals never averaged",
+      "specialists": [
+        "B7"
+      ],
+      "tau_rule": "TAU_R18_DEV_0FP"
+    },
+    {
+      "family": "D",
+      "id": "C_R19_11_OR_CLIPDET_TRIM1_QJOINT_B7_LIP_0FP",
+      "kind": "OR",
+      "pool": "POOL_TRIM_TOP1",
+      "quality_gate": "QG_BLUR_BPP_JOINT",
+      "rule": "DETECTED iff (Q PASS and POOL_TRIM_TOP1 >= tau_clip) OR (B7 SUCCESS and B7 >= tau_b7) OR (LIP SUCCESS and LIP >= tau_lip); decided iff (Q PASS and CLIPDET SUCCESS) or a hit; Q fail and no hit -> ABSTAIN_LOW_QUALITY_BLUR_OR_BPP (a quiet specialist never clears)",
+      "specialists": [
+        "B7",
+        "LIP"
+      ],
+      "tau_rule": "TAU_R18_PLUS_ALL_PRIMARY_HN_0FP"
+    },
+    {
+      "family": "E",
+      "id": "C_R19_12_CORROBORATED_ZCLIP_B7_HINGE_R18_0FP",
+      "kind": "HINGE",
+      "pool": "POOL_TRIM_TOP1",
+      "quality_gate": null,
+      "rule": "DETECTED iff S >= tau (hinge below); decided iff CLIPDET SUCCESS",
+      "specialists": [
+        "B7"
+      ],
+      "tau_rule": "TAU_R18_DEV_0FP"
+    }
+  ],
+  "d_t5_4_option_a": "Zero new detector inference. Scores are read only from r19_t3_dev_detector_scores.json, r19_t4_dev_validation_scores.json and r18_t4_detector_scores.json. B7 (face_manipulation) and LipForensics (lip_forensics) on R19-FMT-DEV, R19-HN-DEV and R19-EXT-AI-DEV are 'UNAVAILABLE_NOT_SCORED': never imputed, never copied from a parent clip, never a negative clearance.",
+  "dev_only": {
+    "guard": "every loaded case must have split == 'DEV'; any other split is refused fail-closed",
+    "never_opened": [
+      "R18-VAL (60)",
+      "R18-LOCKED_TEST (91)",
+      "R19-EXT-AI-VAL (13)",
+      "R19-EXT-AI-TEST (30)",
+      "~/deepguard-r19-t4-sealed-media/"
+    ]
+  },
+  "forwarding": {
+    "fail_closed": "0 qualifiers -> forwarded_challengers = [], verdict NO_VIABLE_CHALLENGER",
+    "max_forwarded_challengers": 3,
+    "rule": "best-ranked qualifier of each distinct family in rank order up to 3, then fill by overall rank"
+  },
+  "frame_pooling": {
+    "POOL_MEAN": "mean(u(1..8)) == the persisted score (asserted)",
+    "POOL_MEDIAN": "(u(4) + u(5)) / 2",
+    "POOL_ORDER6_P75": "u(6) (3rd-highest of 8)",
+    "POOL_TRIM_TOP1": "mean(u(1..7)) (drops the single highest frame)",
+    "input": "the 8 sealed CAND_CLIPDET_LATENT10K_PLUS unit_scores[*].ai_positive_score, u(1) <= ... <= u(8) sorted"
+  },
+  "gates": {
+    "G_DEV_1": "R18-DEV: decided_real == 0 -> NOT_EVALUABLE FAIL; else observed_fp == 0",
+    "G_DEV_2": "coverage: R18-DEV REAL >= 0.85, R18-DEV AI >= 0.85, HN_LOWLIGHT + HN_CRF34 REAL >= 0.85, HN primary rollup REAL >= 0.65, R19-EXT-AI-DEV AI >= 0.80",
+    "G_DEV_3": "decided_real == 0 in the primary rollup, HN_LOWLIGHT, HN_CRF34 or HN_BEAUTY -> NOT_EVALUABLE FAIL; else observed_fp == 0 on HN_LOWLIGHT, HN_CRF34 and HN_BEAUTY AND rollup observed_fp <= 4 AND rollup observed_fp / decided_real <= 0.020 (checked independently)",
+    "G_DEV_4": "each of M1..M3: decided_real == 0 -> NOT_EVALUABLE FAIL; else observed_fp <= 1 AND observed_fp / decided_real <= 1/59 AND unconditional_end_to_end_ai_recall >= 0.30",
+    "G_DEV_5": "R18-DEV AI observed_tp >= 18 (of 72) AND R19-EXT-AI-DEV observed_tp >= 3 (of 43)",
+    "arithmetic": "ratios compared in exact integer arithmetic"
+  },
+  "governance": "Every DEV 0-FP threshold and reading below is an EXPLORATORY_DEV_SELECTION_CRITERION, not production safety evidence. No candidate outside this table may be created, tuned or evaluated. Gates are never relaxed and thresholds never modified post hoc.",
+  "hinge": {
+    "S": "z_trim1 + 0.50 * I[B7 == SUCCESS] * max(0, (s_B7 - p90_B7) / sigma_B7)",
+    "missing": "B7 not SUCCESS or UNAVAILABLE_NOT_SCORED adds 0.0 (never penalises or clears)",
+    "p90_B7": "np.percentile(R18-DEV REAL B7 SUCCESS scores, 90, linear) (asserted == 0.6358179220131465)",
+    "sigma_B7": "np.std(R18-DEV REAL B7 SUCCESS scores, ddof 0)",
+    "z_trim1": "(POOL_TRIM_TOP1 - mean) / std over R18-DEV REAL POOL_TRIM_TOP1 (np.mean, np.std ddof 0)"
+  },
+  "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+  "metrics": {
+    "bootstrap": {
+      "ci": "percentile 2.5/97.5",
+      "replicates": 1000,
+      "seed": 20261130,
+      "unit": "whole source_cluster_id clusters (R19-EXT-AI-DEV: the provider group, == source_cluster_id)"
+    },
+    "lineage": "lineage_root_sha256 = parent_sha256 or sha256; derivatives carry the parent's source_cluster_id and partition_unit_id; derivative cohorts are evaluated per cohort/domain and as paired transitions against their R18-DEV parent, never pooled with R18-DEV as independent observations",
+    "per_view": [
+      "total_real",
+      "decided_real",
+      "abstained_real_low_quality",
+      "abstained_real_detector_unavailable",
+      "real_decision_coverage",
+      "real_abstention_rate",
+      "b7_status_counts",
+      "lip_status_counts",
+      "observed_fp",
+      "conditional_fpr_on_decided_real (+ exact Clopper-Pearson 95% CI; null + NOT_EVALUABLE if decided_real == 0)",
+      "unconditional_fp_rate",
+      "total_ai",
+      "decided_ai",
+      "abstained_ai_low_quality",
+      "abstained_ai_detector_unavailable",
+      "ai_decision_coverage",
+      "ai_abstention_rate",
+      "observed_tp",
+      "conditional_tpr_on_decided_ai (+ CP and cluster-bootstrap CI)",
+      "unconditional_end_to_end_ai_recall = observed_tp / total_ai (+ CP and cluster-bootstrap CI)"
+    ],
+    "views": {
+      "HN domains": "each R19-HN-DEV domain separately",
+      "HN_DIAGNOSTIC_STANDIN_CENTER_ELLIPSE_BG_BLUR": "reported separately, excluded from every rollup",
+      "M1/M2/M3": "R19-FMT-DEV per profile",
+      "R18-DEV": "155 (72 AI / 83 REAL)",
+      "R19-EXT-AI-DEV": "43 NFI AI vs the 83 R18-DEV REAL controls",
+      "R19-HN-DEV_PRIMARY_ROLLUP": "the 4 primary domains (251)",
+      "R19-HN-DEV_STRESS_ROLLUP": "HN_BEAUTY_BILATERAL_FILTER (51)"
+    }
+  },
+  "no_automatic_authorization": "Forwarding only makes a challenger eligible for the R19-T6 VAL gate. Nothing here changes production, r9-v5.0.0 or any threshold in use.",
+  "outcomes": {
+    "ABSTAIN_DETECTOR_UNAVAILABLE": "INCONCLUSIVE, deciding detector unavailable / coverage incomplete",
+    "ABSTAIN_LOW_QUALITY": "INCONCLUSIVE, input-quality gate failed",
+    "DETECTED": "decided positive",
+    "NOT_DETECTED": "decided negative"
+  },
+  "production_references": {
+    "REF_PROD_R9_V5_0_0_COUNTERFACTUAL_NO_SVD": {
+      "expected_r18_dev": {
+        "VERIFIED_AI": {
+          "R9-300": 44,
+          "R9-301": 28
+        },
+        "VERIFIED_REAL": {
+          "R9-300": 67,
+          "R9-301": 16
+        }
+      },
+      "inputs": "svd = None; persisted face_manipulation + lip_forensics rows"
+    },
+    "REF_PROD_R9_V5_0_0_OBSERVED_R18_T4": {
+      "expected_r18_dev": {
+        "VERIFIED_AI": {
+          "R9-101": 2,
+          "R9-300": 42,
+          "R9-301": 28
+        },
+        "VERIFIED_REAL": {
+          "R9-200": 2,
+          "R9-300": 65,
+          "R9-301": 16
+        }
+      },
+      "inputs": "persisted r18_t4_detector_scores.json synthetic_video + face_manipulation + lip_forensics rows",
+      "plan_text_discrepancy": "plan Rev 3 states AI 43 R9-300 + 27 R9-301; the sealed rows give 42 + 28 because both SVD-hit AI clips (02c540565af3, 031b5af1fa49) have B7 SUCCESS. decided_ai 2/72, abstained_ai 70/72, observed_tp 2 and every REAL figure match the plan. Repository wins (AGENTS.md)."
+    },
+    "abstained": "INCONCLUSIVE (R9-300 / R9-301) whenever d_hits == 0 and d_usable < 2; never a decided negative",
+    "constants": {
+      "D_TOTAL_V5": 2,
+      "FACE_T_HIGH": 0.9867589175701141,
+      "LIP_T_HIGH": 0.22962537594139576,
+      "SVD_T_HIGH": 0.9550971388816833,
+      "lip_forensics": "evidence_only, never read by evaluate_v5"
+    },
+    "decided": "MANIPULATION_DETECTED (R9-100/101/102) or NO_CALIBRATED_MANIPULATION_SIGNAL (R9-200, requires d_usable == 2 and d_hits == 0)",
+    "engine": "apps/api/app/risk_engine.py::evaluate_v5 (loaded by path, unchanged)",
+    "r19_t4_cohorts": "svd, face and lip are UNAVAILABLE_NOT_SCORED -> evaluate_v5(None, None, None)",
+    "ruleset": "r9-v5.0.0"
+  },
+  "quality_gates": {
+    "QG_BLUR_BPP_JOINT": {
+      "fail_reason": "ABSTAIN_LOW_QUALITY_BLUR_OR_BPP",
+      "pass": "sharpness_lap_var >= q_sharp and bpp >= q_bpp",
+      "q_bpp": "P5(bpp | R18-DEV REAL)",
+      "q_sharp": "P5(sharpness_lap_var | R18-DEV REAL)"
+    },
+    "QG_BLUR_P05": {
+      "fail_reason": "ABSTAIN_LOW_QUALITY_BLUR",
+      "pass": "sharpness_lap_var >= q_sharp",
+      "q_bpp": 0,
+      "q_sharp": "P5(sharpness_lap_var | R18-DEV REAL)"
+    },
+    "derivation_population": "R18-DEV VERIFIED_REAL only (83 clips); no VERIFIED_AI measurement is read by the floor derivation",
+    "percentile": "np.percentile(values, 5, method='linear')"
+  },
+  "quality_measurements": {
+    "bpp": "bitrate_bps / (width * height * fps); bitrate = video stream bit_rate, else format bit_rate (ffprobe)",
+    "frames": "DETERMINISTIC_UNIFORM_8_PNG (r19_t2_integrate.extract_uniform_frames, r19-mac-cpu-eval-v1 image ffmpeg), decoded in a model-free --network none container with the corpus mounted read-only",
+    "sharpness_lap_var": "median over the sampled frames of var(L), L = 3x3 discrete Laplacian [[0,1,0],[1,-4,1],[0,1,0]] (cv2.Laplacian ksize=1, BORDER_REFLECT_101, float64) of the BT.601 luma 0.299R + 0.587G + 0.114B (float64) of the canonical 224x224 evaluation crop (torchvision Resize(224, BICUBIC) + CenterCrop(224), the CLIPDET input geometry); var with ddof 0",
+    "unmeasurable": "a clip whose sharpness or bpp cannot be measured FAILS every quality gate (abstains)"
+  },
+  "ranking": [
+    "1 ascending HN primary rollup conditional_fpr_on_decided_real (round 6)",
+    "2 descending R18-DEV unconditional_end_to_end_ai_recall",
+    "3 descending R19-EXT-AI-DEV unconditional_end_to_end_ai_recall",
+    "4 descending mean M1..M3 unconditional_end_to_end_ai_recall",
+    "5 descending HN primary rollup real_decision_coverage",
+    "6 family A < B < C < D < E, then ascending candidate number"
+  ],
+  "schema": "r19-t5-preregistered-challenger-spec-1",
+  "spec_sha256": "5f5bca33bde96da3450a700ae60b5fb1019feb1504e8674dea23ff5d274d9c4d",
+  "task_id": "R19-T5",
+  "threshold_rules": {
+    "TAU_R18_DEV_0FP": "nextafter(max{s(r): r in R18-DEV REAL, Q(r) = PASS}, +inf)",
+    "TAU_R18_PLUS_ALL_PRIMARY_HN_0FP": "nextafter(max{s(r): r in R18-DEV REAL u R19-HN-DEV primary (4 domains, 251), Q(r) = PASS}, +inf)",
+    "TAU_R18_PLUS_CLEAN_HN_0FP": "nextafter(max{s(r): r in R18-DEV REAL u HN_LOWLIGHT_SENSOR_NOISE u HN_SOCIAL_RECOMPRESS_CRF34, Q(r) = PASS}, +inf)",
+    "comparator": "a reading is a hit iff s >= tau",
+    "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+    "specialists": "B7 and LIP: TAU_R18_DEV_0FP over R18-DEV REAL with status SUCCESS (persisted score; LIP score = sigmoid of the mean window logit as persisted)"
+  },
+  "upstream_digests": [
+    {
+      "key": "file_sha256",
+      "path": "apps/api/app/risk_engine.py",
+      "publication_sha256": null,
+      "sealed": "ec37f87859066b899ea030c01b115b5bfbd8040c71f327910f458298a4b59f48"
+    },
+    {
+      "key": "manifest_sha256",
+      "path": "scripts/eval/specs/r18_t3_freeze.json",
+      "publication_sha256": null,
+      "sealed": "8197e0243f441865c00f28ef56132c47afb155079d3cf63b80424c85981f694b"
+    },
+    {
+      "key": "file_sha256",
+      "path": "scripts/eval/baselines/r18_t4_detector_scores.json",
+      "publication_sha256": null,
+      "sealed": "fa762dc3378cc9a3a3513a962bbb6b8f795edca4e84892fd6a12f37b93b675c1"
+    },
+    {
+      "key": "shortlist_sha256",
+      "path": "scripts/eval/specs/r19_t1_candidate_shortlist.json",
+      "publication_sha256": null,
+      "sealed": "ecc68a5d56e15a39488718b92a1dfd1935d5b5e2dc9bbc161c8a702e471be3cb"
+    },
+    {
+      "key": "scores_sha256",
+      "path": "scripts/eval/baselines/r19_t3_dev_detector_scores.json",
+      "publication_sha256": "7f62a18a2756733635496f925eb98e58fd51e87b4cc8e1f3c91646070a9fe241",
+      "sealed": "da4d65ca497bb1b0df41fbc5880068434cdcdb70d2ba11ec75460de17d03d504"
+    },
+    {
+      "key": "metrics_sha256",
+      "path": "scripts/eval/baselines/r19_t3_dev_characterization_metrics.json",
+      "publication_sha256": "9731ae6139b0cdfde69d9101e8e7ff3dcf547fd7d79d62892e66a666a5be7937",
+      "sealed": "44f2213e7a90292869345a689d2c767b93a500d2e0664e4d87fd6c327b3df857"
+    },
+    {
+      "key": "methodology_sha256",
+      "path": "scripts/eval/specs/r19_t4_preregistered_methodology.json",
+      "publication_sha256": null,
+      "sealed": "567276e95f736c5b55d0086cbd0eb3ed8d262f4bf29cc2f0f353125b81a3d107"
+    },
+    {
+      "key": "freeze_sha256",
+      "path": "scripts/eval/specs/r19_t4_dataset_freeze.json",
+      "publication_sha256": "d1e78b4389cb613cd8e347948751cd68e7e92b4663892f931180e87cd003ad73",
+      "sealed": "8e95f4cbf47d4e00d17aa4c841ffc5eb571586881761091429b6fae53e921ce7"
+    },
+    {
+      "key": "scores_sha256",
+      "path": "scripts/eval/baselines/r19_t4_dev_validation_scores.json",
+      "publication_sha256": "255ddacf241163dca53daa28915594eb0fe781608b3354efcf8504831a5db9f6",
+      "sealed": "6d0df1ea96ff0ea3684d82defb42b700892a629748a0f690f511c3a37089d26e"
+    },
+    {
+      "key": "metrics_sha256",
+      "path": "scripts/eval/baselines/r19_t4_dev_validation_metrics.json",
+      "publication_sha256": "ce0d4457139701d50a217e9dd75a5c0daef3286f08ebbe3005d6d5bc9e0e989a",
+      "sealed": "62d6d61dc044215b12ad4cb7df596cabb2c4c053b4b9e12c9d8b22bb03b37650"
+    }
+  ]
+}

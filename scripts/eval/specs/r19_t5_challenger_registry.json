@@ -1,0 +1,1620 @@
+{
+  "authority": "r19_t5_implementation_plan.md (Rev 3, Architect PASS WITH FIXES 1-7 + Rev 2 Corrections 1-3, 2026-11-30)",
+  "candidates": [
+    {
+      "ELIGIBLE_FOR_R19_T6_VAL_GATE": false,
+      "family": "A",
+      "gates": {
+        "G_DEV_1": {
+          "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_2": {
+          "checks": {
+            "ext_ai_ge_0.80": true,
+            "hn_clean_real_ge_0.85": true,
+            "hn_primary_real_ge_0.65": true,
+            "r18_ai_ge_0.85": true,
+            "r18_real_ge_0.85": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_3": {
+          "checks": {
+            "rollup_fp_le_4": true,
+            "rollup_fpr_le_0.020": true,
+            "zero_fp_beauty": true,
+            "zero_fp_crf34": true,
+            "zero_fp_lowlight": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_4": {
+          "checks": {
+            "M1": true,
+            "M2": true,
+            "M3": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_5": {
+          "checks": {
+            "ext_tp_ge_3": true,
+            "r18_tp_ge_18": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        }
+      },
+      "id": "C_R19_01_CLIPDET_MEAN_R18_0FP",
+      "kind": "CLIP",
+      "parameters": {
+        "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+        "tau_clip": 0.7775131724774839,
+        "tau_population_n": 83
+      },
+      "passes_all_dev_gates": true,
+      "pool": "POOL_MEAN",
+      "quality_gate": null,
+      "rule": "DETECTED iff POOL_MEAN >= tau; decided iff CLIPDET SUCCESS",
+      "specialists": [],
+      "tau_rule": "TAU_R18_DEV_0FP"
+    },
+    {
+      "ELIGIBLE_FOR_R19_T6_VAL_GATE": false,
+      "family": "A",
+      "gates": {
+        "G_DEV_1": {
+          "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_2": {
+          "checks": {
+            "ext_ai_ge_0.80": true,
+            "hn_clean_real_ge_0.85": true,
+            "hn_primary_real_ge_0.65": true,
+            "r18_ai_ge_0.85": true,
+            "r18_real_ge_0.85": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_3": {
+          "checks": {
+            "rollup_fp_le_4": true,
+            "rollup_fpr_le_0.020": true,
+            "zero_fp_beauty": true,
+            "zero_fp_crf34": true,
+            "zero_fp_lowlight": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_4": {
+          "checks": {
+            "M1": false,
+            "M2": false,
+            "M3": false
+          },
+          "pass": false,
+          "status": "EVALUATED"
+        },
+        "G_DEV_5": {
+          "checks": {
+            "ext_tp_ge_3": false,
+            "r18_tp_ge_18": false
+          },
+          "pass": false,
+          "status": "EVALUATED"
+        }
+      },
+      "id": "C_R19_02_CLIPDET_MEAN_ALL_HN_0FP",
+      "kind": "CLIP",
+      "parameters": {
+        "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+        "tau_clip": 1.4867078661918642,
+        "tau_population_n": 334
+      },
+      "passes_all_dev_gates": false,
+      "pool": "POOL_MEAN",
+      "quality_gate": null,
+      "rule": "as C_R19_01 with TAU_R18_PLUS_ALL_PRIMARY_HN_0FP",
+      "specialists": [],
+      "tau_rule": "TAU_R18_PLUS_ALL_PRIMARY_HN_0FP"
+    },
+    {
+      "ELIGIBLE_FOR_R19_T6_VAL_GATE": false,
+      "family": "B",
+      "gates": {
+        "G_DEV_1": {
+          "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_2": {
+          "checks": {
+            "ext_ai_ge_0.80": true,
+            "hn_clean_real_ge_0.85": true,
+            "hn_primary_real_ge_0.65": true,
+            "r18_ai_ge_0.85": true,
+            "r18_real_ge_0.85": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_3": {
+          "checks": {
+            "rollup_fp_le_4": true,
+            "rollup_fpr_le_0.020": true,
+            "zero_fp_beauty": true,
+            "zero_fp_crf34": true,
+            "zero_fp_lowlight": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_4": {
+          "checks": {
+            "M1": true,
+            "M2": true,
+            "M3": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_5": {
+          "checks": {
+            "ext_tp_ge_3": true,
+            "r18_tp_ge_18": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        }
+      },
+      "id": "C_R19_03_CLIPDET_TRIM1_R18_0FP",
+      "kind": "CLIP",
+      "parameters": {
+        "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+        "tau_clip": 0.6429980780397144,
+        "tau_population_n": 83
+      },
+      "passes_all_dev_gates": true,
+      "pool": "POOL_TRIM_TOP1",
+      "quality_gate": null,
+      "rule": "DETECTED iff POOL_TRIM_TOP1 >= tau",
+      "specialists": [],
+      "tau_rule": "TAU_R18_DEV_0FP"
+    },
+    {
+      "ELIGIBLE_FOR_R19_T6_VAL_GATE": false,
+      "family": "B",
+      "gates": {
+        "G_DEV_1": {
+          "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_2": {
+          "checks": {
+            "ext_ai_ge_0.80": true,
+            "hn_clean_real_ge_0.85": true,
+            "hn_primary_real_ge_0.65": true,
+            "r18_ai_ge_0.85": true,
+            "r18_real_ge_0.85": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_3": {
+          "checks": {
+            "rollup_fp_le_4": true,
+            "rollup_fpr_le_0.020": true,
+            "zero_fp_beauty": true,
+            "zero_fp_crf34": true,
+            "zero_fp_lowlight": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_4": {
+          "checks": {
+            "M1": true,
+            "M2": true,
+            "M3": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_5": {
+          "checks": {
+            "ext_tp_ge_3": true,
+            "r18_tp_ge_18": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        }
+      },
+      "id": "C_R19_04_CLIPDET_TRIM1_CLEAN_HN_0FP",
+      "kind": "CLIP",
+      "parameters": {
+        "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+        "tau_clip": 0.6429980780397144,
+        "tau_population_n": 209
+      },
+      "passes_all_dev_gates": true,
+      "pool": "POOL_TRIM_TOP1",
+      "quality_gate": null,
+      "rule": "DETECTED iff POOL_TRIM_TOP1 >= tau",
+      "specialists": [],
+      "tau_rule": "TAU_R18_PLUS_CLEAN_HN_0FP"
+    },
+    {
+      "ELIGIBLE_FOR_R19_T6_VAL_GATE": true,
+      "family": "B",
+      "gates": {
+        "G_DEV_1": {
+          "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_2": {
+          "checks": {
+            "ext_ai_ge_0.80": true,
+            "hn_clean_real_ge_0.85": true,
+            "hn_primary_real_ge_0.65": true,
+            "r18_ai_ge_0.85": true,
+            "r18_real_ge_0.85": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_3": {
+          "checks": {
+            "rollup_fp_le_4": true,
+            "rollup_fpr_le_0.020": true,
+            "zero_fp_beauty": true,
+            "zero_fp_crf34": true,
+            "zero_fp_lowlight": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_4": {
+          "checks": {
+            "M1": true,
+            "M2": true,
+            "M3": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_5": {
+          "checks": {
+            "ext_tp_ge_3": true,
+            "r18_tp_ge_18": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        }
+      },
+      "id": "C_R19_05_CLIPDET_ORDER6_R18_0FP",
+      "kind": "CLIP",
+      "parameters": {
+        "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+        "tau_clip": 0.8847790956497193,
+        "tau_population_n": 83
+      },
+      "passes_all_dev_gates": true,
+      "pool": "POOL_ORDER6_P75",
+      "quality_gate": null,
+      "rule": "DETECTED iff POOL_ORDER6_P75 >= tau",
+      "specialists": [],
+      "tau_rule": "TAU_R18_DEV_0FP"
+    },
+    {
+      "ELIGIBLE_FOR_R19_T6_VAL_GATE": false,
+      "family": "B",
+      "gates": {
+        "G_DEV_1": {
+          "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_2": {
+          "checks": {
+            "ext_ai_ge_0.80": true,
+            "hn_clean_real_ge_0.85": true,
+            "hn_primary_real_ge_0.65": true,
+            "r18_ai_ge_0.85": true,
+            "r18_real_ge_0.85": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_3": {
+          "checks": {
+            "rollup_fp_le_4": true,
+            "rollup_fpr_le_0.020": true,
+            "zero_fp_beauty": true,
+            "zero_fp_crf34": true,
+            "zero_fp_lowlight": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_4": {
+          "checks": {
+            "M1": true,
+            "M2": true,
+            "M3": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_5": {
+          "checks": {
+            "ext_tp_ge_3": true,
+            "r18_tp_ge_18": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        }
+      },
+      "id": "C_R19_06_CLIPDET_MEDIAN_R18_0FP",
+      "kind": "CLIP",
+      "parameters": {
+        "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+        "tau_clip": 0.7878924012184144,
+        "tau_population_n": 83
+      },
+      "passes_all_dev_gates": true,
+      "pool": "POOL_MEDIAN",
+      "quality_gate": null,
+      "rule": "DETECTED iff POOL_MEDIAN >= tau",
+      "specialists": [],
+      "tau_rule": "TAU_R18_DEV_0FP"
+    },
+    {
+      "ELIGIBLE_FOR_R19_T6_VAL_GATE": false,
+      "family": "C",
+      "gates": {
+        "G_DEV_1": {
+          "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_2": {
+          "checks": {
+            "ext_ai_ge_0.80": true,
+            "hn_clean_real_ge_0.85": false,
+            "hn_primary_real_ge_0.65": true,
+            "r18_ai_ge_0.85": true,
+            "r18_real_ge_0.85": true
+          },
+          "pass": false,
+          "status": "EVALUATED"
+        },
+        "G_DEV_3": {
+          "checks": {
+            "rollup_fp_le_4": true,
+            "rollup_fpr_le_0.020": true,
+            "zero_fp_beauty": true,
+            "zero_fp_crf34": true,
+            "zero_fp_lowlight": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_4": {
+          "checks": {
+            "M1": false,
+            "M2": false,
+            "M3": false
+          },
+          "pass": false,
+          "status": "EVALUATED"
+        },
+        "G_DEV_5": {
+          "checks": {
+            "ext_tp_ge_3": false,
+            "r18_tp_ge_18": true
+          },
+          "pass": false,
+          "status": "EVALUATED"
+        }
+      },
+      "id": "C_R19_07_CLIPDET_MEAN_QBLUR_ALL_HN_0FP",
+      "kind": "CLIP",
+      "parameters": {
+        "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+        "quality_floor": {
+          "q_bpp": 0.0,
+          "q_sharp": 156.0716004889961
+        },
+        "tau_clip": 1.2223111242055895,
+        "tau_population_n": 280
+      },
+      "passes_all_dev_gates": false,
+      "pool": "POOL_MEAN",
+      "quality_gate": "QG_BLUR_P05",
+      "rule": "Q fail -> ABSTAIN_LOW_QUALITY_BLUR; else DETECTED iff POOL_MEAN >= tau",
+      "specialists": [],
+      "tau_rule": "TAU_R18_PLUS_ALL_PRIMARY_HN_0FP"
+    },
+    {
+      "ELIGIBLE_FOR_R19_T6_VAL_GATE": false,
+      "family": "C",
+      "gates": {
+        "G_DEV_1": {
+          "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_2": {
+          "checks": {
+            "ext_ai_ge_0.80": true,
+            "hn_clean_real_ge_0.85": false,
+            "hn_primary_real_ge_0.65": true,
+            "r18_ai_ge_0.85": true,
+            "r18_real_ge_0.85": true
+          },
+          "pass": false,
+          "status": "EVALUATED"
+        },
+        "G_DEV_3": {
+          "checks": {
+            "rollup_fp_le_4": true,
+            "rollup_fpr_le_0.020": true,
+            "zero_fp_beauty": true,
+            "zero_fp_crf34": true,
+            "zero_fp_lowlight": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_4": {
+          "checks": {
+            "M1": false,
+            "M2": false,
+            "M3": false
+          },
+          "pass": false,
+          "status": "EVALUATED"
+        },
+        "G_DEV_5": {
+          "checks": {
+            "ext_tp_ge_3": false,
+            "r18_tp_ge_18": false
+          },
+          "pass": false,
+          "status": "EVALUATED"
+        }
+      },
+      "id": "C_R19_08_CLIPDET_TRIM1_QBLUR_ALL_HN_0FP",
+      "kind": "CLIP",
+      "parameters": {
+        "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+        "quality_floor": {
+          "q_bpp": 0.0,
+          "q_sharp": 156.0716004889961
+        },
+        "tau_clip": 1.1910808086395266,
+        "tau_population_n": 280
+      },
+      "passes_all_dev_gates": false,
+      "pool": "POOL_TRIM_TOP1",
+      "quality_gate": "QG_BLUR_P05",
+      "rule": "Q fail -> ABSTAIN_LOW_QUALITY_BLUR; else DETECTED iff POOL_TRIM_TOP1 >= tau",
+      "specialists": [],
+      "tau_rule": "TAU_R18_PLUS_ALL_PRIMARY_HN_0FP"
+    },
+    {
+      "ELIGIBLE_FOR_R19_T6_VAL_GATE": false,
+      "family": "C",
+      "gates": {
+        "G_DEV_1": {
+          "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_2": {
+          "checks": {
+            "ext_ai_ge_0.80": false,
+            "hn_clean_real_ge_0.85": false,
+            "hn_primary_real_ge_0.65": false,
+            "r18_ai_ge_0.85": true,
+            "r18_real_ge_0.85": true
+          },
+          "pass": false,
+          "status": "EVALUATED"
+        },
+        "G_DEV_3": {
+          "checks": {
+            "rollup_fp_le_4": true,
+            "rollup_fpr_le_0.020": true,
+            "zero_fp_beauty": true,
+            "zero_fp_crf34": true,
+            "zero_fp_lowlight": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_4": {
+          "checks": {
+            "M1": true,
+            "M2": true,
+            "M3": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_5": {
+          "checks": {
+            "ext_tp_ge_3": false,
+            "r18_tp_ge_18": true
+          },
+          "pass": false,
+          "status": "EVALUATED"
+        }
+      },
+      "id": "C_R19_09_CLIPDET_TRIM1_QJOINT_ALL_HN_0FP",
+      "kind": "CLIP",
+      "parameters": {
+        "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+        "quality_floor": {
+          "q_bpp": 0.040469270630584295,
+          "q_sharp": 156.0716004889961
+        },
+        "tau_clip": 0.8396032367433821,
+        "tau_population_n": 152
+      },
+      "passes_all_dev_gates": false,
+      "pool": "POOL_TRIM_TOP1",
+      "quality_gate": "QG_BLUR_BPP_JOINT",
+      "rule": "Q fail -> ABSTAIN_LOW_QUALITY_BLUR_OR_BPP; else DETECTED iff POOL_TRIM_TOP1 >= tau",
+      "specialists": [],
+      "tau_rule": "TAU_R18_PLUS_ALL_PRIMARY_HN_0FP"
+    },
+    {
+      "ELIGIBLE_FOR_R19_T6_VAL_GATE": true,
+      "family": "D",
+      "gates": {
+        "G_DEV_1": {
+          "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_2": {
+          "checks": {
+            "ext_ai_ge_0.80": true,
+            "hn_clean_real_ge_0.85": true,
+            "hn_primary_real_ge_0.65": true,
+            "r18_ai_ge_0.85": true,
+            "r18_real_ge_0.85": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_3": {
+          "checks": {
+            "rollup_fp_le_4": true,
+            "rollup_fpr_le_0.020": true,
+            "zero_fp_beauty": true,
+            "zero_fp_crf34": true,
+            "zero_fp_lowlight": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_4": {
+          "checks": {
+            "M1": true,
+            "M2": true,
+            "M3": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_5": {
+          "checks": {
+            "ext_tp_ge_3": true,
+            "r18_tp_ge_18": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        }
+      },
+      "id": "C_R19_10_OR_CLIPDET_TRIM1_B7_MEAN_R18_0FP",
+      "kind": "OR",
+      "parameters": {
+        "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+        "tau_b7": 0.8487463196118674,
+        "tau_clip": 0.6429980780397144,
+        "tau_population_n": 83
+      },
+      "passes_all_dev_gates": true,
+      "pool": "POOL_TRIM_TOP1",
+      "quality_gate": null,
+      "rule": "DETECTED iff POOL_TRIM_TOP1 >= tau_clip OR (B7 SUCCESS and B7 >= tau_b7); decided iff CLIPDET SUCCESS or a hit; signals never averaged",
+      "specialists": [
+        "B7"
+      ],
+      "tau_rule": "TAU_R18_DEV_0FP"
+    },
+    {
+      "ELIGIBLE_FOR_R19_T6_VAL_GATE": false,
+      "family": "D",
+      "gates": {
+        "G_DEV_1": {
+          "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_2": {
+          "checks": {
+            "ext_ai_ge_0.80": false,
+            "hn_clean_real_ge_0.85": false,
+            "hn_primary_real_ge_0.65": false,
+            "r18_ai_ge_0.85": true,
+            "r18_real_ge_0.85": true
+          },
+          "pass": false,
+          "status": "EVALUATED"
+        },
+        "G_DEV_3": {
+          "checks": {
+            "rollup_fp_le_4": true,
+            "rollup_fpr_le_0.020": true,
+            "zero_fp_beauty": true,
+            "zero_fp_crf34": true,
+            "zero_fp_lowlight": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_4": {
+          "checks": {
+            "M1": true,
+            "M2": true,
+            "M3": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_5": {
+          "checks": {
+            "ext_tp_ge_3": false,
+            "r18_tp_ge_18": true
+          },
+          "pass": false,
+          "status": "EVALUATED"
+        }
+      },
+      "id": "C_R19_11_OR_CLIPDET_TRIM1_QJOINT_B7_LIP_0FP",
+      "kind": "OR",
+      "parameters": {
+        "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+        "quality_floor": {
+          "q_bpp": 0.040469270630584295,
+          "q_sharp": 156.0716004889961
+        },
+        "tau_b7": 0.8487463196118674,
+        "tau_clip": 0.8396032367433821,
+        "tau_lip": 0.6395109295845033,
+        "tau_population_n": 152
+      },
+      "passes_all_dev_gates": false,
+      "pool": "POOL_TRIM_TOP1",
+      "quality_gate": "QG_BLUR_BPP_JOINT",
+      "rule": "DETECTED iff (Q PASS and POOL_TRIM_TOP1 >= tau_clip) OR (B7 SUCCESS and B7 >= tau_b7) OR (LIP SUCCESS and LIP >= tau_lip); decided iff (Q PASS and CLIPDET SUCCESS) or a hit; Q fail and no hit -> ABSTAIN_LOW_QUALITY_BLUR_OR_BPP (a quiet specialist never clears)",
+      "specialists": [
+        "B7",
+        "LIP"
+      ],
+      "tau_rule": "TAU_R18_PLUS_ALL_PRIMARY_HN_0FP"
+    },
+    {
+      "ELIGIBLE_FOR_R19_T6_VAL_GATE": true,
+      "family": "E",
+      "gates": {
+        "G_DEV_1": {
+          "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_2": {
+          "checks": {
+            "ext_ai_ge_0.80": true,
+            "hn_clean_real_ge_0.85": true,
+            "hn_primary_real_ge_0.65": true,
+            "r18_ai_ge_0.85": true,
+            "r18_real_ge_0.85": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_3": {
+          "checks": {
+            "rollup_fp_le_4": true,
+            "rollup_fpr_le_0.020": true,
+            "zero_fp_beauty": true,
+            "zero_fp_crf34": true,
+            "zero_fp_lowlight": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_4": {
+          "checks": {
+            "M1": true,
+            "M2": true,
+            "M3": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        },
+        "G_DEV_5": {
+          "checks": {
+            "ext_tp_ge_3": true,
+            "r18_tp_ge_18": true
+          },
+          "pass": true,
+          "status": "EVALUATED"
+        }
+      },
+      "id": "C_R19_12_CORROBORATED_ZCLIP_B7_HINGE_R18_0FP",
+      "kind": "HINGE",
+      "parameters": {
+        "hinge": {
+          "b7_p90": 0.6358179220131465,
+          "b7_sigma": 0.2603016492084259,
+          "n_real_b7": 67,
+          "n_real_clip": 83,
+          "weight": 0.5,
+          "z_mean": -1.523240095879658,
+          "z_std": 0.7332945040058573
+        },
+        "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+        "tau_clip": 2.9541175640695507,
+        "tau_population_n": 83
+      },
+      "passes_all_dev_gates": true,
+      "pool": "POOL_TRIM_TOP1",
+      "quality_gate": null,
+      "rule": "DETECTED iff S >= tau (hinge below); decided iff CLIPDET SUCCESS",
+      "specialists": [
+        "B7"
+      ],
+      "tau_rule": "TAU_R18_DEV_0FP"
+    }
+  ],
+  "dev_only": true,
+  "free_gib_at_start": 175.3,
+  "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+  "max_forwarded_challengers": 3,
+  "no_automatic_authorization": "Forwarding only makes a challenger eligible for the R19-T6 VAL gate. Nothing here changes production, r9-v5.0.0 or any threshold in use.",
+  "plan_stated_threshold_check": {
+    "B7": {
+      "derived": 0.8487463196118674,
+      "matches": true,
+      "plan_stated": 0.8487463196118674
+    },
+    "C_R19_01_CLIPDET_MEAN_R18_0FP": {
+      "derived": 0.7775131724774839,
+      "matches": true,
+      "plan_stated": 0.7775131724774839
+    },
+    "C_R19_02_CLIPDET_MEAN_ALL_HN_0FP": {
+      "derived": 1.4867078661918642,
+      "matches": false,
+      "plan_stated": 1.4871575981378558
+    },
+    "LIP": {
+      "derived": 0.6395109295845033,
+      "matches": true,
+      "plan_stated": 0.6395109295845033
+    }
+  },
+  "publication": {
+    "notice": "REDACTED PUBLICATION COPY - not byte-identical to the sealed original. The original seal value is kept for identity but does not verify against this content; `publication_sha256` seals this copy. The original file is kept outside Git in a private archive (see original_file_sha256).",
+    "original_file_sha256": "f5f442ada1b166d49f2fbab71377123302c1533905644472b8c286c7aed47126",
+    "original_location": "outside Git, private access-restricted archive (not published)",
+    "original_seal": "d16276fd775ed4289d471abf3fe1540cf0aa82d2d5b7b086e08125f8acb4d187",
+    "original_seal_key": "registry_sha256",
+    "redacted": true,
+    "redaction_rules": [
+      "repository working path -> <repo>",
+      "home directory -> ~",
+      "private IPv4 address (RFC 1918, RFC 6598) -> <private-host>"
+    ],
+    "replacements": {},
+    "unchanged": "every score, status, decision, gate value, seal reference and inference evidence field; only the substrings above were replaced"
+  },
+  "publication_sha256": "85ecfee8364ac68d134d594e64231743bc981adb88ddd806c600c58fca54faa4",
+  "quality_floors": {
+    "QG_BLUR_BPP_JOINT": {
+      "q_bpp": 0.040469270630584295,
+      "q_sharp": 156.0716004889961
+    },
+    "QG_BLUR_P05": {
+      "q_bpp": 0.0,
+      "q_sharp": 156.0716004889961
+    },
+    "derivation": {
+      "ai_measurements_read": 0,
+      "method": "linear",
+      "n": 83,
+      "percentile": 5,
+      "population": "R18-DEV VERIFIED_REAL"
+    }
+  },
+  "quality_gate_fail_census": {
+    "HN_BEAUTY_BILATERAL_FILTER": {
+      "QG_BLUR_BPP_JOINT_fail": 27,
+      "QG_BLUR_P05_fail": 8,
+      "total": 51
+    },
+    "HN_DIAGNOSTIC_STANDIN_CENTER_ELLIPSE_BG_BLUR": {
+      "QG_BLUR_BPP_JOINT_fail": 26,
+      "QG_BLUR_P05_fail": 12,
+      "total": 50
+    },
+    "HN_LOWLIGHT_SENSOR_NOISE": {
+      "QG_BLUR_BPP_JOINT_fail": 11,
+      "QG_BLUR_P05_fail": 11,
+      "total": 61
+    },
+    "HN_LOW_BITRATE_400K": {
+      "QG_BLUR_BPP_JOINT_fail": 62,
+      "QG_BLUR_P05_fail": 7,
+      "total": 62
+    },
+    "HN_MOTION_DEFOCUS_BLUR": {
+      "QG_BLUR_BPP_JOINT_fail": 41,
+      "QG_BLUR_P05_fail": 23,
+      "total": 63
+    },
+    "HN_SOCIAL_RECOMPRESS_CRF34": {
+      "QG_BLUR_BPP_JOINT_fail": 58,
+      "QG_BLUR_P05_fail": 8,
+      "total": 65
+    },
+    "M1": {
+      "QG_BLUR_BPP_JOINT_fail": 5,
+      "QG_BLUR_P05_fail": 5,
+      "total": 115
+    },
+    "M2": {
+      "QG_BLUR_BPP_JOINT_fail": 10,
+      "QG_BLUR_P05_fail": 6,
+      "total": 114
+    },
+    "M3": {
+      "QG_BLUR_BPP_JOINT_fail": 13,
+      "QG_BLUR_P05_fail": 5,
+      "total": 115
+    },
+    "R18-DEV": {
+      "QG_BLUR_BPP_JOINT_fail": 13,
+      "QG_BLUR_P05_fail": 7,
+      "total": 155
+    },
+    "R19-EXT-AI-DEV": {
+      "QG_BLUR_BPP_JOINT_fail": 29,
+      "QG_BLUR_P05_fail": 13,
+      "total": 126
+    },
+    "R19-HN-DEV_CLEAN_LOWLIGHT_PLUS_CRF34": {
+      "QG_BLUR_BPP_JOINT_fail": 69,
+      "QG_BLUR_P05_fail": 19,
+      "total": 126
+    },
+    "R19-HN-DEV_PRIMARY_ROLLUP": {
+      "QG_BLUR_BPP_JOINT_fail": 172,
+      "QG_BLUR_P05_fail": 49,
+      "total": 251
+    },
+    "R19-HN-DEV_STRESS_ROLLUP": {
+      "QG_BLUR_BPP_JOINT_fail": 27,
+      "QG_BLUR_P05_fail": 8,
+      "total": 51
+    }
+  },
+  "quality_measurement": {
+    "image": "deepguard-r19-eval-mac-cpu:local",
+    "image_id": "sha256:6baae5a5086d5b887f3f66a35d4a91b76498475063870e48171aec581392a725",
+    "model_free": true,
+    "runs": [
+      {
+        "chunk": 0,
+        "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+        "isolation": {
+          "HF_HUB_OFFLINE": "1",
+          "TRANSFORMERS_OFFLINE": "1",
+          "criterion": "R19-T2-MAC Option A (Mac-only)",
+          "interface_state": {
+            "erspan0": {
+              "flags": "0x1002",
+              "operstate": "down",
+              "type": 1
+            },
+            "gre0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 778
+            },
+            "gretap0": {
+              "flags": "0x1002",
+              "operstate": "down",
+              "type": 1
+            },
+            "ip6_vti0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 769
+            },
+            "ip6gre0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 823
+            },
+            "ip6tnl0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 769
+            },
+            "ip_vti0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 768
+            },
+            "lo": {
+              "flags": "0x9",
+              "operstate": "unknown",
+              "type": 772
+            },
+            "sit0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 776
+            },
+            "tunl0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 768
+            }
+          },
+          "interfaces": [
+            "erspan0",
+            "gre0",
+            "gretap0",
+            "ip6_vti0",
+            "ip6gre0",
+            "ip6tnl0",
+            "ip_vti0",
+            "lo",
+            "sit0",
+            "tunl0"
+          ],
+          "ipv4_routes": 0,
+          "ipv6_routes_lo_only": 3,
+          "network_isolated": true,
+          "outbound_connect": "ENETUNREACH",
+          "outbound_connect_v6": "ENETUNREACH",
+          "sysfs_control_files": [
+            "bonding_masters"
+          ]
+        },
+        "of": 6,
+        "wall_s": 114.856
+      },
+      {
+        "chunk": 1,
+        "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+        "isolation": {
+          "HF_HUB_OFFLINE": "1",
+          "TRANSFORMERS_OFFLINE": "1",
+          "criterion": "R19-T2-MAC Option A (Mac-only)",
+          "interface_state": {
+            "erspan0": {
+              "flags": "0x1002",
+              "operstate": "down",
+              "type": 1
+            },
+            "gre0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 778
+            },
+            "gretap0": {
+              "flags": "0x1002",
+              "operstate": "down",
+              "type": 1
+            },
+            "ip6_vti0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 769
+            },
+            "ip6gre0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 823
+            },
+            "ip6tnl0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 769
+            },
+            "ip_vti0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 768
+            },
+            "lo": {
+              "flags": "0x9",
+              "operstate": "unknown",
+              "type": 772
+            },
+            "sit0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 776
+            },
+            "tunl0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 768
+            }
+          },
+          "interfaces": [
+            "erspan0",
+            "gre0",
+            "gretap0",
+            "ip6_vti0",
+            "ip6gre0",
+            "ip6tnl0",
+            "ip_vti0",
+            "lo",
+            "sit0",
+            "tunl0"
+          ],
+          "ipv4_routes": 0,
+          "ipv6_routes_lo_only": 3,
+          "network_isolated": true,
+          "outbound_connect": "ENETUNREACH",
+          "outbound_connect_v6": "ENETUNREACH",
+          "sysfs_control_files": [
+            "bonding_masters"
+          ]
+        },
+        "of": 6,
+        "wall_s": 112.108
+      },
+      {
+        "chunk": 2,
+        "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+        "isolation": {
+          "HF_HUB_OFFLINE": "1",
+          "TRANSFORMERS_OFFLINE": "1",
+          "criterion": "R19-T2-MAC Option A (Mac-only)",
+          "interface_state": {
+            "erspan0": {
+              "flags": "0x1002",
+              "operstate": "down",
+              "type": 1
+            },
+            "gre0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 778
+            },
+            "gretap0": {
+              "flags": "0x1002",
+              "operstate": "down",
+              "type": 1
+            },
+            "ip6_vti0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 769
+            },
+            "ip6gre0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 823
+            },
+            "ip6tnl0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 769
+            },
+            "ip_vti0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 768
+            },
+            "lo": {
+              "flags": "0x9",
+              "operstate": "unknown",
+              "type": 772
+            },
+            "sit0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 776
+            },
+            "tunl0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 768
+            }
+          },
+          "interfaces": [
+            "erspan0",
+            "gre0",
+            "gretap0",
+            "ip6_vti0",
+            "ip6gre0",
+            "ip6tnl0",
+            "ip_vti0",
+            "lo",
+            "sit0",
+            "tunl0"
+          ],
+          "ipv4_routes": 0,
+          "ipv6_routes_lo_only": 3,
+          "network_isolated": true,
+          "outbound_connect": "ENETUNREACH",
+          "outbound_connect_v6": "ENETUNREACH",
+          "sysfs_control_files": [
+            "bonding_masters"
+          ]
+        },
+        "of": 6,
+        "wall_s": 133.453
+      },
+      {
+        "chunk": 3,
+        "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+        "isolation": {
+          "HF_HUB_OFFLINE": "1",
+          "TRANSFORMERS_OFFLINE": "1",
+          "criterion": "R19-T2-MAC Option A (Mac-only)",
+          "interface_state": {
+            "erspan0": {
+              "flags": "0x1002",
+              "operstate": "down",
+              "type": 1
+            },
+            "gre0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 778
+            },
+            "gretap0": {
+              "flags": "0x1002",
+              "operstate": "down",
+              "type": 1
+            },
+            "ip6_vti0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 769
+            },
+            "ip6gre0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 823
+            },
+            "ip6tnl0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 769
+            },
+            "ip_vti0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 768
+            },
+            "lo": {
+              "flags": "0x9",
+              "operstate": "unknown",
+              "type": 772
+            },
+            "sit0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 776
+            },
+            "tunl0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 768
+            }
+          },
+          "interfaces": [
+            "erspan0",
+            "gre0",
+            "gretap0",
+            "ip6_vti0",
+            "ip6gre0",
+            "ip6tnl0",
+            "ip_vti0",
+            "lo",
+            "sit0",
+            "tunl0"
+          ],
+          "ipv4_routes": 0,
+          "ipv6_routes_lo_only": 3,
+          "network_isolated": true,
+          "outbound_connect": "ENETUNREACH",
+          "outbound_connect_v6": "ENETUNREACH",
+          "sysfs_control_files": [
+            "bonding_masters"
+          ]
+        },
+        "of": 6,
+        "wall_s": 135.359
+      },
+      {
+        "chunk": 4,
+        "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+        "isolation": {
+          "HF_HUB_OFFLINE": "1",
+          "TRANSFORMERS_OFFLINE": "1",
+          "criterion": "R19-T2-MAC Option A (Mac-only)",
+          "interface_state": {
+            "erspan0": {
+              "flags": "0x1002",
+              "operstate": "down",
+              "type": 1
+            },
+            "gre0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 778
+            },
+            "gretap0": {
+              "flags": "0x1002",
+              "operstate": "down",
+              "type": 1
+            },
+            "ip6_vti0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 769
+            },
+            "ip6gre0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 823
+            },
+            "ip6tnl0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 769
+            },
+            "ip_vti0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 768
+            },
+            "lo": {
+              "flags": "0x9",
+              "operstate": "unknown",
+              "type": 772
+            },
+            "sit0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 776
+            },
+            "tunl0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 768
+            }
+          },
+          "interfaces": [
+            "erspan0",
+            "gre0",
+            "gretap0",
+            "ip6_vti0",
+            "ip6gre0",
+            "ip6tnl0",
+            "ip_vti0",
+            "lo",
+            "sit0",
+            "tunl0"
+          ],
+          "ipv4_routes": 0,
+          "ipv6_routes_lo_only": 3,
+          "network_isolated": true,
+          "outbound_connect": "ENETUNREACH",
+          "outbound_connect_v6": "ENETUNREACH",
+          "sysfs_control_files": [
+            "bonding_masters"
+          ]
+        },
+        "of": 6,
+        "wall_s": 180.626
+      },
+      {
+        "chunk": 5,
+        "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+        "isolation": {
+          "HF_HUB_OFFLINE": "1",
+          "TRANSFORMERS_OFFLINE": "1",
+          "criterion": "R19-T2-MAC Option A (Mac-only)",
+          "interface_state": {
+            "erspan0": {
+              "flags": "0x1002",
+              "operstate": "down",
+              "type": 1
+            },
+            "gre0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 778
+            },
+            "gretap0": {
+              "flags": "0x1002",
+              "operstate": "down",
+              "type": 1
+            },
+            "ip6_vti0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 769
+            },
+            "ip6gre0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 823
+            },
+            "ip6tnl0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 769
+            },
+            "ip_vti0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 768
+            },
+            "lo": {
+              "flags": "0x9",
+              "operstate": "unknown",
+              "type": 772
+            },
+            "sit0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 776
+            },
+            "tunl0": {
+              "flags": "0x80",
+              "operstate": "down",
+              "type": 768
+            }
+          },
+          "interfaces": [
+            "erspan0",
+            "gre0",
+            "gretap0",
+            "ip6_vti0",
+            "ip6gre0",
+            "ip6tnl0",
+            "ip_vti0",
+            "lo",
+            "sit0",
+            "tunl0"
+          ],
+          "ipv4_routes": 0,
+          "ipv6_routes_lo_only": 3,
+          "network_isolated": true,
+          "outbound_connect": "ENETUNREACH",
+          "outbound_connect_v6": "ENETUNREACH",
+          "sysfs_control_files": [
+            "bonding_masters"
+          ]
+        },
+        "of": 6,
+        "wall_s": 135.034
+      }
+    ]
+  },
+  "references": {
+    "REF_PROD_R9_V5_0_0_COUNTERFACTUAL_NO_SVD": {
+      "engine": "apps/api/app/risk_engine.py::evaluate_v5",
+      "parity_verified": true,
+      "r18_dev_rule_census": {
+        "VERIFIED_AI": {
+          "R9-300": 44,
+          "R9-301": 28
+        },
+        "VERIFIED_REAL": {
+          "R9-300": 67,
+          "R9-301": 16
+        }
+      },
+      "ruleset": "r9-v5.0.0"
+    },
+    "REF_PROD_R9_V5_0_0_OBSERVED_R18_T4": {
+      "engine": "apps/api/app/risk_engine.py::evaluate_v5",
+      "parity_verified": true,
+      "r18_dev_rule_census": {
+        "VERIFIED_AI": {
+          "R9-101": 2,
+          "R9-300": 42,
+          "R9-301": 28
+        },
+        "VERIFIED_REAL": {
+          "R9-200": 2,
+          "R9-300": 65,
+          "R9-301": 16
+        }
+      },
+      "ruleset": "r9-v5.0.0"
+    }
+  },
+  "registry_sha256": "d16276fd775ed4289d471abf3fe1540cf0aa82d2d5b7b086e08125f8acb4d187",
+  "schema": "r19-t5-challenger-registry-1",
+  "selection": {
+    "forwarded_challengers": [
+      "C_R19_10_OR_CLIPDET_TRIM1_B7_MEAN_R18_0FP",
+      "C_R19_12_CORROBORATED_ZCLIP_B7_HINGE_R18_0FP",
+      "C_R19_05_CLIPDET_ORDER6_R18_0FP"
+    ],
+    "qualified": [
+      "C_R19_01_CLIPDET_MEAN_R18_0FP",
+      "C_R19_03_CLIPDET_TRIM1_R18_0FP",
+      "C_R19_04_CLIPDET_TRIM1_CLEAN_HN_0FP",
+      "C_R19_05_CLIPDET_ORDER6_R18_0FP",
+      "C_R19_06_CLIPDET_MEDIAN_R18_0FP",
+      "C_R19_10_OR_CLIPDET_TRIM1_B7_MEAN_R18_0FP",
+      "C_R19_12_CORROBORATED_ZCLIP_B7_HINGE_R18_0FP"
+    ],
+    "ranking": [
+      {
+        "id": "C_R19_10_OR_CLIPDET_TRIM1_B7_MEAN_R18_0FP",
+        "key": [
+          0.015936,
+          -0.4722222222222222,
+          -0.11627906976744186,
+          -0.41558441558441556,
+          -1.0,
+          3,
+          10
+        ],
+        "rank": 1
+      },
+      {
+        "id": "C_R19_12_CORROBORATED_ZCLIP_B7_HINGE_R18_0FP",
+        "key": [
+          0.015936,
+          -0.4722222222222222,
+          -0.11627906976744186,
+          -0.41558441558441556,
+          -1.0,
+          4,
+          12
+        ],
+        "rank": 2
+      },
+      {
+        "id": "C_R19_05_CLIPDET_ORDER6_R18_0FP",
+        "key": [
+          0.015936,
+          -0.4722222222222222,
+          -0.09302325581395349,
+          -0.43971861471861473,
+          -1.0,
+          1,
+          5
+        ],
+        "rank": 3
+      },
+      {
+        "id": "C_R19_03_CLIPDET_TRIM1_R18_0FP",
+        "key": [
+          0.015936,
+          -0.4583333333333333,
+          -0.11627906976744186,
+          -0.41558441558441556,
+          -1.0,
+          1,
+          3
+        ],
+        "rank": 4
+      },
+      {
+        "id": "C_R19_04_CLIPDET_TRIM1_CLEAN_HN_0FP",
+        "key": [
+          0.015936,
+          -0.4583333333333333,
+          -0.11627906976744186,
+          -0.41558441558441556,
+          -1.0,
+          1,
+          4
+        ],
+        "rank": 5
+      },
+      {
+        "id": "C_R19_01_CLIPDET_MEAN_R18_0FP",
+        "key": [
+          0.015936,
+          -0.4027777777777778,
+          -0.11627906976744186,
+          -0.40357142857142864,
+          -1.0,
+          0,
+          1
+        ],
+        "rank": 6
+      },
+      {
+        "id": "C_R19_06_CLIPDET_MEDIAN_R18_0FP",
+        "key": [
+          0.015936,
+          -0.3888888888888889,
+          -0.09302325581395349,
+          -0.39751082251082254,
+          -1.0,
+          1,
+          6
+        ],
+        "rank": 7
+      }
+    ],
+    "verdict": "FORWARDED"
+  },
+  "spec_sealed_before_evaluation": true,
+  "spec_sha256": "5f5bca33bde96da3450a700ae60b5fb1019feb1504e8674dea23ff5d274d9c4d",
+  "task_id": "R19-T5",
+  "upstream_verified": {
+    "apps/api/app/risk_engine.py": {
+      "file_sha256": "ec37f87859066b899ea030c01b115b5bfbd8040c71f327910f458298a4b59f48"
+    },
+    "scripts/eval/baselines/r18_t4_detector_scores.json": {
+      "file_sha256": "fa762dc3378cc9a3a3513a962bbb6b8f795edca4e84892fd6a12f37b93b675c1"
+    },
+    "scripts/eval/baselines/r19_t3_dev_characterization_metrics.json": {
+      "metrics_sha256": "44f2213e7a90292869345a689d2c767b93a500d2e0664e4d87fd6c327b3df857",
+      "publication_sha256": "9731ae6139b0cdfde69d9101e8e7ff3dcf547fd7d79d62892e66a666a5be7937"
+    },
+    "scripts/eval/baselines/r19_t3_dev_detector_scores.json": {
+      "publication_sha256": "7f62a18a2756733635496f925eb98e58fd51e87b4cc8e1f3c91646070a9fe241",
+      "scores_sha256": "da4d65ca497bb1b0df41fbc5880068434cdcdb70d2ba11ec75460de17d03d504"
+    },
+    "scripts/eval/baselines/r19_t4_dev_validation_metrics.json": {
+      "metrics_sha256": "62d6d61dc044215b12ad4cb7df596cabb2c4c053b4b9e12c9d8b22bb03b37650",
+      "publication_sha256": "ce0d4457139701d50a217e9dd75a5c0daef3286f08ebbe3005d6d5bc9e0e989a"
+    },
+    "scripts/eval/baselines/r19_t4_dev_validation_scores.json": {
+      "publication_sha256": "255ddacf241163dca53daa28915594eb0fe781608b3354efcf8504831a5db9f6",
+      "scores_sha256": "6d0df1ea96ff0ea3684d82defb42b700892a629748a0f690f511c3a37089d26e"
+    },
+    "scripts/eval/specs/r18_t3_freeze.json": {
+      "manifest_sha256": "8197e0243f441865c00f28ef56132c47afb155079d3cf63b80424c85981f694b"
+    },
+    "scripts/eval/specs/r19_t1_candidate_shortlist.json": {
+      "shortlist_sha256": "ecc68a5d56e15a39488718b92a1dfd1935d5b5e2dc9bbc161c8a702e471be3cb"
+    },
+    "scripts/eval/specs/r19_t4_dataset_freeze.json": {
+      "freeze_sha256": "8e95f4cbf47d4e00d17aa4c841ffc5eb571586881761091429b6fae53e921ce7",
+      "publication_sha256": "d1e78b4389cb613cd8e347948751cd68e7e92b4663892f931180e87cd003ad73"
+    },
+    "scripts/eval/specs/r19_t4_preregistered_methodology.json": {
+      "methodology_sha256": "567276e95f736c5b55d0086cbd0eb3ed8d262f4bf29cc2f0f353125b81a3d107"
+    }
+  },
+  "zero_new_detector_inference": true
+}
