@@ -1,0 +1,323 @@
+{
+  "authority": "r19_t6_implementation_plan.md (Rev 2, Architect PASS WITH FIXES Corrections 1-3, 2026-11-30)",
+  "challengers": [
+    {
+      "family": "D",
+      "id": "C_R19_10_OR_CLIPDET_TRIM1_B7_MEAN_R18_0FP",
+      "kind": "OR",
+      "parameters": {
+        "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+        "tau_b7": 0.8487463196118674,
+        "tau_clip": 0.6429980780397144,
+        "tau_population_n": 83
+      },
+      "pool": "POOL_TRIM_TOP1",
+      "r19_t5_registry_rank": 1,
+      "rule": "DETECTED iff POOL_TRIM_TOP1 >= tau_clip OR (B7 SUCCESS and B7 >= tau_b7); decided iff CLIPDET SUCCESS or a hit; signals never averaged",
+      "specialists": [
+        "B7"
+      ]
+    },
+    {
+      "family": "E",
+      "id": "C_R19_12_CORROBORATED_ZCLIP_B7_HINGE_R18_0FP",
+      "kind": "HINGE",
+      "parameters": {
+        "hinge": {
+          "b7_p90": 0.6358179220131465,
+          "b7_sigma": 0.2603016492084259,
+          "n_real_b7": 67,
+          "n_real_clip": 83,
+          "weight": 0.5,
+          "z_mean": -1.523240095879658,
+          "z_std": 0.7332945040058573
+        },
+        "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+        "tau_clip": 2.9541175640695507,
+        "tau_population_n": 83
+      },
+      "pool": "POOL_TRIM_TOP1",
+      "r19_t5_registry_rank": 2,
+      "rule": "DETECTED iff S >= tau (hinge below); decided iff CLIPDET SUCCESS",
+      "specialists": [
+        "B7"
+      ]
+    },
+    {
+      "family": "B",
+      "id": "C_R19_05_CLIPDET_ORDER6_R18_0FP",
+      "kind": "CLIP",
+      "parameters": {
+        "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+        "tau_clip": 0.8847790956497193,
+        "tau_population_n": 83
+      },
+      "pool": "POOL_ORDER6_P75",
+      "r19_t5_registry_rank": 3,
+      "rule": "DETECTED iff POOL_ORDER6_P75 >= tau",
+      "specialists": []
+    }
+  ],
+  "decision_semantics": {
+    "ABSTAIN_DETECTOR_UNAVAILABLE": "deciding detector unavailable (CLIPDET not SUCCESS and no hit)",
+    "DETECTED": "decided positive",
+    "NOT_DETECTED": "decided negative",
+    "implementation": "r19_t5_challenger_construction.decide (sealed, unchanged), no quality gate",
+    "missing_b7": "B7 not SUCCESS or UNAVAILABLE_NOT_SCORED: no OR hit, hinge adds 0.0; never imputed, never a clearance"
+  },
+  "external_validation": {
+    "cohort": "R19-EXT-AI-VAL",
+    "label": "LIMITED_EXTERNAL_VALIDATION",
+    "n": 13,
+    "provider_groups": 1,
+    "source_cluster_id": "nfi_t2v_provider_kling",
+    "statement": "N = 13 NFI Kling portrait clips from 1 held-out provider group; not proof of general external generalization"
+  },
+  "frozen_parameter_source": "scripts/eval/specs/r19_t5_challenger_registry.json candidates[].parameters, replayed bit for bit; no threshold or parameter is refitted on VAL",
+  "gate_arithmetic": "exact integer comparisons",
+  "gate_spec_sha256": "58cc73493eae0bf21f264c044066da4095c9bc77ab6005de8509577a9c8500d6",
+  "gates": {
+    "G_VAL_1": "R18-VAL REAL: decided_real == 0 -> NOT_EVALUABLE FAIL; else observed_fp == 0 (conditional_fpr_on_decided_real == 0.0)",
+    "G_VAL_2": "R18-VAL REAL decided_real >= 28/31 (real_decision_coverage >= 0.90) AND R18-VAL AI decided_ai >= 27/29 (ai_decision_coverage >= 0.90) AND R19-EXT-AI-VAL decided_ai >= 12/13",
+    "G_VAL_3": "R18-VAL AI observed_tp >= 8 of 29 AND Holm-adjusted (3 challengers) exact two-sided paired sign test vs REF_R9_V5_0_0_VAL_NO_SVD p_holm < 0.05 AND 1,000-replicate paired cluster-bootstrap 95% CI lower bound of delta_recall > 0.0 (seed 20261201)",
+    "G_VAL_4": "R18-VAL AI generator_families_with_tp_ge_1 >= 4 of the 7 families (Hailuo/MiniMax, Kling, Luma, Pika, Runway, Sora, Veo)",
+    "G_VAL_5": "LIMITED_EXTERNAL_VALIDATION: R19-EXT-AI-VAL decided_ai >= 12/13 AND observed_tp >= 1 of 13 (Option B, D_T6_3)"
+  },
+  "inference": {
+    "never_run": [
+      "B7",
+      "LipForensics",
+      "D3",
+      "CORVI",
+      "NVIDIA SVD"
+    ],
+    "new": "CAND_CLIPDET_LATENT10K_PLUS only, on the 73 VAL clips, r19-mac-cpu-eval-v1 (deepguard-r19-eval-mac-cpu:local sha256:6baae5a5086d5b887f3f66a35d4a91b76498475063870e48171aec581392a725, --network none, --cpus 8.0, --memory 6g, RSS ceiling 5500.0 MB)",
+    "r19_ext_ai_val_specialists": {
+      "face_manipulation": "UNAVAILABLE_NOT_SCORED",
+      "lip_forensics": "UNAVAILABLE_NOT_SCORED"
+    },
+    "reused": "B7 on R18-VAL from scripts/eval/baselines/r18_t5_val_scores.json (read only)",
+    "smoke_preflight": "3 frozen DEV smoke clips must reproduce r19_t2_mac_supplemental_results.json run 1 bit for bit (max_abs_diff == 0.0) before any VAL clip is scored"
+  },
+  "metrics": {
+    "ai": [
+      "total_ai",
+      "decided_ai",
+      "abstained_ai_detector_unavailable",
+      "ai_decision_coverage",
+      "ai_abstention_rate",
+      "observed_tp",
+      "conditional_tpr_on_decided_ai (+ CP 95%)",
+      "unconditional_end_to_end_ai_recall (+ CP 95% + cluster bootstrap 95%)",
+      "generator_families_with_tp_ge_1"
+    ],
+    "bootstrap": {
+      "ci": "percentile 2.5/97.5",
+      "replicates": 1000,
+      "seed": 20261201,
+      "unit": "whole source_cluster_id clusters (R19-EXT-AI-VAL is 1 cluster: its bootstrap is degenerate and reported as such)"
+    },
+    "discrimination": {
+      "auroc_auprc": "class-stratified cluster bootstrap 95%",
+      "rows": "CLIPDET SUCCESS only",
+      "score": {
+        "C_R19_05_CLIPDET_ORDER6_R18_0FP": "POOL_ORDER6_P75",
+        "C_R19_10_OR_CLIPDET_TRIM1_B7_MEAN_R18_0FP": "POOL_TRIM_TOP1 (the CLIPDET branch; the OR rule has no single continuous score)",
+        "C_R19_12_CORROBORATED_ZCLIP_B7_HINGE_R18_0FP": "S(v) (hinge)"
+      },
+      "views": [
+        "R18-VAL (29 AI vs 31 REAL)",
+        "R19-EXT-AI-VAL vs R18-VAL REAL (13 vs 31, LIMITED_EXTERNAL_VALIDATION)"
+      ]
+    },
+    "paired": {
+      "bootstrap": "delta_recall over whole R18-VAL AI source clusters",
+      "comparison_interpretation": "Measures improvement over the counterfactual evaluate_v5 behavior on R18-VAL when NVIDIA SVD is unavailable (svd=None, 0/29 AI detected); does not measure superiority over a fully operational production deployment with active NVIDIA SVD.",
+      "multiplicity": "Holm-Bonferroni across the 3 challengers",
+      "on": "R18-VAL AI (29)",
+      "sign_test": "scipy.stats.binomtest(n10, n10 + n01, 0.5, two-sided); p = 1.0 when n10 + n01 == 0",
+      "vs": "REF_R9_V5_0_0_VAL_NO_SVD"
+    },
+    "real": [
+      "total_real",
+      "decided_real",
+      "abstained_real_detector_unavailable",
+      "real_decision_coverage",
+      "real_abstention_rate",
+      "observed_fp",
+      "conditional_fpr_on_decided_real (null + NOT_EVALUABLE if decided_real == 0)",
+      "fpr_cp95 two-sided exact Clopper-Pearson",
+      "fpr_one_sided_95_upper",
+      "unconditional_fp_rate",
+      "observed_fp by source_collection_id, capture_domain, face_present and trigger (CLIPDET_ONLY, B7_ONLY_PRIOR_KNOWN, BOTH_CLIPDET_AND_B7, HINGE_BOOSTED)"
+    ]
+  },
+  "no_automatic_authorization": "Selection only makes a challenger eligible for R19-T7. R19-T7 is not started here; nothing changes production, r9-v5.0.0 or any threshold in use.",
+  "plan_text_discrepancy": {
+    "C_R19_05_CLIPDET_ORDER6_R18_0FP": {
+      "binding": "registry value (repository wins, AGENTS.md)",
+      "plan_stated_tau_clip": 0.8848195140415435,
+      "registry_tau_clip": 0.8847790956497193
+    }
+  },
+  "pooling": {
+    "POOL_MEAN": "mean(u(1..8)) == persisted video_score (asserted)",
+    "POOL_ORDER6_P75": "u(6)",
+    "POOL_TRIM_TOP1": "mean(u(1..7))",
+    "input": "the 8 CAND_CLIPDET_LATENT10K_PLUS unit_scores[*].ai_positive_score, sorted u(1..8)"
+  },
+  "prior_val_evidence_disclosure": {
+    "b7_r18_val_scores_status": "PRIOR_R18_T5_VAL_EVIDENCE_REUSED_READ_ONLY",
+    "b7_r18_val_source": "scripts/eval/baselines/r18_t5_val_scores.json (file sha256 a04f78d33c75b4b00f044986bd382f6796d06630312437d95948de1fdb1b2c7c): face_manipulation (EfficientNet-B7) on all 60 R18-VAL cases, computed and inspected in R18-T5 before R19-T6",
+    "b7_r19_ext_ai_val_status": "UNAVAILABLE_NOT_SCORED",
+    "c10_prior_b7_real_fp": {
+      "max_b7_on_r18_val_real": 0.9034184888005257,
+      "real_clips_at_or_above_tau_b7": 1,
+      "status": "PRIOR_R18_T5_VAL_EVIDENCE",
+      "tau_b7": 0.8487463196118674
+    },
+    "c10_prior_b7_real_fp_known_before_r19_t6": true,
+    "clipdet_val_scope": "CAND_CLIPDET_LATENT10K_PLUS on R18-VAL (60) and R19-EXT-AI-VAL (13): generated for the first time in R19-T6 score-val, after this gate spec was sealed",
+    "clipdet_val_scores_status": "NEWLY_SCORED_UNSEEN_IN_R19_T6",
+    "no_change_in_response": "No challenger, threshold, parameter or gate (G_VAL_1-G_VAL_5) was added, removed or altered because of this prior knowledge.",
+    "not_entirely_unseen": "The R19-T6 VAL evaluation is NOT previously unseen across all signals: the B7 branch of C_R19_10 and the B7 hinge term of C_R19_12 on R18-VAL read prior R18-T5 VAL evidence."
+  },
+  "reference": {
+    "comparison_interpretation": "Measures improvement over the counterfactual evaluate_v5 behavior on R18-VAL when NVIDIA SVD is unavailable (svd=None, 0/29 AI detected); does not measure superiority over a fully operational production deployment with active NVIDIA SVD.",
+    "constants": {
+      "D_TOTAL_V5": 2,
+      "FACE_T_HIGH": 0.9867589175701141
+    },
+    "engine": "apps/api/app/risk_engine.py::evaluate_v5(svd=None, face=face, lip=lip), r9-v5.0.0, loaded by path, unchanged",
+    "expected_r18_val": {
+      "conditional_fpr_on_decided_real": "NOT_EVALUABLE",
+      "decided_ai": 0,
+      "decided_real": 0,
+      "inconclusive": 60,
+      "observed_tp": 0
+    },
+    "expected_r18_val_rule_census": {
+      "VERIFIED_AI": {
+        "R9-300": 14,
+        "R9-301": 15
+      },
+      "VERIFIED_REAL": {
+        "R9-300": 28,
+        "R9-301": 3
+      }
+    },
+    "id": "REF_R9_V5_0_0_VAL_NO_SVD",
+    "inputs": "scripts/eval/baselines/r18_t5_val_scores.json face_manipulation + lip_forensics rows",
+    "label": "COUNTERFACTUAL evaluation of apps/api/app/risk_engine.py::evaluate_v5 without NVIDIA SVD (svd=None); NOT an observed fully operational production baseline: synthetic_video was never run on R18-VAL (0/60 scored).",
+    "r19_ext_ai_val": "evaluate_v5(None, None, None) -> INCONCLUSIVE"
+  },
+  "schema": "r19-t6-preregistered-val-gate-spec-1",
+  "sealed_before": "any R18-VAL or R19-EXT-AI-VAL media is staged, restored or scored",
+  "selection": {
+    "fail_closed": "0 pass -> selected_for_r19_t7_locked_test = null, verdict NO_VIABLE_CHALLENGER; LOCKED_TEST and R19-EXT-AI-TEST stay SEALED_UNSCORED",
+    "max_forwarded": 1,
+    "others": "QUALIFIED_BACKUP_NOT_OPENED_ON_LOCKED_TEST",
+    "primary": "PRIMARY_LOCKED_TEST_CHALLENGER",
+    "ranking": [
+      "1 ascending R18-VAL REAL observed_fp",
+      "2 descending R18-VAL unconditional_end_to_end_ai_recall (observed_tp / 29)",
+      "3 descending R18-VAL generator_families_with_tp_ge_1",
+      "4 descending R19-EXT-AI-VAL unconditional_end_to_end_ai_recall (LIMITED_EXTERNAL_VALIDATION)",
+      "5 descending R18-VAL real_decision_coverage",
+      "6 family B (C_R19_05) < D (C_R19_10) < E (C_R19_12), then R19-T5 registry rank"
+    ]
+  },
+  "task_id": "R19-T6",
+  "upstream_digests": [
+    {
+      "key": "file_sha256",
+      "path": "apps/api/app/risk_engine.py",
+      "publication_sha256": null,
+      "sealed": "ec37f87859066b899ea030c01b115b5bfbd8040c71f327910f458298a4b59f48"
+    },
+    {
+      "key": "manifest_sha256",
+      "path": "scripts/eval/specs/r18_t3_freeze.json",
+      "publication_sha256": null,
+      "sealed": "8197e0243f441865c00f28ef56132c47afb155079d3cf63b80424c85981f694b"
+    },
+    {
+      "key": "file_sha256",
+      "path": "scripts/eval/specs/r18_t3_freeze.json",
+      "publication_sha256": null,
+      "sealed": "7b1d7007c4892cca498269ef92eb95be7c6272f51520801df157ab846de7cd94"
+    },
+    {
+      "key": "file_sha256",
+      "path": "scripts/eval/baselines/r18_t5_val_scores.json",
+      "publication_sha256": null,
+      "sealed": "a04f78d33c75b4b00f044986bd382f6796d06630312437d95948de1fdb1b2c7c"
+    },
+    {
+      "key": "file_sha256",
+      "path": "scripts/eval/baselines/r18_t5_val_evaluation.json",
+      "publication_sha256": null,
+      "sealed": "75c60b6621b22c58515d76448a9cbad3c2348698caf3985ed850c72d8502215d"
+    },
+    {
+      "key": "shortlist_sha256",
+      "path": "scripts/eval/specs/r19_t1_candidate_shortlist.json",
+      "publication_sha256": null,
+      "sealed": "ecc68a5d56e15a39488718b92a1dfd1935d5b5e2dc9bbc161c8a702e471be3cb"
+    },
+    {
+      "key": "mac_manifest_sha256",
+      "path": "scripts/eval/specs/r19_t2_mac_cpu_manifest.json",
+      "publication_sha256": null,
+      "sealed": "d14a95e3f3a4ba1c7e2414aefbd823f1e437c6faebc7cea60bfa63ada181056b"
+    },
+    {
+      "key": "supplemental_sha256",
+      "path": "scripts/eval/baselines/r19_t2_mac_supplemental_results.json",
+      "publication_sha256": null,
+      "sealed": "7480be2df41cd3696c41c4ad8391431f78c5c6a339258ada4e2a4956990aac3e"
+    },
+    {
+      "key": "freeze_sha256",
+      "path": "scripts/eval/specs/r19_t4_dataset_freeze.json",
+      "publication_sha256": "d1e78b4389cb613cd8e347948751cd68e7e92b4663892f931180e87cd003ad73",
+      "sealed": "8e95f4cbf47d4e00d17aa4c841ffc5eb571586881761091429b6fae53e921ce7"
+    },
+    {
+      "key": "spec_sha256",
+      "path": "scripts/eval/specs/r19_t5_preregistered_challenger_spec.json",
+      "publication_sha256": null,
+      "sealed": "5f5bca33bde96da3450a700ae60b5fb1019feb1504e8674dea23ff5d274d9c4d"
+    },
+    {
+      "key": "file_sha256",
+      "path": "scripts/eval/specs/r19_t5_preregistered_challenger_spec.json",
+      "publication_sha256": null,
+      "sealed": "1aabe4c1b98b2a0061b9c047d7fdc8f64be14fa59290302d3e914cb04869f820"
+    },
+    {
+      "key": "registry_sha256",
+      "path": "scripts/eval/specs/r19_t5_challenger_registry.json",
+      "publication_sha256": "85ecfee8364ac68d134d594e64231743bc981adb88ddd806c600c58fca54faa4",
+      "sealed": "d16276fd775ed4289d471abf3fe1540cf0aa82d2d5b7b086e08125f8acb4d187"
+    },
+    {
+      "key": "metrics_sha256",
+      "path": "scripts/eval/baselines/r19_t5_dev_challenger_metrics.json",
+      "publication_sha256": "e240e484d991c59fb72ca7b9944b10d5745a231ab24802d0d6163d618de87545",
+      "sealed": "665ffe5d85492ef2943c1d0c814c1ae535a7680d0212a3dfdfa7b01885f00682"
+    }
+  ],
+  "val_only": {
+    "guard": "every loaded record must have split == 'VAL'; any other split is refused fail-closed",
+    "never_opened": [
+      "R18-LOCKED_TEST (91 cases / 74 clusters)",
+      "R19-EXT-AI-TEST (30 cases)"
+    ],
+    "staged": {
+      "R18-VAL": "60 clips -> ~/deepguard-r19-t6-val-corpus/r18_val/",
+      "R19-EXT-AI-VAL": "13 clips -> ~/deepguard-r19-t6-val-corpus/r19_ext_ai_val/"
+    },
+    "state_after": "SEALED_UNSCORED"
+  }
+}
