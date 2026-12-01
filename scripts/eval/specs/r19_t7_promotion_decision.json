@@ -1,0 +1,174 @@
+{
+  "action": "RETAIN_PRODUCTION_UNMODIFIED_SUBMIT_ARCHITECT_REVIEW_PROPOSAL",
+  "active_production_ruleset": "r9-v5.0.0",
+  "architect_review_proposal": {
+    "evidence": {
+      "delta_recall_cluster_bootstrap95": [
+        0.3513175675675676,
+        0.6458333333333334
+      ],
+      "ext_ai_tp": "4/30 (LIMITED_EXTERNAL_VALIDATION)",
+      "r18_ai_tp": "22/44",
+      "r18_generator_families_with_tp_ge_1": 7,
+      "r18_real_fp": "0/47",
+      "sign_test_p": 4.76837158203125e-07
+    },
+    "mandatory_caveats": [
+      {
+        "id": "B7_UNTESTED_FALLBACK_LIMITATION",
+        "text": "The B7 hinge term of C_R19_12 was UNAVAILABLE_NOT_SCORED (0.0) on all 121 TEST clips; only the CLIPDET fallback rule (POOL_TRIM_TOP1 >= 0.6429980780397144) was tested on LOCKED_TEST."
+      },
+      {
+        "id": "AGENTS_PRINCIPLE_11_SEPARATION",
+        "text": "The C_R19_12 hinge sums standardized scores across detectors; risk_engine.py (r9-v5.0.0) and AGENTS.md Principle 11 compare each calibrated detector against its own threshold. A production proposal would need Architect approval as an independent CLIPDET signal rule, not a composite CLIPDET + B7 score."
+      },
+      {
+        "id": "RAPIDATA_PUBLISHER_CONCENTRATION",
+        "text": "All 44 R18-LOCKED_TEST AI clips come from Rapidata preference collections (36 Moonvalley-Marey, 8 Seedance-1-Pro); 42 of 47 REAL clips come from microsoft/VCD (25) and google/youtube-ugc (17)."
+      },
+      {
+        "id": "HARD_NEGATIVE_BLUR_BITRATE_VULNERABILITY",
+        "text": "On R19-HN-DEV, sigma 2.5 Gaussian blur (HN_MOTION_DEFOCUS_BLUR) and 400 kbps (HN_LOW_BITRATE_400K) produced 4/251 (1.59%) REAL false positives at C_R19_12's threshold; no R19-HN-TEST partition exists."
+      },
+      {
+        "id": "PLATFORM_LINEAGE_BOUNDARY",
+        "text": "All R19 CLIPDET scores and thresholds are bound to r19-mac-cpu-eval-v1 (linux/arm64 CPU, torch 2.13.0+cpu fp32, ffmpeg 7.1.5) and are not bit-identical to linux/amd64 CUDA (R19-T2-MAC CROSS_PLATFORM_MISMATCH)."
+      }
+    ],
+    "not_subject": "the complete CLIPDET + B7 C_R19_12 rule (B7 untested on LOCKED_TEST)",
+    "requested_ruling": "Architect review of whether to plan an independent CLIPDET signal rule; no production change is made by R19-T7.",
+    "subject": "CLIPDET fallback signal of C_R19_12_CORROBORATED_ZCLIP_B7_HINGE_R18_0FP: POOL_TRIM_TOP1 >= 0.6429980780397144"
+  },
+  "authority": "r19_t7_implementation_plan.md (Rev 2, Architect PASS WITH FIXES Changes 1-3, 2026-11-30)",
+  "c05_evaluated_on_locked_test": false,
+  "c12_fallback_only_disclosure": {
+    "active_decision_branch": "CLIPDET_POOL_TRIM_TOP1_FALLBACK_ONLY (z_clip_trim1 >= 2.9541175640695507 <=> POOL_TRIM_TOP1 >= 0.6429980780397144)",
+    "b7_hinge_contribution_tested_on_locked_test": false,
+    "b7_test_status": "UNAVAILABLE_NOT_SCORED",
+    "backup_c05_id": "C_R19_05_CLIPDET_ORDER6_R18_0FP",
+    "backup_c05_status": "QUALIFIED_BACKUP_NOT_OPENED_ON_LOCKED_TEST",
+    "c05_evaluated_on_locked_test": false,
+    "evaluated_challenger_designation": "PRIMARY_LOCKED_TEST_CHALLENGER",
+    "evaluated_challenger_id": "C_R19_12_CORROBORATED_ZCLIP_B7_HINGE_R18_0FP",
+    "evaluation_mode": "C12_FALLBACK_ONLY_EVALUATION",
+    "full_c12_promotion_eligibility_claim_permitted": false,
+    "promotion_eligibility_scope_limit": "Passing G_TEST_1-G_TEST_5 provides fallback-only evidence for Architect review and does NOT establish production promotion eligibility for the complete CLIPDET+B7 C_R19_12 rule, whose B7 contribution is untested on LOCKED_TEST."
+  },
+  "c12_fallback_review_proposal_eligible": true,
+  "challenger": {
+    "designation": "PRIMARY_LOCKED_TEST_CHALLENGER",
+    "gates": {
+      "G_TEST_1": {
+        "observed_fp": 0,
+        "pass": true,
+        "status": "EVALUATED"
+      },
+      "G_TEST_2": {
+        "checks": {
+          "ext_ai_decided_ge_27_of_30": true,
+          "r18_ai_decided_ge_40_of_44": true,
+          "r18_real_decided_ge_43_of_47": true
+        },
+        "pass": true,
+        "status": "EVALUATED"
+      },
+      "G_TEST_3": {
+        "checks": {
+          "bootstrap_delta_recall_lower_gt_0": true,
+          "p_sign_lt_0.05": true,
+          "r18_tp_ge_11_of_44": true
+        },
+        "comparison_interpretation": "Measures improvement over the counterfactual evaluate_v5 behavior on R18-LOCKED_TEST when no production detector is scored (91/91 INCONCLUSIVE, 0/44 AI detected); does not measure superiority over a fully operational production deployment.",
+        "pass": true,
+        "status": "EVALUATED"
+      },
+      "G_TEST_4": {
+        "generator_families_with_tp_ge_1": 7,
+        "pass": true,
+        "status": "EVALUATED"
+      },
+      "G_TEST_5": {
+        "checks": {
+          "ext_ai_decided_ge_27_of_30": true,
+          "ext_tp_ge_2_of_30": true
+        },
+        "label": "LIMITED_EXTERNAL_VALIDATION",
+        "pass": true,
+        "status": "EVALUATED"
+      }
+    },
+    "id": "C_R19_12_CORROBORATED_ZCLIP_B7_HINGE_R18_0FP",
+    "parameters": {
+      "hinge": {
+        "b7_p90": 0.6358179220131465,
+        "b7_sigma": 0.2603016492084259,
+        "n_real_b7": 67,
+        "n_real_clip": 83,
+        "weight": 0.5,
+        "z_mean": -1.523240095879658,
+        "z_std": 0.7332945040058573
+      },
+      "label": "EXPLORATORY_DEV_SELECTION_CRITERION",
+      "tau_clip": 2.9541175640695507,
+      "tau_population_n": 83
+    },
+    "passes_all_test_gates": true
+  },
+  "decision_sha256": "5772f1af2f488962cd0524c09b43c55d2dd73b99f93ccf9e6c4bf6badbbf91d8",
+  "evaluation_mode": "C12_FALLBACK_ONLY_EVALUATION",
+  "external_validation_label": "LIMITED_EXTERNAL_VALIDATION",
+  "failed_gates": [],
+  "full_c12_promotion_eligibility_established": false,
+  "gate_definitions": {
+    "G_TEST_1": "R18-LOCKED_TEST REAL: decided_real == 0 -> NOT_EVALUABLE FAIL; else observed_fp == 0 (conditional_fpr_on_decided_real == 0.0 on 47 REAL controls)",
+    "G_TEST_2": "R18-LOCKED_TEST REAL decided_real >= 43/47 AND R18-LOCKED_TEST AI decided_ai >= 40/44 AND R19-EXT-AI-TEST decided_ai >= 27/30 (each decision coverage >= 0.90)",
+    "G_TEST_3": "R18-LOCKED_TEST AI observed_tp >= 11 of 44 AND exact two-sided paired sign test vs REF_R9_V5_0_0_TEST_NO_SVD_NO_B7 p_sign < 0.05 (M = 1, p_holm == p_sign) AND 1,000-replicate paired cluster-bootstrap 95% CI lower bound of delta_recall > 0.0 (seed 20261202)",
+    "G_TEST_4": "R18-LOCKED_TEST AI generator_families_with_tp_ge_1 >= 4 of the 7 families (Hailuo/MiniMax, Kling, Luma, Pika, Runway, Sora, Veo)",
+    "G_TEST_5": "LIMITED_EXTERNAL_VALIDATION: R19-EXT-AI-TEST decided_ai >= 27/30 AND observed_tp >= 2 of 30"
+  },
+  "metrics_sha256": "08adf213aeddb9c0a462346b88a5af61bcaf37bcc08928667f72e4e0ca1268f8",
+  "no_automatic_authorization": "No outcome changes production, r9-v5.0.0, apps/* or any threshold in use; FALLBACK_ONLY_EVIDENCE_FOR_ARCHITECT_REVIEW is a proposal for Architect review only.",
+  "production_modified": false,
+  "publication": {
+    "notice": "REDACTED PUBLICATION COPY - not byte-identical to the sealed original. The original seal value is kept for identity but does not verify against this content; `publication_sha256` seals this copy. The original file is kept outside Git in a private archive (see original_file_sha256).",
+    "original_file_sha256": "538a897b130a9440c40f22b18285a2baca8af04c5d1163778bc6d41b05f1e004",
+    "original_location": "outside Git, private access-restricted archive (not published)",
+    "original_seal": "5772f1af2f488962cd0524c09b43c55d2dd73b99f93ccf9e6c4bf6badbbf91d8",
+    "original_seal_key": "decision_sha256",
+    "redacted": true,
+    "redaction_rules": [
+      "repository working path -> <repo>",
+      "home directory -> ~",
+      "private IPv4 address (RFC 1918, RFC 6598) -> <private-host>"
+    ],
+    "replacements": {},
+    "unchanged": "every score, status, decision, gate value, seal reference and inference evidence field; only the substrings above were replaced"
+  },
+  "publication_sha256": "b0b0c69dda478634d091d3867b702d0f2adea02069095055545cf0552a21358a",
+  "reference": {
+    "comparison_interpretation": "Measures improvement over the counterfactual evaluate_v5 behavior on R18-LOCKED_TEST when no production detector is scored (91/91 INCONCLUSIVE, 0/44 AI detected); does not measure superiority over a fully operational production deployment.",
+    "id": "REF_R9_V5_0_0_TEST_NO_SVD_NO_B7",
+    "label": "Unscored-detector COUNTERFACTUAL of apps/api/app/risk_engine.py::evaluate_v5(svd=None, face=None, lip=None) (D_TOTAL_V5 = 2) on the TEST partitions; NOT an observed operational production baseline: neither NVIDIA SVD nor B7 nor LipForensics was run on any TEST clip.",
+    "parity_verified": true,
+    "rule_census": {
+      "R18-LOCKED_TEST": {
+        "VERIFIED_AI": {
+          "R9-301": 44
+        },
+        "VERIFIED_REAL": {
+          "R9-301": 47
+        }
+      },
+      "R19-EXT-AI-TEST": {
+        "VERIFIED_AI": {
+          "R9-301": 30
+        }
+      }
+    }
+  },
+  "schema": "r19-t7-promotion-decision-1",
+  "scores_sha256": "233cf0cc0eb5760396cfe8d66c6be8b107f365e3161e630bf5ffd6c351494cbc",
+  "task_id": "R19-T7",
+  "test_gate_spec_sha256": "c0de5e38d998fa1b1e2e5e444c3618c394566174aea0f1be5ba70f292ee0db75",
+  "verdict": "FALLBACK_ONLY_EVIDENCE_FOR_ARCHITECT_REVIEW"
+}
