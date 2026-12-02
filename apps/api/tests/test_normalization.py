@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 from app import limits, normalization
-from app.media import MediaMetadata
+from app.media import MediaMetadata, MediaProbeError, MediaProbeUnavailable
 
 
 class FakeProcess:
@@ -52,6 +52,28 @@ def spawned(monkeypatch):
         return calls
 
     return spawn
+
+
+@pytest.fixture(autouse=True)
+def source_colour(monkeypatch):
+    """The colour facts `_run_ffmpeg` probes off the source; SDR unless a test says otherwise.
+
+    Patched at the probe so no test here spawns a real ffprobe against bytes that are not video.
+    """
+
+    class Source:
+        metadata = None
+        error = None
+
+    source = Source()
+
+    async def probe(path):
+        if source.error:
+            raise source.error
+        return source.metadata or metadata()
+
+    monkeypatch.setattr(normalization, "probe_media", probe)
+    return source
 
 
 def metadata(**overrides) -> MediaMetadata:
@@ -118,6 +140,92 @@ def test_unknown_pixel_format_needs_normalization():
 
 def test_variable_frame_rate_needs_normalization():
     assert normalization.needs_normalization(mp4_metadata(constant_frame_rate=False))
+
+
+@pytest.mark.parametrize("transfer", ["arib-std-b67", "smpte2084"])
+def test_hdr_tagged_canonical_mp4_still_needs_normalization(transfer):
+    # The regression this guards: H.264 yuv420p MP4 still tagged HLG or PQ bypassed the
+    # transcode and NVIDIA's hardware decoder refused it (INVALID_ARGUMENT).
+    assert normalization.needs_normalization(mp4_metadata(color_transfer=transfer))
+
+
+@pytest.mark.parametrize("transfer", [None, "bt709", "smpte170m", "bt470bg", "bt2020-10"])
+def test_sdr_transfers_do_not_force_normalization(transfer):
+    assert not normalization.needs_normalization(mp4_metadata(color_transfer=transfer))
+
+
+def test_dolby_vision_without_a_compatible_base_needs_normalization():
+    assert normalization.needs_normalization(
+        mp4_metadata(color_transfer=None, dolby_vision_compatibility=0)
+    )
+
+
+def test_sdr_source_keeps_the_unchanged_argv(spawned, tmp_path):
+    calls = spawned(FakeProcess())
+
+    asyncio.run(normalization._run_ffmpeg(tmp_path / "in.mkv", tmp_path / "out.mp4", 30.0))
+
+    _, args = calls[0]
+    assert args[args.index("-vf") + 1] == normalization.EVEN_DIMENSION_PAD_FILTER
+    assert not any("zscale" in argument or "tonemap" in argument for argument in args)
+    assert "-color_trc" not in args and "-metadata" not in args
+
+
+@pytest.mark.parametrize("transfer", ["arib-std-b67", "smpte2084"])
+def test_hdr_source_is_tonemapped_to_tagged_bt709(spawned, source_colour, tmp_path, transfer):
+    # Dolby Vision 8.4 (an iPhone's) carries an HLG base layer and is tonemapped like HLG.
+    source_colour.metadata = metadata(
+        codec_name="hevc", pix_fmt="yuv420p10le", color_transfer=transfer,
+        dolby_vision_compatibility=4 if transfer == "arib-std-b67" else None,
+    )
+    calls = spawned(FakeProcess())
+
+    asyncio.run(normalization._run_ffmpeg(tmp_path / "in.mov", tmp_path / "out.mp4", 30.0))
+
+    _, args = calls[0]
+    video_filter = args[args.index("-vf") + 1]
+    # Padded first, then a real linearize/tonemap/re-encode chain, not a relabel.
+    assert video_filter == (
+        f"{normalization.EVEN_DIMENSION_PAD_FILTER},{normalization.HDR_TO_SDR_TONEMAP_FILTER}"
+    )
+    assert "tonemap=hable" in video_filter and video_filter.endswith("format=yuv420p")
+    for flag in ("-color_primaries", "-color_trc", "-colorspace"):
+        assert args[args.index(flag) + 1] == "bt709"
+    assert args[args.index("-color_range") + 1] == "tv"
+    assert args[args.index("-metadata") + 1] == (
+        f"comment={normalization.TONEMAP_AUDIT_COMMENT}"
+    )
+    # Everything else about the canonical shape is unchanged.
+    assert args[args.index("-pix_fmt") + 1] == "yuv420p"
+    assert args[-1] == str(tmp_path / "out.mp4")
+
+
+def test_unconvertible_dolby_vision_is_refused_explicitly(spawned, source_colour, tmp_path):
+    source_colour.metadata = metadata(codec_name="hevc", dolby_vision_compatibility=0)
+    calls = spawned(FakeProcess())
+
+    with pytest.raises(normalization.UnsupportedHdrFormat):
+        asyncio.run(normalization._run_ffmpeg(tmp_path / "in.mp4", tmp_path / "out.mp4", 30.0))
+
+    # A media fact the worker records as a failed signal, and nothing was transcoded.
+    assert issubclass(normalization.UnsupportedHdrFormat, normalization.NormalizationError)
+    assert calls == []
+
+
+def test_a_missing_ffprobe_is_a_server_problem_not_bad_media(spawned, source_colour, tmp_path):
+    source_colour.error = MediaProbeUnavailable("ffprobe missing")
+    spawned(FakeProcess())
+
+    with pytest.raises(normalization.NormalizationUnavailable):
+        asyncio.run(normalization._run_ffmpeg(tmp_path / "in.mov", tmp_path / "out.mp4", 30.0))
+
+
+def test_an_unprobeable_source_is_a_normalization_failure(spawned, source_colour, tmp_path):
+    source_colour.error = MediaProbeError("no video stream")
+    spawned(FakeProcess())
+
+    with pytest.raises(normalization.NormalizationError):
+        asyncio.run(normalization._run_ffmpeg(tmp_path / "in.mov", tmp_path / "out.mp4", 30.0))
 
 
 def test_ffmpeg_is_executed_without_a_shell(spawned, tmp_path):

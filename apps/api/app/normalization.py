@@ -19,7 +19,13 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from app.limits import normalization_timeout_seconds
-from app.media import MediaMetadata, MediaProbeError, MediaProbeUnavailable, probe_dimensions
+from app.media import (
+    MediaMetadata,
+    MediaProbeError,
+    MediaProbeUnavailable,
+    probe_dimensions,
+    probe_media,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -59,11 +65,46 @@ MP4_MAJOR_BRANDS = frozenset({"isom", "iso2", "iso4", "iso5", "iso6", "mp41", "m
 # pixels, so the common case is unaffected.
 EVEN_DIMENSION_PAD_FILTER = "pad=ceil(iw/2)*2:ceil(ih/2)*2"
 
+# HDR transfer characteristics as ffprobe names them: HLG and PQ. NVIDIA's hardware
+# decoder refuses a stream still tagged with either, even once it is 8-bit H.264 — measured
+# 2026-12-02 on an iPhone HLG clip: re-encoded with its HLG tags it was rejected
+# (INVALID_ARGUMENT), tonemapped to BT.709 it was accepted, and frame rate and orientation
+# made no difference.
+HDR_TRANSFERS = frozenset({"arib-std-b67", "smpte2084"})
+
+# Real HDR-to-SDR conversion, not relabelling: linearize, convert BT.2020 primaries to
+# BT.709, compress highlights with Hable, re-encode with the BT.709 transfer and matrix in
+# limited range. The chain the R16-T6 pilot used (scripts/eval/r16_t6_pilot_dataset.py).
+# `format=yuv420p` makes zscale do the RGB->YUV step with the BT.709 matrix instead of
+# leaving it to an implicit conversion.
+HDR_TO_SDR_TONEMAP_FILTER = (
+    "zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,"
+    "zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
+)
+SDR_COLOR_ARGS = (
+    "-color_primaries", "bt709",
+    "-color_trc", "bt709",
+    "-colorspace", "bt709",
+    "-color_range", "tv",
+)
+
+TONEMAP_AUDIT_COMMENT = f"deepguard-normalization: hdr-to-sdr bt709; {HDR_TO_SDR_TONEMAP_FILTER}"
+
 HASH_CHUNK_SIZE = 1024 * 1024
 
 
 class NormalizationError(Exception):
     """The media is real video but could not be transcoded into the canonical form."""
+
+
+class UnsupportedHdrFormat(NormalizationError):
+    """HDR media this module cannot convert to SDR faithfully, refused rather than guessed.
+
+    Dolby Vision with no backward-compatible base layer (compatibility id 0, profile 5)
+    stores colour in IPTPQc2, which a plain tonemap would render with wrong colours. Being a
+    `NormalizationError`, the worker records it as a failed NVIDIA signal named after this
+    class, never as a successful transcode.
+    """
 
 
 class NormalizationTimeout(Exception):
@@ -128,7 +169,35 @@ def needs_normalization(metadata: MediaMetadata) -> bool:
         and metadata.codec_name == CANONICAL_CODEC
         and metadata.pix_fmt == CANONICAL_PIX_FMT
         and metadata.constant_frame_rate
+        and not is_hdr(metadata)
     )
+
+
+def is_hdr(metadata: MediaMetadata) -> bool:
+    """True when the stream is HDR-tagged or is Dolby Vision without an SDR-safe base."""
+    return (
+        metadata.color_transfer in HDR_TRANSFERS
+        or metadata.dolby_vision_compatibility == 0
+    )
+
+
+async def _source_requires_tonemap(source: Path) -> bool:
+    """Read the source's own colour facts and decide whether it must be tonemapped.
+
+    Probed here rather than carried in, because the worker rebuilds its facts from
+    `media_files`, which holds no colour columns.
+    """
+    try:
+        metadata = await probe_media(source)
+    except MediaProbeUnavailable as error:
+        raise NormalizationUnavailable("ffprobe could not be executed") from error
+    except MediaProbeError as error:
+        raise NormalizationError("the source could not be probed for colour") from error
+
+    if metadata.dolby_vision_compatibility == 0:
+        raise UnsupportedHdrFormat("Dolby Vision without a backward-compatible base layer")
+
+    return metadata.color_transfer in HDR_TRANSFERS
 
 
 def _format_frame_rate(rate: float) -> str:
@@ -152,6 +221,17 @@ async def _run_ffmpeg(source: Path, destination: Path, frame_rate: float) -> Non
     """
     timeout_seconds = normalization_timeout_seconds()
 
+    video_filter = EVEN_DIMENSION_PAD_FILTER
+    color_args: tuple[str, ...] = ()
+    # SDR keeps exactly the argv it always had. HDR is padded first (so zscale's 4:2:0
+    # output never meets an odd side), then tonemapped and tagged BT.709. The comment names
+    # the operation inside the stored, content-addressed derivative, so the artifact itself
+    # records what was done to it.
+    if await _source_requires_tonemap(source):
+        video_filter = f"{EVEN_DIMENSION_PAD_FILTER},{HDR_TO_SDR_TONEMAP_FILTER}"
+        color_args = (*SDR_COLOR_ARGS, "-metadata", f"comment={TONEMAP_AUDIT_COMMENT}")
+        logger.info("Tonemapping an HDR source: %s", TONEMAP_AUDIT_COMMENT)
+
     args = (
         "-nostdin",
         "-y",
@@ -163,11 +243,12 @@ async def _run_ffmpeg(source: Path, destination: Path, frame_rate: float) -> Non
         # encoder rather than a defect in the source. One row/column of padding makes an
         # odd side even and leaves already-even video untouched: nothing is scaled or
         # cropped, so the picture itself survives intact.
-        "-vf", EVEN_DIMENSION_PAD_FILTER,
+        "-vf", video_filter,
         "-c:v", "libx264",
         "-preset", "fast",
         "-crf", "18",
         "-pix_fmt", CANONICAL_PIX_FMT,
+        *color_args,
         # An explicit rate is what makes the output constant frame rate.
         "-r", _format_frame_rate(frame_rate),
         "-c:a", "aac",

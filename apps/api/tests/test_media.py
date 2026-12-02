@@ -315,3 +315,39 @@ def test_a_file_with_no_usable_dimensions_is_a_probe_error(spawned, document):
 
     with pytest.raises(media.MediaProbeError):
         asyncio.run(media.probe_dimensions("derivative.mp4"))
+
+
+def test_colour_transfer_and_dolby_vision_compatibility_are_read(spawned):
+    # The facts of the iPhone HLG clip NVIDIA refused before normalization tonemapped it.
+    spawned(FakeProcess(output=rotation_probe_json(
+        color_transfer="arib-std-b67",
+        side_data_list=[
+            {"side_data_type": "DOVI configuration record", "dv_profile": 8,
+             "dv_bl_signal_compatibility_id": 4},
+            {"side_data_type": "Display Matrix", "rotation": -90},
+        ],
+    )))
+
+    probed = asyncio.run(media.probe_media("clip.mov"))
+
+    assert probed.color_transfer == "arib-std-b67"
+    assert probed.dolby_vision_compatibility == 4
+    assert probed.display_rotation == 90
+
+
+def test_untagged_colour_and_no_dolby_vision_are_none(spawned):
+    spawned(FakeProcess(output=rotation_probe_json()))
+
+    probed = asyncio.run(media.probe_media("clip.mp4"))
+
+    assert probed.color_transfer is None
+    assert probed.dolby_vision_compatibility is None
+
+
+def test_colour_transfer_is_asked_for_in_the_same_probe(spawned):
+    calls = spawned(FakeProcess(output=rotation_probe_json()))
+
+    asyncio.run(media.probe_media("clip.mp4"))
+
+    _, args = calls[0]
+    assert "color_transfer" in args[args.index("-show_entries") + 1]

@@ -415,6 +415,9 @@ def test_declared_mp4_is_accepted(client, fake_session, new_temp_uploads, fake_m
             # analysed at the size it is encoded at, and the probe says so rather than
             # leaving the reader to assume it.
             "display_rotation": 0,
+            # Untagged SDR: no transfer characteristic, no Dolby Vision record.
+            "color_transfer": None,
+            "dolby_vision_compatibility": None,
         },
         "was_normalized": False,
         # An upload is never assembled: the client sends one file and the pipeline stores

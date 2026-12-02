@@ -28,7 +28,7 @@ MAX_UPLOAD_BYTES = 100 * 1024 * 1024
 # Only the fields DeepGuard currently needs; full metadata dumps are both slower and a
 # larger parsing surface than this task requires.
 FFPROBE_ENTRIES = (
-    "stream=codec_name,width,height,pix_fmt,avg_frame_rate,r_frame_rate,duration"
+    "stream=codec_name,width,height,pix_fmt,avg_frame_rate,r_frame_rate,duration,color_transfer"
     # Rotation is recorded in two different places by two different generations of muxer,
     # and a phone video can carry either — so both are asked for. See
     # `_parse_display_rotation` for how they are reconciled.
@@ -87,6 +87,14 @@ class MediaMetadata:
     # report can say *why* an original encoded 1920x1080 was analysed as 1080x1920 — it is
     # an explanation of a measured divergence, never the source of one.
     display_rotation: int = 0
+    # The stream's transfer characteristic as ffprobe names it (`bt709`, `arib-std-b67` for
+    # HLG, `smpte2084` for PQ). None when untagged. Read by normalization, which must not hand
+    # the detector a stream still tagged HDR (NVIDIA's decoder refuses it).
+    color_transfer: str | None = None
+    # `dv_bl_signal_compatibility_id` from a Dolby Vision configuration record, or None when
+    # the stream carries no such record. `0` means the base layer has no standard fallback
+    # (profile 5), which nothing here can convert faithfully.
+    dolby_vision_compatibility: int | None = None
 
 
 async def _run_ffprobe(path: Path, entries: str = FFPROBE_ENTRIES) -> str:
@@ -278,6 +286,18 @@ def _as_right_angle(degrees: float) -> int:
     return normalized if normalized in (0, 90, 180, 270) else 0
 
 
+def _parse_dolby_vision_compatibility(stream: dict) -> int | None:
+    """The base-layer compatibility id of a Dolby Vision stream, or None if it is not one."""
+    side_data = stream.get("side_data_list")
+    if not isinstance(side_data, list):
+        return None
+    for entry in side_data:
+        if isinstance(entry, dict) and entry.get("side_data_type") == "DOVI configuration record":
+            value = entry.get("dv_bl_signal_compatibility_id")
+            return value if isinstance(value, int) and not isinstance(value, bool) else None
+    return None
+
+
 def _parse_dimension(value: object) -> int | None:
     if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
         return None
@@ -335,6 +355,7 @@ def _parse(output: str) -> MediaMetadata:
     # An unreported pixel format is not a reason to reject genuine video; it only means
     # compatibility cannot be established from it.
     pix_fmt = stream.get("pix_fmt")
+    transfer = stream.get("color_transfer")
 
     return MediaMetadata(
         format_name=format_name,
@@ -349,6 +370,8 @@ def _parse(output: str) -> MediaMetadata:
         pix_fmt=pix_fmt if isinstance(pix_fmt, str) and pix_fmt else None,
         constant_frame_rate=_is_constant_frame_rate(average_frame_rate, base_frame_rate),
         display_rotation=_parse_display_rotation(stream),
+        color_transfer=transfer if isinstance(transfer, str) and transfer else None,
+        dolby_vision_compatibility=_parse_dolby_vision_compatibility(stream),
     )
 
 
